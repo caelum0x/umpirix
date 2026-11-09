@@ -16,8 +16,11 @@ kept identical so existing TypeSafe code is drop-in compatible.
 
 Install the SDK:
 
-> Not published to PyPI. Note that the PyPI name `openjev` currently belongs to an
-> unrelated project, so do not `pip install openjev`. Install from a clone instead:
+> Not yet published to PyPI (pending owner account auth). The plain PyPI name `openjev`
+> belongs to an unrelated project — verified `openjev-sdk` and `pyjev` are taken too — so
+> this package is distributed as **`openjev-client`** (the importable module stays
+> `openjev`). Once published: `pip install openjev-client`. Until then, install from a
+> clone:
 
 ```
 git clone https://github.com/caelum0x/openjev

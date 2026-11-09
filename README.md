@@ -180,17 +180,23 @@ docs/                weights provenance, screenshots
 ## SDKs
 
 The HTTP API is the primary interface; any language can call it. The SDKs below live in
-this repository and are **not yet published** to npm or PyPI, so install them from a clone:
+this repository. Registry names are reserved/claimed and verified free as of 2026-11-09
+(`@openjev/sdk` and `@openjev/lite` are unclaimed on npm; the plain `openjev` PyPI name
+belongs to an unrelated project, as do the `openjev-sdk` and `pyjev` fallbacks, so the
+Python package publishes as `openjev-client` instead) — publish to the real registries is
+pending owner npm/PyPI account auth, so install from a clone until then:
 
-| SDK | Directory | Install from source |
-|-----|-----------|---------------------|
-| TypeScript (full) | [`sdk/js`](./sdk/js) | `cd sdk/js && npm install && npm run build`, then `npm install /path/to/openjev/sdk/js` |
-| TypeScript (zero-dependency) | [`sdk/js-lite`](./sdk/js-lite) | `cd sdk/js-lite && npm install && npm run build`, then install by path |
-| Vercel AI SDK integration | [`sdk/ai-sdk`](./sdk/ai-sdk) | build `sdk/js` first, then as above |
-| Python | [`sdk/python`](./sdk/python) | `pip install ./sdk/python` |
-| Python provider adapters | [`adapters/python`](./adapters/python) | `pip install './adapters/python[openai]'` |
+| SDK | Directory | Install from source | Registry name (pending publish) |
+|-----|-----------|---------------------|----------------------------------|
+| TypeScript (full) | [`sdk/js`](./sdk/js) | `cd sdk/js && npm install && npm run build`, then `npm install /path/to/openjev/sdk/js` | `@openjev/sdk` |
+| TypeScript (zero-dependency) | [`sdk/js-lite`](./sdk/js-lite) | `cd sdk/js-lite && npm install && npm run build`, then install by path | `@openjev/lite` |
+| Vercel AI SDK integration | [`sdk/ai-sdk`](./sdk/ai-sdk) | build `sdk/js` first, then as above | (bundled with `@openjev/sdk`) |
+| Python | [`sdk/python`](./sdk/python) | `pip install ./sdk/python` | `openjev-client` |
+| Python provider adapters | [`adapters/python`](./adapters/python) | `pip install './adapters/python[openai]'` | (bundled with `openjev-client`) |
 
-Do not `pip install openjev` from PyPI: that name belongs to an unrelated project.
+Do not `pip install openjev` from PyPI: that name belongs to an unrelated project. Once
+published, install the Python SDK with `pip install openjev-client` (the importable module
+stays `openjev`).
 
 ---
 

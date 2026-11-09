@@ -1,7 +1,7 @@
 [project]
-name = "openjev"
+name = "openjev-client"
 version = "0.7.1"
-description = "OpenJev: an open, wire-compatible Python SDK for the TypeSafe System One /v1 API (api.typesafe.ai or a self-hosted OpenJev endpoint)."
+description = "OpenJev: an open, wire-compatible Python SDK for the TypeSafe System One /v1 API (api.typesafe.ai or a self-hosted OpenJev endpoint). Distributed as 'openjev-client' because the plain 'openjev' PyPI name belongs to an unrelated project; the importable module is still 'openjev'."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
