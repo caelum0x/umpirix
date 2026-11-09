@@ -1,6 +1,5 @@
 import asyncio
 import logging
-from importlib.metadata import version
 from typing import Any, cast
 
 import httpx2
@@ -35,6 +34,7 @@ from openjev import (
     TypeSafeRateLimitError,
     TypeSafeUnprocessableEntityError,
     Usage,
+    __version__,
 )
 from tests.conftest import ClientFactory
 from tests.helpers import TrackingTransport, models, system_one
@@ -509,7 +509,7 @@ async def test_headers_timeout_and_logging(
         assert request.headers["accept"] == "application/json"
         assert (
             request.headers["user-agent"]
-            == f"openjev/{version('openjev')}"
+            == f"openjev/{__version__}"
         )
         # New branded headers (primary).
         assert request.headers["x-openjev-sdk"] == request.headers["user-agent"]
