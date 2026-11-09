@@ -1,6 +1,13 @@
 # deps / build output
 node_modules
 dist
+# "dist" above is a bare pattern and matches at any depth, which was also
+# silently excluding sdk/js/test/dist/ -- a real, hand-written test suite
+# (the published-package export-surface checks run by `npm run test:dist` /
+# `npm run check` / prepublishOnly) that is NOT build output. Un-ignore it
+# explicitly so it actually gets committed instead of only existing locally.
+!sdk/js/test/dist/
+!sdk/js/test/dist/**
 .output
 .nitro
 .turbo
@@ -67,3 +74,4 @@ pgdata/
 # misc
 .DS_Store
 *.log
+.gstack/
