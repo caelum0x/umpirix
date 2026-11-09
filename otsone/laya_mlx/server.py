@@ -67,6 +67,14 @@ DEFAULT_PORT = 8092
 HEALTH_PATH = "/health"
 SYSTEMONE_PATH = "/v1/systemone"
 
+# Matches the cap already enforced by the Rust engine's HTTP server
+# (engine/rust/src/http.rs MAX_BODY_BYTES) after it hit the same class of bug:
+# a client-supplied Content-Length with no upper bound let a single request
+# force this handler to allocate however much memory it claimed, with no cap,
+# before a single byte of the body was validated (DoS). This sidecar's
+# do_POST had never been given the equivalent fix.
+MAX_BODY_BYTES = 1_000_000
+
 # Canonical model inputs; order matches DecisionModel.__call__ / the ONNX export.
 CANONICAL_INPUTS = ["input_ids", "attention_mask", "marker_pos", "marker_mask", "qtype"]
 
@@ -451,7 +459,22 @@ def make_handler(state: EngineState):
                 )
                 return
             try:
-                length = int(self.headers.get("Content-Length") or 0)
+                try:
+                    length = int(self.headers.get("Content-Length") or 0)
+                except ValueError:
+                    length = -1
+                if length < 0:
+                    self._send(
+                        400,
+                        {"error": {"type": "invalid_request", "message": "invalid Content-Length"}},
+                    )
+                    return
+                if length > MAX_BODY_BYTES:
+                    self._send(
+                        413,
+                        {"error": {"type": "payload_too_large", "message": f"body exceeds {MAX_BODY_BYTES} bytes"}},
+                    )
+                    return
                 req = json.loads(self.rfile.read(length) or b"{}")
                 request_state = req.get("state")
                 questions = req.get("questions")
