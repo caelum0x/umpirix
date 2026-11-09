@@ -309,5 +309,103 @@
         }
       }
     ]
+  },
+  {
+    "id": "shipping-delay-clear",
+    "source": "OpenJev calibration 2026-11-09",
+    "state": "My package was supposed to arrive 5 days ago according to the tracking page, but it still just says 'in transit'. Where is it?",
+    "questions": {
+      "department": {
+        "type": "choice",
+        "instructions": "Which team should handle this?",
+        "criteria": {
+          "returns": "Exchanges, refunds, wrong or damaged items",
+          "shipping": "Delivery status, delays, lost packages",
+          "billing": "Charges, invoices, payment problems"
+        }
+      }
+    },
+    "expect": [
+      {
+        "choice": {
+          "id": "department",
+          "value": "shipping",
+          "minP": 0.55
+        }
+      }
+    ]
+  },
+  {
+    "id": "double-charge-billing",
+    "source": "OpenJev calibration 2026-11-09",
+    "state": "I was charged twice for the same order. $45.99 shows up two times on my card statement from yesterday, same order number both times.",
+    "questions": {
+      "department": {
+        "type": "choice",
+        "instructions": "Which team should handle this?",
+        "criteria": {
+          "returns": "Exchanges, refunds, wrong or damaged items",
+          "shipping": "Delivery status, delays, lost packages",
+          "billing": "Charges, invoices, payment problems"
+        }
+      }
+    },
+    "expect": [
+      {
+        "choice": {
+          "id": "department",
+          "value": "billing",
+          "minP": 0.55
+        }
+      }
+    ]
+  },
+  {
+    "id": "newsletter-unsubscribe",
+    "source": "OpenJev calibration 2026-11-09",
+    "state": "Hi, please take me off your mailing list. I don't want to receive the weekly product newsletter anymore, thanks.",
+    "questions": {
+      "is_spam": {
+        "type": "noul",
+        "instructions": "Is this unsolicited spam or a scam?",
+        "criteria": {
+          "true": "Prize, crypto, phishing, unsubscribe bait, fake urgency",
+          "false": "A legitimate customer or coworker message"
+        }
+      }
+    },
+    "expect": [
+      {
+        "noul": {
+          "id": "is_spam",
+          "max": 0.35
+        }
+      }
+    ]
+  },
+  {
+    "id": "bug-intermittent-workaround",
+    "source": "OpenJev calibration 2026-11-09",
+    "state": "The search bar returns zero results for any query containing an apostrophe or hyphen, but a plain alphanumeric search still works fine.",
+    "questions": {
+      "bug_severity": {
+        "type": "score",
+        "instructions": "How severe is the reported issue?",
+        "criteria": [
+          "Cosmetic; no impact to functionality",
+          "Broken or degraded feature, but workaround exists",
+          "Blocking issue; no workaround exists"
+        ]
+      }
+    },
+    "expect": [
+      {
+        "score": {
+          "id": "bug_severity",
+          "min": 0.7,
+          "max": 1.4
+        }
+      }
+    ]
   }
 ]
