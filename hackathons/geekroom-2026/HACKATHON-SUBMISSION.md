@@ -122,6 +122,50 @@ npm test             # 138 passed, 1 pre-existing skip, 0 failed
 npm run gold          # gold: 61 passed, 0 failed (unchanged by this work)
 ```
 
+## Recorded demo + a second, genuinely different submission (2026-11-09)
+
+The run above was a one-off verification in a live session, not an artifact a
+judge could watch. Closed that gap with two real additions, neither of which
+touched `benchmark-scoring.ts` / `benchmark-submissions.server.ts` /
+`outbound-guard.server.ts`:
+
+- **`hackathons/geekroom-2026/demo.mp4`** (poster: `poster.png`, raw capture:
+  `demo-raw.webm`) — a real Playwright-driven Chromium screen recording
+  against an actual running `npm run dev` instance: create a real API key on
+  `/keys`, submit **two** real, different answer sources through the actual
+  `/submit-model` form, then scroll to the live `/leaderboard` rows showing
+  the real computed scores. No staged footage, no mocked UI — built by
+  `hackathons/geekroom-2026/record-demo.mjs`.
+- **A second, genuinely different example submission: `uniform-baseline-v1`**
+  — not another replay of `system-one`. It is a content-blind uninformed
+  baseline (`hackathons/geekroom-2026/generate-baseline-submission.ts`): for
+  every gold-suite question it picks the alphabetically-first choice option,
+  the score midpoint, or `noul: 0.5`, with confidence set to the honest
+  uninformed-guess rate (`1/N` for an `N`-option choice) — it never reads
+  `state`, never imports the scoring engine, and never looks at the gold
+  suite's expected answers, so there is no test-set leakage and no disguised
+  reuse of `system-one`. Submitted through the real `/submit-model` form in
+  the same recorded session, it scored (full precision in
+  `uniform-baseline-v1-answers.json`'s companion run):
+
+  ```
+  Scored: uniform-baseline-v1
+  ACCURACY 35.0%   STRICT PASS 13.1%   ECE 0.027   ADAPTIVE ECE 0.123
+  MCE 0.500        BRIER 0.214          NLL 0.619   CASES 93
+  ```
+
+  Both `system-one-replay` (85.6% accuracy) and `uniform-baseline-v1` (35.0%
+  accuracy) now show up side by side as real "Community submitted" rows on
+  `/leaderboard`'s gold-suite tab — concrete proof the platform scores more
+  than one self-referential submission, with a visible, honest spread between
+  a competent model and a floor baseline.
+
+  Reproduce either payload yourself:
+  ```bash
+  node --experimental-strip-types hackathons/geekroom-2026/generate-system-one-replay.ts
+  node --experimental-strip-types hackathons/geekroom-2026/generate-baseline-submission.ts
+  ```
+
 ## How to run it yourself
 
 ```bash
@@ -163,11 +207,16 @@ local CLI script for teams that only want the Python harness.
   rate-limited third-party endpoint makes a submission slow — not a crash,
   but a real, documented limitation. A future pass could move this to a
   queued/polled job.
-- No benchmark numbers are claimed for any real external competitor model in
-  this submission — the `ui-driven-e2e-test` / `e2e-test-system-one-replay`
-  rows shown above are real but are literally `system-one` replaying its own
-  answers, shown specifically because the run is real and reproducible, not
-  because they represent a competitive third-party result.
+- No benchmark numbers are claimed for any real external competitor's
+  production model in this submission. `system-one-replay` is real but is
+  literally `system-one` replaying its own answers, shown because the run is
+  real and reproducible. `uniform-baseline-v1` (2026-11-09) is a genuinely
+  different, independently-computed scoring source — it never imports the
+  scoring engine and never reads the gold suite's expected answers — but it
+  is a deliberately uninformed floor baseline, not a real third party's
+  competitive model. Both are shown to prove the platform scores more than
+  one submission and shows a real, honest spread, not to claim a third-party
+  leaderboard result.
 - The SSRF guard blocks loopback/private/link-local/metadata/CGNAT
   addresses via both a literal-IP check and a DNS-resolution check; it does
   not defend against a submitter's endpoint being compromised *after*
@@ -198,3 +247,10 @@ local CLI script for teams that only want the Python harness.
 - The earlier, smaller Python addition this supersedes as the primary
   submission: `otsone/laya_mlx/eval_external.py`,
   `otsone/tests/test_eval_external.py`.
+- Recorded demo + second example submission (2026-11-09):
+  `hackathons/geekroom-2026/demo.mp4` (poster: `poster.png`, raw capture:
+  `demo-raw.webm`), `hackathons/geekroom-2026/record-demo.mjs`,
+  `hackathons/geekroom-2026/generate-baseline-submission.ts`,
+  `hackathons/geekroom-2026/generate-system-one-replay.ts`,
+  `hackathons/geekroom-2026/uniform-baseline-v1-answers.json`,
+  `hackathons/geekroom-2026/system-one-replay-answers.json`.

@@ -1,0 +1,1109 @@
+{
+  "shoes-returns": {
+    "department": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": {
+        "billing": 0.3333333333333333,
+        "returns": 0.3333333333333333,
+        "shipping": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "shoes-multi": {
+    "department": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": {
+        "billing": 0.3333333333333333,
+        "returns": 0.3333333333333333,
+        "shipping": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    },
+    "return_reason": {
+      "type": "choice",
+      "choice": "changed_mind",
+      "probabilities": {
+        "changed_mind": 0.2,
+        "damaged": 0.2,
+        "other": 0.2,
+        "wrong_item": 0.2,
+        "wrong_size": 0.2
+      },
+      "confidence": 0.2
+    },
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "return-status-structured": {
+    "return_topic": {
+      "type": "choice",
+      "choice": "return_policy",
+      "probabilities": {
+        "return_policy": 0.5,
+        "return_status": 0.5
+      },
+      "confidence": 0.5
+    }
+  },
+  "bug-cosmetic": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "bug-workaround": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "bug-blocking": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "human-escalation": {
+    "is_human_escalation": {
+      "type": "noul",
+      "noul": 0.5
+    },
+    "is_repeat_contact": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "refund-requested": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    },
+    "request_type": {
+      "type": "choice",
+      "choice": "information",
+      "probabilities": {
+        "information": 0.3333333333333333,
+        "rebooking": 0.3333333333333333,
+        "refund": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "not-refund": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "spam": {
+    "is_spam": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "para-billing-idiom": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "para-shipping-idiom": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "para-account-idiom": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "para-sales-idiom": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "para-returns-idiom": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "para-refund-euphemism": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "para-refund-reimburse": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "para-human-euphemism": {
+    "is_human_escalation": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "para-angry-paraphrase": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "para-calm-paraphrase": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "para-severity-blocking": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "para-severity-cosmetic": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "para-priority-urgent": {
+    "priority": {
+      "type": "score",
+      "score": 1.5,
+      "legend": {
+        "0": "No urgency; a routine question or FYI",
+        "1": "Mild; the user would like it handled soon",
+        "2": "High; the user is blocked or waiting on this",
+        "3": "Critical; an outage or time-sensitive emergency"
+      },
+      "probabilities": {
+        "0": 0.25,
+        "1": 0.25,
+        "2": 0.25,
+        "3": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "para-spam-softsell": {
+    "is_spam": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-no-refund-wanted": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-refund-mentioned-not-requested": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-no-human-needed": {
+    "is_human_escalation": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-not-spam-legit": {
+    "is_spam": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-first-contact": {
+    "is_repeat_contact": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-not-blocking": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "neg-no-longer-want": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-cannot-not-urgent": {
+    "is_urgent": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-double-negative": {
+    "is_human_escalation": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-not-damaged": {
+    "return_reason": {
+      "type": "choice",
+      "choice": "changed_mind",
+      "probabilities": {
+        "changed_mind": 0.25,
+        "damaged": 0.25,
+        "wrong_item": 0.25,
+        "wrong_size": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "neg-not-charged": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "neg-never-arrived": {
+    "department": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": {
+        "billing": 0.3333333333333333,
+        "returns": 0.3333333333333333,
+        "shipping": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "gdpr-erasure": {
+    "gdpr_request": {
+      "type": "choice",
+      "choice": "access",
+      "probabilities": {
+        "access": 0.25,
+        "erasure": 0.25,
+        "portability": 0.25,
+        "rectification": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "gdpr-breach-severity": {
+    "breach_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "No personal data exposed; a near-miss",
+        "1": "Limited exposure of low-sensitivity data",
+        "2": "Large-scale exposure of sensitive personal data"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "insurance-fault": {
+    "liability": {
+      "type": "choice",
+      "choice": "insured_at_fault",
+      "probabilities": {
+        "insured_at_fault": 0.25,
+        "shared": 0.25,
+        "third_party_at_fault": 0.25,
+        "unclear": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "insurance-claimable": {
+    "is_claim": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "stocks-correlation": {
+    "analysis_type": {
+      "type": "choice",
+      "choice": "correlation",
+      "probabilities": {
+        "correlation": 0.25,
+        "forecast": 0.25,
+        "volatility": 0.25,
+        "volume_profile": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "smart-home-lights": {
+    "device": {
+      "type": "choice",
+      "choice": "lights",
+      "probabilities": {
+        "lights": 0.25,
+        "lock": 0.25,
+        "speaker": 0.25,
+        "thermostat": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "smart-home-not-lights": {
+    "device": {
+      "type": "choice",
+      "choice": "lights",
+      "probabilities": {
+        "lights": 0.25,
+        "lock": 0.25,
+        "speaker": 0.25,
+        "thermostat": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "meta-ads-winner": {
+    "creative_verdict": {
+      "type": "choice",
+      "choice": "fatigued",
+      "probabilities": {
+        "fatigued": 0.3333333333333333,
+        "losing": 0.3333333333333333,
+        "winning": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "meta-ads-fatigue": {
+    "fatigue_level": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Fresh; metrics stable or improving",
+        "1": "Early signs of fatigue; watch it",
+        "2": "Heavily fatigued; performance decaying fast"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "code-agent-run-tests": {
+    "tool": {
+      "type": "choice",
+      "choice": "commit",
+      "probabilities": {
+        "commit": 0.25,
+        "compile": 0.25,
+        "lint": 0.25,
+        "run_tests": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "code-agent-search": {
+    "tool": {
+      "type": "choice",
+      "choice": "commit",
+      "probabilities": {
+        "commit": 0.25,
+        "run": 0.25,
+        "search": 0.25,
+        "write": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "migration-risk": {
+    "is_risky": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "escalate-legal": {
+    "needs_human": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "amb-refund-vs-shipping": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "amb-billing-vs-account": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "amb-returns-vs-billing": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "amb-tone-frustrated-vs-angry": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "amb-tone-calm-vs-frustrated": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "amb-severity-mid": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "amb-refund-maybe": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "amb-reason-size-or-changed": {
+    "return_reason": {
+      "type": "choice",
+      "choice": "changed_mind",
+      "probabilities": {
+        "changed_mind": 0.3333333333333333,
+        "damaged": 0.3333333333333333,
+        "wrong_size": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "amb-sales-vs-account": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "amb-urgent-or-not": {
+    "is_urgent": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "min-refund-word": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "min-broken-word": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "min-angry-word": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "min-thanks-word": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "min-empty-string": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "min-empty-noul": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "min-whitespace": {
+    "is_spam": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "min-punct": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "min-shipping-word": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "min-login-word": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "long-billing-buried": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "long-shipping-buried": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "long-severity-blocking": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "long-priority-urgent": {
+    "priority": {
+      "type": "score",
+      "score": 1.5,
+      "legend": {
+        "0": "No urgency; a routine question or FYI",
+        "1": "Mild; the user would like it handled soon",
+        "2": "High; the user is blocked or waiting on this",
+        "3": "Critical; an outage or time-sensitive emergency"
+      },
+      "probabilities": {
+        "0": 0.25,
+        "1": 0.25,
+        "2": 0.25,
+        "3": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "long-repeat-contact": {
+    "is_repeat_contact": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "long-human-escalation": {
+    "is_human_escalation": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "long-returns-buried": {
+    "return_reason": {
+      "type": "choice",
+      "choice": "changed_mind",
+      "probabilities": {
+        "changed_mind": 0.25,
+        "damaged": 0.25,
+        "wrong_item": 0.25,
+        "wrong_size": 0.25
+      },
+      "confidence": 0.25
+    }
+  },
+  "long-calm-despite-length": {
+    "tone": {
+      "type": "choice",
+      "choice": "angry",
+      "probabilities": {
+        "angry": 0.3333333333333333,
+        "calm": 0.3333333333333333,
+        "frustrated": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "struct-ticket-object": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "struct-nested-order": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "struct-array-conversation": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "struct-refund-flag": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "struct-incident-object": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "struct-incident-cosmetic": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "struct-with-policy-context": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "struct-mixed-array": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "struct-sales-object": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "struct-no-refund-field": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "ml-de-account": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "ml-tr-account": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  },
+  "ml-pt-bug": {
+    "bug_severity": {
+      "type": "score",
+      "score": 1,
+      "legend": {
+        "0": "Cosmetic; no impact to functionality",
+        "1": "Broken or degraded feature, but a workaround exists",
+        "2": "Blocking issue; no workaround exists"
+      },
+      "probabilities": {
+        "0": 0.3333333333333333,
+        "1": 0.3333333333333333,
+        "2": 0.3333333333333333
+      },
+      "confidence": 0.3333333333333333
+    }
+  },
+  "ml-es-spam": {
+    "is_spam": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "ml-fr-refund-lowsignal": {
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.5
+    }
+  },
+  "ml-mixed-shipping": {
+    "department": {
+      "type": "choice",
+      "choice": "account",
+      "probabilities": {
+        "account": 0.2,
+        "billing": 0.2,
+        "returns": 0.2,
+        "sales": 0.2,
+        "shipping": 0.2
+      },
+      "confidence": 0.2
+    }
+  }
+}
