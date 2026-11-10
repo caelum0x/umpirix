@@ -1,12 +1,22 @@
 # Geek Room Global AI Hackathon submission — OpenJev "Benchmark Submissions"
 
-Geek Room Global AI Hackathon, $11,500 pool, deadline Nov 15 2026 (registration
-+ prototype), judging Nov 29 2026. Targets the published theme **"a
-benchmarking platform for AI agents"** (one of 6 real problem statements for
-this event, confirmed via third-party mirrors of the official listing —
-`hacklist.io/hackathon/73642591-da1e-4a4a-9cf4-3dbe1d365801` and
-`geekroom-mu.vercel.app/event/global-ai-hackathon` — since hackculture.io's own
-page requires joining their Discord to see the real rules).
+Geek Room Global AI Hackathon, $11,500 pool, prototype submission deadline
+**Nov 15, 2026, 11:59 PM IST = Nov 15, 2026, 18:29 UTC**, judging Nov 29 2026.
+Targets the official theme **"Build a Benchmarking Platform for AI Agents,
+Not Just Models"** — verified live 2026-11-10 directly on
+`hackculture.io/hackathons/ai-global-hackathon` (no Discord gate needed to
+read it; that was a stale assumption from an earlier pass), one of 6 published
+problem statements under the "AI Agents & Intelligent Systems" category. This
+is a **Bifrost (by Maxim AI) track** problem statement, competing for the
+$1,000 cash prize pool (the other two themes, Tavily Research Agent and the
+Stale-Answer Detector, are the separate Tavily-credits track). Official theme
+text: "Build a framework-independent benchmarking platform that evaluates AI
+agents against identical tasks. The platform must measure task success,
+execution steps, tool calls, token usage, cost, and completion time across
+repeated runs. It should also test how agents respond to failing tools,
+unavailable models, and misleading instructions, while providing a comparison
+interface with detailed execution traces to help developers understand agent
+performance and reliability."
 
 ## What this actually is (read this before the pitch)
 
@@ -222,6 +232,19 @@ local CLI script for teams that only want the Python harness.
   not defend against a submitter's endpoint being compromised *after*
   submission-time validation (a standard TOCTOU limitation shared with the
   existing outbound-webhooks feature this guard was extracted from).
+- **Against the official theme's fuller spec** (verified live on
+  hackculture.io 2026-11-10: "measure task success, execution steps, tool
+  calls, token usage, cost, and completion time across repeated runs...
+  test how agents respond to failing tools, unavailable models, and
+  misleading instructions, while providing a comparison interface with
+  detailed execution traces") — this submission covers the **accuracy and
+  calibration half** (task-success quality, confidence trustworthiness) of
+  that spec with a real, working, production-integrated feature. It does
+  **not yet** cover execution-trace metrics (steps/tool calls/tokens/cost/
+  completion time per run) or fault-injection scenarios (failing tools,
+  unavailable models, misleading instructions) — those are documented as
+  not-yet-built roadmap items (see the pitch deck, slide 7), not claimed as
+  done.
 
 ## Links
 
@@ -230,10 +253,12 @@ local CLI script for teams that only want the Python harness.
   used to point at, `dev-tools/openjev`, was a stale duplicate removed on
   2026-11-09; `github.com/caelum0x/openjev` is the sole real repo now.)
 - Pitch deck: `hackathons/geekroom-2026/PITCH-DECK.md` — a real Marp-format
-  deck (10 slides, YAML front matter), exportable to PPTX/PDF in one
-  command: `npx @marp-team/marp-cli@latest PITCH-DECK.md --pptx -o
-  PITCH-DECK.pptx` (verified working 2026-11-10; a built `PITCH-DECK.pptx`
-  is committed alongside the source for judges who want the file directly).
+  deck (11 slides — title + 10 numbered sections — YAML front matter),
+  exportable to PPTX/PDF in one command: `npx @marp-team/marp-cli@latest
+  PITCH-DECK.md --pptx -o PITCH-DECK.pptx` (re-verified live 2026-11-10 via
+  `unzip -l PITCH-DECK.pptx`: 11 real slide XML parts, 3.1MB file, valid
+  zip; a built `PITCH-DECK.pptx` is committed alongside the source for
+  judges who want the file directly).
 - Live-in-repo capability (after `npm run dev`):
   `http://localhost:8080/leaderboard` (gold-suite tab, "Community submitted"
   rows) and `http://localhost:8080/submit-model` (the submission form).

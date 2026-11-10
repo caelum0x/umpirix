@@ -11,7 +11,8 @@ description: Geek Room Global AI Hackathon — Benchmarking Platform for AI Agen
 Geek Room Global AI Hackathon · Track: "Build a Benchmarking Platform for AI Agents, Not Just Models"
 
 Read time: under 2 minutes as Markdown. Export to slides with Marp (command
-below) for a projector/PDF/PPTX version. 10 slides, separated by `---`.
+below) for a projector/PDF/PPTX version. 11 slides (title + 10 numbered
+sections below), separated by `---`.
 
 **Export this deck to real slides, one command, no setup beyond Node:**
 

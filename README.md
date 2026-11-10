@@ -145,6 +145,18 @@ What a System One model alone does not give you:
   `src/lib/content/leaderboard.json` (rendered at `/leaderboard`). With
   `LEADERBOARD_PUBLIC=1` it also scores Banking77, CLINC150 (with its
   out-of-scope queries) and AG News, downloaded at run time into `.cache/`.
+- **Benchmark Submissions.** `/submit-model` lets a third party point a live
+  HTTP endpoint or a precomputed answers file at the same gold suite and
+  scoring engine the built-in models use (accuracy, strict pass rate, ECE,
+  adaptive ECE, MCE, Brier, NLL, per-question-type breakdown), auth- and
+  quota-checked through the existing API-key system and SSRF-guarded before
+  any submitted URL is called. Completed runs show up as extra
+  "Community submitted" rows on `/leaderboard`'s gold-suite tab, next to
+  OpenJev's own models. This is the feature behind our Geek Room Global AI
+  Hackathon entry — see
+  [`hackathons/geekroom-2026/HACKATHON-SUBMISSION.md`](hackathons/geekroom-2026/HACKATHON-SUBMISSION.md)
+  for the full writeup, the problem-statement fit ("a benchmarking platform
+  for AI agents, not just models"), and a recorded demo.
 - **Signed audit reports.** `GET /v1/reports/:calibrationId` (`?format=html` for a
   printable copy) bundles a calibration's maps, raw vs calibrated ECE / Brier, the
   recommended threshold, drift history and shadow agreement, signed with
