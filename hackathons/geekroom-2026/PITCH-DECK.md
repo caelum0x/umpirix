@@ -4,6 +4,20 @@ theme: default
 paginate: true
 title: OpenJev — Benchmark Submissions
 description: Geek Room Global AI Hackathon — Benchmarking Platform for AI Agents
+style: |
+  section {
+    font-size: 19.5px;
+    line-height: 1.32;
+    padding: 40px 56px;
+  }
+  section h1 { font-size: 36px; margin-bottom: 0.26em; }
+  section h2 { font-size: 28px; margin-bottom: 0.3em; }
+  section p, section li { margin: 0.22em 0; }
+  section ol, section ul { margin: 0.24em 0; padding-left: 1.1em; }
+  section pre { font-size: 14px; line-height: 1.28; padding: 0.45em 0.65em; }
+  section code { font-size: 0.86em; }
+  section table { font-size: 16px; }
+  section table th, section table td { padding: 0.3em 0.55em; }
 ---
 
 # OpenJev — Benchmark Submissions
@@ -230,37 +244,23 @@ Two distinct, honest roles — neither is "call an LLM and hope":
 
 Model benchmarking has converged on "did it get the right answer." Agent
 benchmarking needs a second axis: **can you trust the confidence it
-reported?** Benchmark Submissions makes that axis a one-form, no-setup
-check for anyone, reusing a production calibration engine instead of asking
-every team to write their own ECE/Brier/NLL math from scratch.
+reported?** Benchmark Submissions makes that a one-form, no-setup check,
+reusing a production calibration engine instead of a one-off script.
 
-**Update, 2026-11-10: the execution-trace + fault-injection line below
-shipped for real** (see slide 4) — steps/outbound-call count, latency
-p50/p95, tokens + cost when reported, error/timeout counts, and a
-deterministic fault-injection mode reporting robustness (faulted vs. clean
-accuracy), live as real leaderboard columns and a per-submission trace view.
-One honest remaining gap: the 93 gold cases are single-turn, so today's
-trace is one call per case — the schema (separate `steps`/`outboundCalls`
-counters) is built to extend to a real multi-step/multi-tool-call agent
-trace, but nothing here exercises more than one call per case yet.
+**Shipped for real, 2026-11-10** (see slide 4): execution trace (steps,
+latency p50/p95, tokens, cost, errors) and deterministic fault injection
+reporting robustness, live as real leaderboard columns and a per-submission
+trace view. Honest gap: the 93 gold cases are single-turn, so today's trace
+is one call per case — the schema (`steps`/`outboundCalls`) already
+supports more without a shape change, but no runner exercises it yet.
 
-Roadmap if this keeps going past the hackathon (honest, not promised — none
-of this is built yet):
-- A hosted, public OpenJev instance so a judge (or anyone) can submit
-  without cloning the repo.
-- A background job queue so endpoint submissions don't block on 93
-  sequential round trips.
-- Pluggable gold sets, so a team can benchmark a different kind of agent on
-  this same calibration-grade engine, not just OpenJev's own case set.
-- A real multi-step/multi-tool-call agent runner (today's trace is one call
-  per gold case; the schema already supports more without a shape change,
-  but no runner exercises it yet) and named fault kinds for "unavailable
-  model" / "misleading instructions" specifically, rather than approximating
-  them with `server_error`/`malformed`.
-
-**Repo:** `github.com/caelum0x/openjev` · **Try it live (self-hosted):**
-`/leaderboard` and `/submit-model` after `npm run dev` · **Full writeup:**
-`hackathons/geekroom-2026/HACKATHON-SUBMISSION.md`
+Roadmap past the hackathon (honest, not promised — none of this is built):
+- A hosted, public OpenJev instance, so a judge can submit without cloning.
+- A background job queue, so submissions don't block on 93 sequential calls.
+- Pluggable gold sets, so a team can benchmark a different kind of agent.
+- A real multi-step agent runner, and named fault kinds for "unavailable
+  model" / "misleading instructions" (today approximated by
+  `server_error`/`malformed`).
 
 ---
 

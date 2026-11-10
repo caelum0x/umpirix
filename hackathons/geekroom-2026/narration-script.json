@@ -1,0 +1,13 @@
+[
+  {"id":"l1","char":"crisp","start":0.0,"text":"Most AI benchmarks ask one question: did the model get the right answer."},
+  {"id":"l2","char":"crisp","start":10.0,"text":"But an agent that sounds confident and is still wrong often is dangerous in a way raw accuracy never shows."},
+  {"id":"l3","char":"crisp","start":20.0,"say":"This platform runs a real internal evaluation and opens it to anyone. Point your own endpoint, or upload precomputed answers, at the same ninety three case gold suite.","text":"This platform runs a real internal evaluation and opens it to anyone. Point your own endpoint, or upload precomputed answers, at the same 93 case gold suite."},
+  {"id":"l4","char":"crisp","start":32.0,"text":"Here it is, live. Create an API key, then submit real models through the actual submit model page."},
+  {"id":"l5","char":"crisp","start":44.0,"text":"The first model lands in the high 80s for accuracy. A blind baseline, submitted the same way, lands far behind it."},
+  {"id":"l6","char":"crisp","start":56.0,"text":"The third submission turns on fault injection: real injected timeouts and server errors, replayed against the same model."},
+  {"id":"l7","char":"crisp","start":68.0,"text":"Clean accuracy stays in the high 80s. Under fault injection, it collapses into the single digits, a real measured robustness score."},
+  {"id":"l8","char":"crisp","start":80.0,"text":"Every run also carries a real execution trace: steps, latency, tokens, and cost."},
+  {"id":"l9","char":"crisp","start":90.0,"text":"All three submissions land live on the public leaderboard, with trace and robustness columns next to this platform's own models."},
+  {"id":"l10","char":"crisp","start":102.0,"text":"That is the other half of the theme: benchmarking agents, not just models. Execution and robustness, not only accuracy."},
+  {"id":"l11","char":"crisp","start":114.0,"text":"This project is open source. Clone the repository and run submit model yourself."}
+]

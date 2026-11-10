@@ -176,17 +176,26 @@ judge could watch. Closed that gap with two real additions, neither of which
 touched `benchmark-scoring.ts` / `benchmark-submissions.server.ts` /
 `outbound-guard.server.ts`:
 
-- **`hackathons/geekroom-2026/demo.mp4`** (poster: `poster.png`, raw capture:
-  `demo-raw.webm`) — a real Playwright-driven Chromium screen recording
-  against an actual running `npm run dev` instance: create a real API key on
-  `/keys`, submit **two** real, different answer sources through the actual
-  `/submit-model` form, then scroll to the live `/leaderboard` rows showing
-  the real computed scores. No staged footage, no mocked UI — built by
-  `hackathons/geekroom-2026/record-demo.mjs`. **Re-recorded 2026-11-10**
-  (same script, extended) to add a THIRD submission with "Stress-test with
-  fault injection" checked, showing the real "Execution trace" +
-  "Robustness under faults" cards and the leaderboard's new trace/
-  robustness columns — real h264, 1280x800, 33.1s, ~1.0MB.
+- **`hackathons/geekroom-2026/demo.mp4`** (poster: `poster.png`) — a real
+  Playwright-driven Chromium screen recording against an actual running
+  `npm run dev` instance: create a real API key on `/keys`, submit **three**
+  real, different answer sources through the actual `/submit-model` form
+  (`system-one-replay`, `uniform-baseline-v1`, and `trace-fault-demo` with
+  "Stress-test with fault injection" checked), then the live `/leaderboard`
+  rows showing the real computed scores. No staged footage, no mocked UI.
+  The original 33s silent capture (built by
+  `hackathons/geekroom-2026/record-demo.mjs`, raw source:
+  `demo-raw.webm`) is kept as `demo-v1-33s-silent.mp4`. **Upgraded
+  2026-11-11** to a 120s narrated cut (`build-demo-video.py`): the same real
+  captured frames (slowed/held/gently zoomed, never fabricated), a real
+  Deepgram Aura-2 narration track with nova-3 round-trip-verified word
+  timing (`narration-script.json` → `narration-lines.json`, built by
+  `plans/gtm/tools/deepgram_voice.py`) driving burned-in captions, and a
+  handful of plain typographic title/outro cards (no AI-generated footage
+  anywhere). Mastered to -14.6 LUFS integrated / -2.3 dBTP true peak
+  (`alimiter`, not `loudnorm` apply mode) — real h264, 1280x800, 119.8s,
+  ~5.6MB. Every contact-sheet frame was reviewed for overflow/legibility
+  before shipping.
 - **A second, genuinely different example submission: `uniform-baseline-v1`**
   — not another replay of `system-one`. It is a content-blind uninformed
   baseline (`hackathons/geekroom-2026/generate-baseline-submission.ts`): for
@@ -372,12 +381,19 @@ local CLI script for teams that only want the Python harness.
   used to point at, `dev-tools/openjev`, was a stale duplicate removed on
   2026-11-09; `github.com/caelum0x/openjev` is the sole real repo now.)
 - Pitch deck: `hackathons/geekroom-2026/PITCH-DECK.md` — a real Marp-format
-  deck (11 slides — title + 10 numbered sections — YAML front matter),
+  deck (11 slides — title + 10 numbered sections — YAML front matter with a
+  tuned `style:` block so every slide's real content fits the frame),
   exportable to PPTX/PDF in one command: `npx @marp-team/marp-cli@latest
-  PITCH-DECK.md --pptx -o PITCH-DECK.pptx` (re-verified live 2026-11-10 via
-  `unzip -l PITCH-DECK.pptx`: 11 real slide XML parts, ~3.2MB file, valid
-  zip; a built `PITCH-DECK.pptx` is committed alongside the source for
-  judges who want the file directly).
+  PITCH-DECK.md --pptx -o PITCH-DECK.pptx` / `--pdf -o PITCH-DECK.pdf`
+  (re-verified live 2026-11-11 via `unzip -l`/`unzip -t PITCH-DECK.pptx`: 90
+  real parts incl. 11 slide images, ~3.3MB, valid zip; `pdfinfo
+  PITCH-DECK.pdf`: 11 pages, valid PDF 1.7; every slide was also rendered to
+  PNG via `--images png` and visually reviewed — 8 of 11 slides were
+  overflowing/truncating real content off the bottom of the frame before
+  this pass, fixed by a smaller/tighter `style:` block plus trimming one
+  slide's duplicate repo-link paragraph, not by deleting any claim). Built
+  `PITCH-DECK.pptx` and `PITCH-DECK.pdf` are committed alongside the source
+  for judges who want the file directly.
 - Live-in-repo capability (after `npm run dev`):
   `http://localhost:8080/leaderboard` (gold-suite tab, "Community submitted"
   rows) and `http://localhost:8080/submit-model` (the submission form).
@@ -399,9 +415,14 @@ local CLI script for teams that only want the Python harness.
 - The earlier, smaller Python addition this supersedes as the primary
   submission: `otsone/laya_mlx/eval_external.py`,
   `otsone/tests/test_eval_external.py`.
-- Recorded demo + second example submission (2026-11-09):
-  `hackathons/geekroom-2026/demo.mp4` (poster: `poster.png`, raw capture:
+- Recorded demo + second example submission (2026-11-09), upgraded to a
+  120s narrated cut (2026-11-11):
+  `hackathons/geekroom-2026/demo.mp4` (poster: `poster.png`; original 33s
+  silent capture kept as `demo-v1-33s-silent.mp4`, raw source:
   `demo-raw.webm`), `hackathons/geekroom-2026/record-demo.mjs`,
+  `hackathons/geekroom-2026/build-demo-video.py`,
+  `hackathons/geekroom-2026/narration-script.json`,
+  `hackathons/geekroom-2026/narration-lines.json`,
   `hackathons/geekroom-2026/generate-baseline-submission.ts`,
   `hackathons/geekroom-2026/generate-system-one-replay.ts`,
   `hackathons/geekroom-2026/uniform-baseline-v1-answers.json`,

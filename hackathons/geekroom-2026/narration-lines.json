@@ -1,0 +1,1152 @@
+{
+  "lines": [
+    {
+      "id": "l1",
+      "voice": "aura-2-asteria-en",
+      "dur": 4.848,
+      "gain_db": 7.1,
+      "transcript": "Most AI benchmarks ask one question: Did the model get the right answer?",
+      "words": [
+        {
+          "w": "Most",
+          "start": 0.0,
+          "end": 0.56
+        },
+        {
+          "w": "AI",
+          "start": 0.56,
+          "end": 0.96
+        },
+        {
+          "w": "benchmarks",
+          "start": 0.96,
+          "end": 1.6
+        },
+        {
+          "w": "ask",
+          "start": 1.6,
+          "end": 1.92
+        },
+        {
+          "w": "one",
+          "start": 1.92,
+          "end": 2.24
+        },
+        {
+          "w": "question:",
+          "start": 2.24,
+          "end": 2.96
+        },
+        {
+          "w": "did",
+          "start": 3.04,
+          "end": 3.36
+        },
+        {
+          "w": "the",
+          "start": 3.36,
+          "end": 3.44
+        },
+        {
+          "w": "model",
+          "start": 3.44,
+          "end": 3.68
+        },
+        {
+          "w": "get",
+          "start": 3.68,
+          "end": 4.0
+        },
+        {
+          "w": "the",
+          "start": 4.0,
+          "end": 4.08
+        },
+        {
+          "w": "right",
+          "start": 4.08,
+          "end": 4.32
+        },
+        {
+          "w": "answer.",
+          "start": 4.32,
+          "end": 4.72
+        }
+      ],
+      "char": "crisp",
+      "start": 0.0,
+      "text": "Most AI benchmarks ask one question: did the model get the right answer."
+    },
+    {
+      "id": "l2",
+      "voice": "aura-2-asteria-en",
+      "dur": 6.984,
+      "gain_db": 9.09,
+      "transcript": "But an agent that sounds confident and is still wrong often is dangerous in a way raw accuracy never shows.",
+      "words": [
+        {
+          "w": "But",
+          "start": 10.16,
+          "end": 10.48
+        },
+        {
+          "w": "an",
+          "start": 10.48,
+          "end": 10.72
+        },
+        {
+          "w": "agent",
+          "start": 10.72,
+          "end": 10.96
+        },
+        {
+          "w": "that",
+          "start": 10.96,
+          "end": 11.2
+        },
+        {
+          "w": "sounds",
+          "start": 11.2,
+          "end": 11.52
+        },
+        {
+          "w": "confident",
+          "start": 11.52,
+          "end": 11.92
+        },
+        {
+          "w": "and",
+          "start": 11.92,
+          "end": 12.16
+        },
+        {
+          "w": "is",
+          "start": 12.16,
+          "end": 12.4
+        },
+        {
+          "w": "still",
+          "start": 12.4,
+          "end": 12.64
+        },
+        {
+          "w": "wrong",
+          "start": 12.64,
+          "end": 13.04
+        },
+        {
+          "w": "often",
+          "start": 13.04,
+          "end": 13.52
+        },
+        {
+          "w": "is",
+          "start": 13.52,
+          "end": 13.92
+        },
+        {
+          "w": "dangerous",
+          "start": 13.92,
+          "end": 14.4
+        },
+        {
+          "w": "in",
+          "start": 14.4,
+          "end": 14.72
+        },
+        {
+          "w": "a",
+          "start": 14.72,
+          "end": 14.8
+        },
+        {
+          "w": "way",
+          "start": 14.8,
+          "end": 14.96
+        },
+        {
+          "w": "raw",
+          "start": 14.96,
+          "end": 15.36
+        },
+        {
+          "w": "accuracy",
+          "start": 15.36,
+          "end": 16.08
+        },
+        {
+          "w": "never",
+          "start": 16.08,
+          "end": 16.56
+        },
+        {
+          "w": "shows.",
+          "start": 16.56,
+          "end": 16.88
+        }
+      ],
+      "char": "crisp",
+      "start": 10.0,
+      "text": "But an agent that sounds confident and is still wrong often is dangerous in a way raw accuracy never shows."
+    },
+    {
+      "id": "l3",
+      "voice": "aura-2-asteria-en",
+      "dur": 9.936,
+      "gain_db": 11.32,
+      "transcript": "This platform runs a real internal evaluation and opens it to anyone. Point your own endpoint or upload precomputed answers at the same 93 case gold suite.",
+      "words": [
+        {
+          "w": "This",
+          "start": 20.08,
+          "end": 20.48
+        },
+        {
+          "w": "platform",
+          "start": 20.48,
+          "end": 20.96
+        },
+        {
+          "w": "runs",
+          "start": 20.96,
+          "end": 21.28
+        },
+        {
+          "w": "a",
+          "start": 21.28,
+          "end": 21.44
+        },
+        {
+          "w": "real",
+          "start": 21.44,
+          "end": 21.6
+        },
+        {
+          "w": "internal",
+          "start": 21.6,
+          "end": 22.0
+        },
+        {
+          "w": "evaluation",
+          "start": 22.0,
+          "end": 22.72
+        },
+        {
+          "w": "and",
+          "start": 22.72,
+          "end": 22.96
+        },
+        {
+          "w": "opens",
+          "start": 22.96,
+          "end": 23.28
+        },
+        {
+          "w": "it",
+          "start": 23.28,
+          "end": 23.44
+        },
+        {
+          "w": "to",
+          "start": 23.44,
+          "end": 23.6
+        },
+        {
+          "w": "anyone.",
+          "start": 23.6,
+          "end": 24.32
+        },
+        {
+          "w": "Point",
+          "start": 24.48,
+          "end": 24.8
+        },
+        {
+          "w": "your",
+          "start": 24.8,
+          "end": 25.04
+        },
+        {
+          "w": "own",
+          "start": 25.04,
+          "end": 25.2
+        },
+        {
+          "w": "endpoint,",
+          "start": 25.2,
+          "end": 25.68
+        },
+        {
+          "w": "or",
+          "start": 25.68,
+          "end": 26.0
+        },
+        {
+          "w": "upload",
+          "start": 26.0,
+          "end": 26.4
+        },
+        {
+          "w": "precomputed",
+          "start": 26.4,
+          "end": 27.12
+        },
+        {
+          "w": "answers,",
+          "start": 27.12,
+          "end": 27.52
+        },
+        {
+          "w": "at",
+          "start": 27.52,
+          "end": 27.84
+        },
+        {
+          "w": "the",
+          "start": 27.84,
+          "end": 28.0
+        },
+        {
+          "w": "same",
+          "start": 28.0,
+          "end": 28.24
+        },
+        {
+          "w": "93",
+          "start": 28.24,
+          "end": 28.8
+        },
+        {
+          "w": "case",
+          "start": 28.8,
+          "end": 29.12
+        },
+        {
+          "w": "gold",
+          "start": 29.12,
+          "end": 29.44
+        },
+        {
+          "w": "suite.",
+          "start": 29.44,
+          "end": 29.84
+        }
+      ],
+      "char": "crisp",
+      "start": 20.0,
+      "text": "This platform runs a real internal evaluation and opens it to anyone. Point your own endpoint, or upload precomputed answers, at the same 93 case gold suite."
+    },
+    {
+      "id": "l4",
+      "voice": "aura-2-asteria-en",
+      "dur": 6.768,
+      "gain_db": 8.93,
+      "transcript": "Here it is live. Create an API key, then submit real models through the actual submit model page.",
+      "words": [
+        {
+          "w": "Here",
+          "start": 32.24,
+          "end": 32.64
+        },
+        {
+          "w": "it",
+          "start": 32.64,
+          "end": 32.8
+        },
+        {
+          "w": "is,",
+          "start": 32.8,
+          "end": 32.88
+        },
+        {
+          "w": "live.",
+          "start": 32.88,
+          "end": 33.52
+        },
+        {
+          "w": "Create",
+          "start": 33.52,
+          "end": 33.84
+        },
+        {
+          "w": "an",
+          "start": 33.84,
+          "end": 34.0
+        },
+        {
+          "w": "API",
+          "start": 34.0,
+          "end": 34.48
+        },
+        {
+          "w": "key,",
+          "start": 34.48,
+          "end": 35.12
+        },
+        {
+          "w": "then",
+          "start": 35.12,
+          "end": 35.2
+        },
+        {
+          "w": "submit",
+          "start": 35.2,
+          "end": 35.6
+        },
+        {
+          "w": "real",
+          "start": 35.6,
+          "end": 36.0
+        },
+        {
+          "w": "models",
+          "start": 36.0,
+          "end": 36.48
+        },
+        {
+          "w": "through",
+          "start": 36.48,
+          "end": 36.8
+        },
+        {
+          "w": "the",
+          "start": 36.8,
+          "end": 37.04
+        },
+        {
+          "w": "actual",
+          "start": 37.04,
+          "end": 37.44
+        },
+        {
+          "w": "submit",
+          "start": 37.44,
+          "end": 37.92
+        },
+        {
+          "w": "model",
+          "start": 37.92,
+          "end": 38.32
+        },
+        {
+          "w": "page.",
+          "start": 38.32,
+          "end": 38.64
+        }
+      ],
+      "char": "crisp",
+      "start": 32.0,
+      "text": "Here it is, live. Create an API key, then submit real models through the actual submit model page."
+    },
+    {
+      "id": "l5",
+      "voice": "aura-2-asteria-en",
+      "dur": 7.248,
+      "gain_db": 9.66,
+      "transcript": "The first model lands in the high 80s for accuracy. A blind baseline submitted the same way lands far behind it.",
+      "words": [
+        {
+          "w": "The",
+          "start": 44.16,
+          "end": 44.48
+        },
+        {
+          "w": "first",
+          "start": 44.48,
+          "end": 44.72
+        },
+        {
+          "w": "model",
+          "start": 44.72,
+          "end": 44.96
+        },
+        {
+          "w": "lands",
+          "start": 44.96,
+          "end": 45.28
+        },
+        {
+          "w": "in",
+          "start": 45.28,
+          "end": 45.44
+        },
+        {
+          "w": "the",
+          "start": 45.44,
+          "end": 45.52
+        },
+        {
+          "w": "high",
+          "start": 45.52,
+          "end": 45.68
+        },
+        {
+          "w": "80s",
+          "start": 45.68,
+          "end": 46.08
+        },
+        {
+          "w": "for",
+          "start": 46.08,
+          "end": 46.24
+        },
+        {
+          "w": "accuracy.",
+          "start": 46.24,
+          "end": 47.12
+        },
+        {
+          "w": "A",
+          "start": 47.2,
+          "end": 47.44
+        },
+        {
+          "w": "blind",
+          "start": 47.44,
+          "end": 47.76
+        },
+        {
+          "w": "baseline,",
+          "start": 47.76,
+          "end": 48.24
+        },
+        {
+          "w": "submitted",
+          "start": 48.24,
+          "end": 48.72
+        },
+        {
+          "w": "the",
+          "start": 48.72,
+          "end": 48.96
+        },
+        {
+          "w": "same",
+          "start": 48.96,
+          "end": 49.12
+        },
+        {
+          "w": "way,",
+          "start": 49.12,
+          "end": 49.68
+        },
+        {
+          "w": "lands",
+          "start": 49.76,
+          "end": 50.24
+        },
+        {
+          "w": "far",
+          "start": 50.24,
+          "end": 50.56
+        },
+        {
+          "w": "behind",
+          "start": 50.56,
+          "end": 50.88
+        },
+        {
+          "w": "it.",
+          "start": 50.88,
+          "end": 51.12
+        }
+      ],
+      "char": "crisp",
+      "start": 44.0,
+      "text": "The first model lands in the high 80s for accuracy. A blind baseline, submitted the same way, lands far behind it."
+    },
+    {
+      "id": "l6",
+      "voice": "aura-2-asteria-en",
+      "dur": 7.824,
+      "gain_db": 8.5,
+      "transcript": "The third submission turns on fault injection, real injected timeouts, and server errors replayed against the same model.",
+      "words": [
+        {
+          "w": "The",
+          "start": 56.08,
+          "end": 56.4
+        },
+        {
+          "w": "third",
+          "start": 56.4,
+          "end": 56.72
+        },
+        {
+          "w": "submission",
+          "start": 56.72,
+          "end": 57.12
+        },
+        {
+          "w": "turns",
+          "start": 57.12,
+          "end": 57.52
+        },
+        {
+          "w": "on",
+          "start": 57.52,
+          "end": 57.68
+        },
+        {
+          "w": "fault",
+          "start": 57.68,
+          "end": 58.0
+        },
+        {
+          "w": "injection:",
+          "start": 58.0,
+          "end": 58.88
+        },
+        {
+          "w": "real",
+          "start": 59.04,
+          "end": 59.36
+        },
+        {
+          "w": "injected",
+          "start": 59.36,
+          "end": 59.76
+        },
+        {
+          "w": "timeouts",
+          "start": 59.76,
+          "end": 60.64
+        },
+        {
+          "w": "and",
+          "start": 60.64,
+          "end": 60.72
+        },
+        {
+          "w": "server",
+          "start": 60.72,
+          "end": 61.12
+        },
+        {
+          "w": "errors,",
+          "start": 61.12,
+          "end": 61.92
+        },
+        {
+          "w": "replayed",
+          "start": 61.92,
+          "end": 62.64
+        },
+        {
+          "w": "against",
+          "start": 62.64,
+          "end": 62.88
+        },
+        {
+          "w": "the",
+          "start": 62.88,
+          "end": 63.12
+        },
+        {
+          "w": "same",
+          "start": 63.12,
+          "end": 63.28
+        },
+        {
+          "w": "model.",
+          "start": 63.28,
+          "end": 63.68
+        }
+      ],
+      "char": "crisp",
+      "start": 56.0,
+      "text": "The third submission turns on fault injection: real injected timeouts and server errors, replayed against the same model."
+    },
+    {
+      "id": "l7",
+      "voice": "aura-2-asteria-en",
+      "dur": 8.688,
+      "gain_db": 10.1,
+      "transcript": "Clean accuracy stays in the high 80s. Under fault injection, it collapses into the single digits, a real measured robustness score.",
+      "words": [
+        {
+          "w": "Clean",
+          "start": 68.08,
+          "end": 68.64
+        },
+        {
+          "w": "accuracy",
+          "start": 68.64,
+          "end": 69.2
+        },
+        {
+          "w": "stays",
+          "start": 69.2,
+          "end": 69.6
+        },
+        {
+          "w": "in",
+          "start": 69.6,
+          "end": 69.76
+        },
+        {
+          "w": "the",
+          "start": 69.76,
+          "end": 69.84
+        },
+        {
+          "w": "high",
+          "start": 69.84,
+          "end": 70.0
+        },
+        {
+          "w": "80s.",
+          "start": 70.0,
+          "end": 70.8
+        },
+        {
+          "w": "Under",
+          "start": 71.04,
+          "end": 71.28
+        },
+        {
+          "w": "fault",
+          "start": 71.28,
+          "end": 71.68
+        },
+        {
+          "w": "injection,",
+          "start": 71.68,
+          "end": 72.48
+        },
+        {
+          "w": "it",
+          "start": 72.64,
+          "end": 72.88
+        },
+        {
+          "w": "collapses",
+          "start": 72.88,
+          "end": 73.44
+        },
+        {
+          "w": "into",
+          "start": 73.44,
+          "end": 73.68
+        },
+        {
+          "w": "the",
+          "start": 73.68,
+          "end": 73.84
+        },
+        {
+          "w": "single",
+          "start": 73.84,
+          "end": 74.16
+        },
+        {
+          "w": "digits,",
+          "start": 74.16,
+          "end": 74.72
+        },
+        {
+          "w": "a",
+          "start": 74.72,
+          "end": 74.88
+        },
+        {
+          "w": "real",
+          "start": 74.88,
+          "end": 75.12
+        },
+        {
+          "w": "measured",
+          "start": 75.12,
+          "end": 75.52
+        },
+        {
+          "w": "robustness",
+          "start": 75.52,
+          "end": 76.08
+        },
+        {
+          "w": "score.",
+          "start": 76.08,
+          "end": 76.56
+        }
+      ],
+      "char": "crisp",
+      "start": 68.0,
+      "text": "Clean accuracy stays in the high 80s. Under fault injection, it collapses into the single digits, a real measured robustness score."
+    },
+    {
+      "id": "l8",
+      "voice": "aura-2-asteria-en",
+      "dur": 6.264,
+      "gain_db": 10.08,
+      "transcript": "Every run also carries a real execution trace, steps, latency, tokens, and cost.",
+      "words": [
+        {
+          "w": "Every",
+          "start": 80.08,
+          "end": 80.56
+        },
+        {
+          "w": "run",
+          "start": 80.56,
+          "end": 80.88
+        },
+        {
+          "w": "also",
+          "start": 80.88,
+          "end": 81.2
+        },
+        {
+          "w": "carries",
+          "start": 81.2,
+          "end": 81.6
+        },
+        {
+          "w": "a",
+          "start": 81.6,
+          "end": 81.76
+        },
+        {
+          "w": "real",
+          "start": 81.76,
+          "end": 81.92
+        },
+        {
+          "w": "execution",
+          "start": 81.92,
+          "end": 82.48
+        },
+        {
+          "w": "trace:",
+          "start": 82.48,
+          "end": 83.2
+        },
+        {
+          "w": "steps,",
+          "start": 83.2,
+          "end": 83.84
+        },
+        {
+          "w": "latency,",
+          "start": 83.84,
+          "end": 84.72
+        },
+        {
+          "w": "tokens,",
+          "start": 84.8,
+          "end": 85.6
+        },
+        {
+          "w": "and",
+          "start": 85.6,
+          "end": 85.68
+        },
+        {
+          "w": "cost.",
+          "start": 85.68,
+          "end": 86.16
+        }
+      ],
+      "char": "crisp",
+      "start": 80.0,
+      "text": "Every run also carries a real execution trace: steps, latency, tokens, and cost."
+    },
+    {
+      "id": "l9",
+      "voice": "aura-2-asteria-en",
+      "dur": 7.104,
+      "gain_db": 9.68,
+      "transcript": "All three submissions land live on the public leaderboard with trace and robustness columns next to this platform's own models.",
+      "words": [
+        {
+          "w": "All",
+          "start": 90.0,
+          "end": 90.48
+        },
+        {
+          "w": "three",
+          "start": 90.48,
+          "end": 90.8
+        },
+        {
+          "w": "submissions",
+          "start": 90.8,
+          "end": 91.2
+        },
+        {
+          "w": "land",
+          "start": 91.2,
+          "end": 91.6
+        },
+        {
+          "w": "live",
+          "start": 91.6,
+          "end": 92.0
+        },
+        {
+          "w": "on",
+          "start": 92.0,
+          "end": 92.16
+        },
+        {
+          "w": "the",
+          "start": 92.16,
+          "end": 92.32
+        },
+        {
+          "w": "public",
+          "start": 92.32,
+          "end": 92.64
+        },
+        {
+          "w": "leaderboard,",
+          "start": 92.64,
+          "end": 93.2
+        },
+        {
+          "w": "with",
+          "start": 93.2,
+          "end": 93.44
+        },
+        {
+          "w": "trace",
+          "start": 93.44,
+          "end": 93.84
+        },
+        {
+          "w": "and",
+          "start": 93.84,
+          "end": 94.08
+        },
+        {
+          "w": "robustness",
+          "start": 94.08,
+          "end": 94.56
+        },
+        {
+          "w": "columns",
+          "start": 94.56,
+          "end": 95.04
+        },
+        {
+          "w": "next",
+          "start": 95.04,
+          "end": 95.36
+        },
+        {
+          "w": "to",
+          "start": 95.36,
+          "end": 95.52
+        },
+        {
+          "w": "this",
+          "start": 95.52,
+          "end": 95.76
+        },
+        {
+          "w": "platform's",
+          "start": 95.76,
+          "end": 96.32
+        },
+        {
+          "w": "own",
+          "start": 96.32,
+          "end": 96.56
+        },
+        {
+          "w": "models.",
+          "start": 96.56,
+          "end": 96.96
+        }
+      ],
+      "char": "crisp",
+      "start": 90.0,
+      "text": "All three submissions land live on the public leaderboard, with trace and robustness columns next to this platform's own models."
+    },
+    {
+      "id": "l10",
+      "voice": "aura-2-asteria-en",
+      "dur": 8.496,
+      "gain_db": 9.61,
+      "transcript": "That is the other half of the theme, benchmarking agents, not just models, execution and robustness, not only accuracy.",
+      "words": [
+        {
+          "w": "That",
+          "start": 102.08,
+          "end": 102.48
+        },
+        {
+          "w": "is",
+          "start": 102.48,
+          "end": 102.72
+        },
+        {
+          "w": "the",
+          "start": 102.72,
+          "end": 102.88
+        },
+        {
+          "w": "other",
+          "start": 102.88,
+          "end": 103.12
+        },
+        {
+          "w": "half",
+          "start": 103.12,
+          "end": 103.36
+        },
+        {
+          "w": "of",
+          "start": 103.36,
+          "end": 103.52
+        },
+        {
+          "w": "the",
+          "start": 103.52,
+          "end": 103.68
+        },
+        {
+          "w": "theme:",
+          "start": 103.68,
+          "end": 104.32
+        },
+        {
+          "w": "benchmarking",
+          "start": 104.4,
+          "end": 104.88
+        },
+        {
+          "w": "agents,",
+          "start": 104.88,
+          "end": 105.6
+        },
+        {
+          "w": "not",
+          "start": 105.6,
+          "end": 105.76
+        },
+        {
+          "w": "just",
+          "start": 105.76,
+          "end": 106.0
+        },
+        {
+          "w": "models.",
+          "start": 106.0,
+          "end": 106.72
+        },
+        {
+          "w": "Execution",
+          "start": 106.96,
+          "end": 107.68
+        },
+        {
+          "w": "and",
+          "start": 107.68,
+          "end": 108.0
+        },
+        {
+          "w": "robustness,",
+          "start": 108.0,
+          "end": 109.04
+        },
+        {
+          "w": "not",
+          "start": 109.2,
+          "end": 109.36
+        },
+        {
+          "w": "only",
+          "start": 109.36,
+          "end": 109.68
+        },
+        {
+          "w": "accuracy.",
+          "start": 109.68,
+          "end": 110.24
+        }
+      ],
+      "char": "crisp",
+      "start": 102.0,
+      "text": "That is the other half of the theme: benchmarking agents, not just models. Execution and robustness, not only accuracy."
+    },
+    {
+      "id": "l11",
+      "voice": "aura-2-asteria-en",
+      "dur": 4.824,
+      "gain_db": 9.76,
+      "transcript": "This project is open source. Clone the repository and run submit model yourself.",
+      "words": [
+        {
+          "w": "This",
+          "start": 114.16,
+          "end": 114.56
+        },
+        {
+          "w": "project",
+          "start": 114.56,
+          "end": 114.88
+        },
+        {
+          "w": "is",
+          "start": 114.88,
+          "end": 115.12
+        },
+        {
+          "w": "open",
+          "start": 115.12,
+          "end": 115.36
+        },
+        {
+          "w": "source.",
+          "start": 115.36,
+          "end": 115.92
+        },
+        {
+          "w": "Clone",
+          "start": 115.92,
+          "end": 116.32
+        },
+        {
+          "w": "the",
+          "start": 116.32,
+          "end": 116.48
+        },
+        {
+          "w": "repository",
+          "start": 116.48,
+          "end": 117.04
+        },
+        {
+          "w": "and",
+          "start": 117.04,
+          "end": 117.28
+        },
+        {
+          "w": "run",
+          "start": 117.28,
+          "end": 117.52
+        },
+        {
+          "w": "submit",
+          "start": 117.52,
+          "end": 117.92
+        },
+        {
+          "w": "model",
+          "start": 117.92,
+          "end": 118.24
+        },
+        {
+          "w": "yourself.",
+          "start": 118.24,
+          "end": 118.64
+        }
+      ],
+      "char": "crisp",
+      "start": 114.0,
+      "text": "This project is open source. Clone the repository and run submit model yourself."
+    }
+  ],
+  "duration": 119.824
+}
