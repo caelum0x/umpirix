@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "otsone"
-version = "0.2.0"
+version = "0.3.0"
 description = "OpenJev otsone: a calibrated typed-decision model toolkit (Choice/Score/Noul) for CPU/edge and Apple silicon. Trains and serves the flagship otsone-1 model; also runs the Laya models (Convai, Apache-2.0)."
 keywords = ["otsone", "openjev", "typed-decisions", "decision-model", "local-ai", "mlx", "onnx", "apple-silicon", "laya"]
 classifiers = [

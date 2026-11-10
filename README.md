@@ -257,6 +257,8 @@ never committed — see [docs/WEIGHTS.md](./docs/WEIGHTS.md).
 | `skills` | `cd skills && npm test` |
 | `otsone` | `cd otsone && uv sync --extra dev && uv run pytest` |
 
+See [`PUBLISHING.md`](./PUBLISHING.md) for how each package ships a release.
+
 ---
 
 ## Renamed from opentypesafe
