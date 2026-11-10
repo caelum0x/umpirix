@@ -225,10 +225,15 @@ local CLI script for teams that only want the Python harness.
 
 ## Links
 
-- Repo (source of truth): `~/products/dev-tools/openjev` (local; primary
-  development repo).
-- Public GitHub mirror: https://github.com/caelum0x/openjev — this is the
-  repo a judge would actually clone.
+- Repo (source of truth): https://github.com/caelum0x/openjev — this is the
+  repo a judge would actually clone. (The prior local dev clone this line
+  used to point at, `dev-tools/openjev`, was a stale duplicate removed on
+  2026-11-09; `github.com/caelum0x/openjev` is the sole real repo now.)
+- Pitch deck: `hackathons/geekroom-2026/PITCH-DECK.md` — a real Marp-format
+  deck (10 slides, YAML front matter), exportable to PPTX/PDF in one
+  command: `npx @marp-team/marp-cli@latest PITCH-DECK.md --pptx -o
+  PITCH-DECK.pptx` (verified working 2026-11-10; a built `PITCH-DECK.pptx`
+  is committed alongside the source for judges who want the file directly).
 - Live-in-repo capability (after `npm run dev`):
   `http://localhost:8080/leaderboard` (gold-suite tab, "Community submitted"
   rows) and `http://localhost:8080/submit-model` (the submission form).

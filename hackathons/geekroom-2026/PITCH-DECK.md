@@ -1,8 +1,25 @@
+---
+marp: true
+theme: default
+paginate: true
+title: OpenJev — Benchmark Submissions
+description: Geek Room Global AI Hackathon — Benchmarking Platform for AI Agents
+---
+
 # OpenJev — Benchmark Submissions
 ### A real benchmarking platform for AI agents, not just models
 Geek Room Global AI Hackathon · Track: "Build a Benchmarking Platform for AI Agents, Not Just Models"
 
-Read time: under 2 minutes. 8 slides, separated by `---`.
+Read time: under 2 minutes as Markdown. Export to slides with Marp (command
+below) for a projector/PDF/PPTX version. 10 slides, separated by `---`.
+
+**Export this deck to real slides, one command, no setup beyond Node:**
+
+```bash
+npx @marp-team/marp-cli@latest hackathons/geekroom-2026/PITCH-DECK.md \
+  --pptx -o hackathons/geekroom-2026/PITCH-DECK.pptx
+# or: --pdf -o PITCH-DECK.pdf   /   --html -o PITCH-DECK.html
+```
 
 ---
 
@@ -151,7 +168,35 @@ npm run gold          # 61 passed, 0 failed (unchanged by this work)
 
 ---
 
-## 6. Why this matters, and what's next
+## 6. Explanation of how AI is used in the solution
+
+Two distinct, honest roles — neither is "call an LLM and hope":
+
+1. **The thing being benchmarked is AI.** Every submission scores a
+   *typed-decision model* — the kind of judgment an AI agent makes between
+   tool calls (classify, route, gate, score-with-confidence). OpenJev's own
+   leaderboard models (`system-one`, lexical baselines) are exactly this
+   shape, and so is anything a third party submits.
+2. **The benchmarking math itself is calibration science, not an LLM
+   judge.** Accuracy/strict-pass/ECE/adaptive-ECE/MCE/Brier/NLL are computed
+   deterministically from the submitted model's own stated confidence vs.
+   the gold answer (`src/lib/jev/calibration.ts`) — there is no
+   LLM-as-judge step that could itself be miscalibrated or inconsistent
+   between runs. That determinism is a deliberate design choice: a
+   benchmarking platform that scores AI with more AI (an LLM judge) inherits
+   the judge's own unreliability; this one doesn't.
+3. **Where OpenJev's wider platform does call an LLM** (outside the
+   benchmarking feature itself): the typed-decision engine can be backed by
+   a hosted LLM provider (`src/lib/jev/llm.server.ts`, forced tool-call
+   answers from Anthropic/OpenAI-compatible APIs) as one of several
+   interchangeable engines behind the same typed contract — a submitter can
+   benchmark an LLM-backed agent exactly the same way as a pure classifier,
+   because the harness only cares about the `{choice/noul/score,
+   confidence}` shape coming back, not what produced it.
+
+---
+
+## 7. Why this matters, and what's next
 
 Model benchmarking has converged on "did it get the right answer." Agent
 benchmarking needs a second axis: **can you trust the confidence it
@@ -159,14 +204,53 @@ reported?** Benchmark Submissions makes that axis a one-form, no-setup
 check for anyone, reusing a production calibration engine instead of asking
 every team to write their own ECE/Brier/NLL math from scratch.
 
-What's next if this keeps going past the hackathon:
+Roadmap if this keeps going past the hackathon (honest, not promised —
+none of this is built yet):
 - A hosted, public OpenJev instance so a judge (or anyone) can submit
   without cloning the repo.
 - A background job queue so endpoint submissions don't block on 93
   sequential round trips.
 - Pluggable gold sets, so a team can benchmark a different kind of agent on
   this same calibration-grade engine, not just OpenJev's own case set.
+- Execution-trace metrics (steps, tool calls, tokens, cost, wall-clock time
+  per run) and fault-injection scenarios (failing tools, an unavailable
+  model, misleading instructions) layered on top of the existing
+  accuracy/calibration score — the harness already gates real tool calls
+  with typed decisions (`src/lib/jev/loop.ts`, `src/lib/jev/compact.ts`) in
+  the wider platform; recording those as first-class benchmark columns is
+  the next real increment, not yet built.
 
 **Repo:** `github.com/caelum0x/openjev` · **Try it live (self-hosted):**
 `/leaderboard` and `/submit-model` after `npm run dev` · **Full writeup:**
 `hackathons/geekroom-2026/HACKATHON-SUBMISSION.md`
+
+---
+
+## 8. Judging-criteria map
+
+| Criterion | Where it's covered |
+|---|---|
+| Innovation | Slide 1–2: calibration (not just accuracy) as a public, submit-and-score platform feature — not a research notebook |
+| Technical execution | Slide 3, 4: real migration + one shared scoring engine + auth/quota + SSRF guard, verified end-to-end, not described |
+| Problem & potential impact | Slide 1, 7: miscalibrated-confidence risk in deployed agents; roadmap to execution-trace + fault-injection scoring |
+| Use of AI | Slide 6: what's benchmarked (typed-decision/agent models), how scoring stays deterministic, how LLM-backed agents plug in |
+| User experience | Slide 2, 4: one form (`/submit-model`), same table as the native leaderboard, no separate "community" tier |
+| Scalability & potential | Slide 7: pluggable gold sets, hosted instance, job queue, execution-trace/fault-injection extensions |
+
+---
+
+## 9. Team
+
+Built and maintained by the OpenJev project (`github.com/caelum0x`) as the
+open-source decision substrate behind a small products portfolio — this
+hackathon entry is a real feature of a real, already-running platform, not a
+team assembled for the event or a repo created for the submission.
+
+---
+
+## 10. Links
+
+**Repo:** `github.com/caelum0x/openjev` · **Try it live (self-hosted):**
+`/leaderboard` and `/submit-model` after `npm run dev` · **Full writeup:**
+`hackathons/geekroom-2026/HACKATHON-SUBMISSION.md` · **Demo video:**
+`hackathons/geekroom-2026/demo.mp4`
