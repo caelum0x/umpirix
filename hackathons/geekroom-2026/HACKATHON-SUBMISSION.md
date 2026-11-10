@@ -38,6 +38,14 @@ first-class part of the platform itself, not a script judges have to go dig
 for in a subfolder. **This is that submission: "Benchmark Submissions," a
 production-integrated subsystem of the real platform.**
 
+The Benchmark Submissions subsystem itself (migration 0011,
+`benchmark-scoring.ts`, `benchmark-submissions.server.ts`,
+`outbound-guard.server.ts`, `submit-model.tsx`) was built in commit `c70f3d0`
+on 2026-11-07, inside the hackathon's official Nov 1–15 problem-statement/
+build window; the surrounding OpenJev platform (leaderboard, calibration
+engine, auth/quota system) is the pre-existing infrastructure Rule 1
+explicitly allows reusing.
+
 ### What was built
 
 1. **A real migration** —
@@ -89,7 +97,7 @@ production-integrated subsystem of the real platform.**
    including an end-to-end check that replaying the real `system-one`
    engine's own answers through the external-submission path reproduces
    `evalGold()`'s numbers byte-for-byte — proof it is the same engine, not a
-   parallel one) and `src/lib/jev/outbound-guard.server.test.ts` (6 tests for
+   parallel one) and `src/lib/jev/outbound-guard.server.test.ts` (5 tests for
    the SSRF guard), run via the existing native-Node `--test` runner
    (`npm test`).
 

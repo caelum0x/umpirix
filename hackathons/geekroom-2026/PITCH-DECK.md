@@ -245,7 +245,12 @@ none of this is built yet):
 Built and maintained by the OpenJev project (`github.com/caelum0x`) as the
 open-source decision substrate behind a small products portfolio — this
 hackathon entry is a real feature of a real, already-running platform, not a
-team assembled for the event or a repo created for the submission.
+team assembled for the event or a repo created for the submission. The
+Benchmark Submissions subsystem itself (migration 0011, `benchmark-scoring.ts`,
+`benchmark-submissions.server.ts`, `outbound-guard.server.ts`,
+`submit-model.tsx`) was built in commit `c70f3d0` on 2026-11-07, inside the
+hackathon's official Nov 1–15 build window; the surrounding OpenJev platform
+is the pre-existing infrastructure Rule 1 explicitly allows reusing.
 
 ---
 
