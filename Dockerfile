@@ -37,15 +37,25 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0
 
 # Bring in production node_modules only. onnxruntime-node (optional, for the
-# embedding engine) ships binaries for every OS; keep only Linux.
+# embedding engine) ships binaries for every OS; keep only Linux. It is an
+# optionalDependency, so `npm ci --omit=dev` alone does NOT drop it when
+# OPENJEV_EMBED=0 (2026-11-10 finding: every build, embed on or off, was
+# installing the ~69MB Linux-pruned onnxruntime-node binary for an engine
+# that, without the model weights below, can never actually load). Pass
+# `--omit=optional` too when the embed build arg is off.
+ARG OPENJEV_EMBED=1
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force \
+RUN if [ "$OPENJEV_EMBED" = "1" ]; then \
+      npm ci --omit=dev; \
+    else \
+      npm ci --omit=dev --omit=optional; \
+    fi \
+ && npm cache clean --force \
  && find node_modules/onnxruntime-node/bin -mindepth 2 -maxdepth 2 ! -name linux -exec rm -rf {} + 2>/dev/null || true
 
 # Default System One engine: sentence embeddings (gte-small, int8 ONNX, ~33 MB,
 # MIT). Fetched pinned + sha256-verified; build with
 # `--build-arg OPENJEV_EMBED=0` to ship only the lexical engine.
-ARG OPENJEV_EMBED=1
 COPY scripts/embed-download.sh ./scripts/embed-download.sh
 RUN if [ "$OPENJEV_EMBED" = "1" ]; then \
       apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
