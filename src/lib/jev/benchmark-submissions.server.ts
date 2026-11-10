@@ -4,18 +4,32 @@ import { evalGoldWith, GOLD, type GoldReport } from "./gold.ts";
 import {
   answersRunner,
   BenchmarkSubmissionError,
+  buildRobustnessReport,
   clampTimeout,
   endpointRunner,
+  instrumentRunner,
+  normalizeFaultInjectionConfig,
   parseAnswersPayload,
   toSubmissionResult,
+  type EndpointCallOutcome,
+  type FaultInjectionConfig,
   type QuestionTypeBreakdown,
+  type RobustnessReport,
   type Runner,
   type SubmissionResult,
   type SubmissionSourceKind,
+  type SubmissionTrace,
 } from "./benchmark-scoring.ts";
 import type { Answer } from "./types.ts";
 
-export { BenchmarkSubmissionError, type SubmissionSourceKind, type SubmissionResult };
+export {
+  BenchmarkSubmissionError,
+  type FaultInjectionConfig,
+  type RobustnessReport,
+  type SubmissionSourceKind,
+  type SubmissionResult,
+  type SubmissionTrace,
+};
 
 /**
  * DB-backed, user-scoped wrapper around the pure scoring logic in
@@ -30,6 +44,16 @@ export { BenchmarkSubmissionError, type SubmissionSourceKind, type SubmissionRes
  * submitter's server — seconds, not hours, but a known, documented
  * limitation (see otsone/hackathons/geekroom-2026/HACKATHON-SUBMISSION.md)
  * rather than a hidden one.
+ *
+ * Every run is wrapped with `instrumentRunner` (benchmark-scoring.ts) to
+ * capture an execution trace — steps, outbound/tool-call count, wall-clock
+ * latency p50/p95, tokens + cost when the submitter's endpoint reports them,
+ * and error/timeout counts — alongside the accuracy/calibration result.
+ * When the caller opts into `faultInjection`, the WHOLE suite is additionally
+ * re-run a second time through a deterministic fault-injecting wrapper
+ * (injected timeouts/5xx/malformed responses at configurable rates, seeded
+ * for reproducibility) and the two runs' accuracy are compared into a
+ * `robustness` score — the "Not Just Models" half of the hackathon theme.
  */
 
 export type BenchmarkSubmission = {
@@ -44,6 +68,15 @@ export type BenchmarkSubmission = {
   submitted_at: number; // epoch millis
   completed_at: number | null; // epoch millis
   result?: SubmissionResult | null;
+  /** Execution trace of the clean run. Null until the submission completes
+   * (or when it fails before any case was traced). */
+  trace?: SubmissionTrace | null;
+  /** The fault-injection config actually used, when the caller requested it;
+   * otherwise null (no second, faulted run was made). */
+  faultInjection?: FaultInjectionConfig | null;
+  /** Faulted-vs-clean accuracy comparison, present only alongside
+   * `faultInjection`. */
+  robustness?: RobustnessReport | null;
 };
 
 /** Request body accepted by POST /api/v1/benchmark-submissions. */
@@ -56,6 +89,12 @@ export type CreateSubmissionInput = {
   answers?: unknown;
   /** Extra HTTP timeout for each endpoint call, in ms (default 15000, max 60000). */
   timeoutMs?: number;
+  /** Opt-in stress test: re-run the whole suite a second time with
+   * deterministically injected timeouts/5xx/malformed responses and report
+   * robustness (faulted accuracy vs. the clean run's). Omit, or set
+   * `enabled: false`, to skip it (default — this doubles outbound calls for
+   * "endpoint" submissions, so it is never on by default). */
+  faultInjection?: { enabled: boolean } & Partial<FaultInjectionConfig>;
 };
 
 function suffix(): string {
@@ -78,9 +117,37 @@ export async function createSubmission(
     throw new BenchmarkSubmissionError("modelLabel must be 120 characters or fewer");
   }
 
-  let runner: Runner;
   let endpointUrl: string | null = null;
   let answersJson: Record<string, Record<string, Answer>> | null = null;
+  const timeoutMs = clampTimeout(input.timeoutMs);
+  // 1 HTTP round trip per gold case for "endpoint", 0 for a local "answers"
+  // replay — threaded into instrumentRunner so it never reports fabricated
+  // tokens/cost for a submission that made no real outbound call.
+  const outboundCallsPerCase: 0 | 1 = input.sourceKind === "endpoint" ? 1 : 0;
+
+  /** Build a fresh traced runner for this submission's source. Called once
+   * for the clean run and, when fault injection is requested, a second time
+   * for the faulted run — a fresh `endpointRunner` per pass so each pass's
+   * `onOutcome` callback only ever reflects that pass's own calls. */
+  function buildTracedRunner(faultInjection: FaultInjectionConfig | null): {
+    runner: Runner;
+    getTrace: () => SubmissionTrace;
+  } {
+    let outcome: EndpointCallOutcome | null = null;
+    let runner: Runner;
+    if (input.sourceKind === "endpoint") {
+      runner = endpointRunner(endpointUrl as string, timeoutMs, (o) => {
+        outcome = o;
+      });
+    } else {
+      runner = answersRunner(answersJson as Record<string, Record<string, Answer>>);
+    }
+    return instrumentRunner(runner, {
+      outboundCallsPerCase,
+      getOutcome: input.sourceKind === "endpoint" ? () => outcome : undefined,
+      faultInjection,
+    });
+  }
 
   if (input.sourceKind === "endpoint") {
     const url = input.endpointUrl?.trim();
@@ -91,13 +158,17 @@ export async function createSubmission(
     }
     await assertSafeOutboundUrl(url);
     endpointUrl = url;
-    runner = endpointRunner(url, clampTimeout(input.timeoutMs));
   } else if (input.sourceKind === "answers") {
     answersJson = parseAnswersPayload(input.answers);
-    runner = answersRunner(answersJson);
   } else {
     throw new BenchmarkSubmissionError('sourceKind must be "endpoint" or "answers"');
   }
+
+  const faultInjectionRequested = input.faultInjection?.enabled
+    ? normalizeFaultInjectionConfig(input.faultInjection)
+    : null;
+
+  const clean = buildTracedRunner(null);
 
   const sql = await getSql();
   const id = `bmk_${Date.now().toString(36)}${suffix()}`;
@@ -118,19 +189,50 @@ export async function createSubmission(
 
   let report: GoldReport;
   try {
-    report = await evalGoldWith(runner);
+    report = await evalGoldWith(clean.runner);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Evaluation failed";
+    // Best-effort: persist whatever partial execution trace the clean run
+    // produced before it threw, so a mid-run failure is still inspectable
+    // (e.g. which cases got a response before the unexpected exception).
+    const partialTrace = clean.getTrace();
     await sql.query(
       `update benchmark_submissions
-         set status = 'failed', error_message = $2, completed_at = now()
+         set status = 'failed', error_message = $2, completed_at = now(),
+             execution_trace = $3::jsonb
        where id = $1`,
-      [id, message],
+      [id, message, JSON.stringify({ clean: partialTrace, robustness: null })],
     );
     return (await getSubmission(input.userId, id)) as BenchmarkSubmission;
   }
 
   const result = toSubmissionResult(report);
+  const cleanTrace = clean.getTrace();
+
+  // Opt-in stress test: re-run the whole suite a second time through a
+  // deterministic fault-injecting wrapper and compare its accuracy to the
+  // clean run's. A fresh runner/trace (not a reused one) so this pass's
+  // outbound calls and errors are counted on their own, not mixed with the
+  // clean run's.
+  let robustness: RobustnessReport | null = null;
+  if (faultInjectionRequested) {
+    const faulted = buildTracedRunner(faultInjectionRequested);
+    try {
+      const faultedReport = await evalGoldWith(faulted.runner);
+      const faultedResult = toSubmissionResult(faultedReport);
+      robustness = buildRobustnessReport(
+        faultInjectionRequested,
+        result.accuracy,
+        faultedResult.accuracy,
+        faulted.getTrace(),
+      );
+    } catch {
+      // The faulted pass itself threw (faults are injected inline, not by
+      // crashing the harness, so this should be rare) — skip robustness
+      // rather than fail a submission whose clean run already succeeded.
+      robustness = null;
+    }
+  }
   await sql.query(
     `insert into benchmark_results
        (id, submission_id, qtype, case_count, accuracy, strict_pass_rate,
@@ -172,8 +274,15 @@ export async function createSubmission(
     );
   }
   await sql.query(
-    `update benchmark_submissions set status = 'completed', completed_at = now() where id = $1`,
-    [id],
+    `update benchmark_submissions
+       set status = 'completed', completed_at = now(),
+           execution_trace = $2::jsonb, fault_injection = $3::jsonb
+     where id = $1`,
+    [
+      id,
+      JSON.stringify({ clean: cleanTrace, robustness }),
+      faultInjectionRequested ? JSON.stringify(faultInjectionRequested) : null,
+    ],
   );
 
   return (await getSubmission(input.userId, id)) as BenchmarkSubmission;
@@ -190,15 +299,28 @@ type SubmissionRow = {
   case_count: number;
   submitted_at: number;
   completed_at: number | null;
+  /** Raw jsonb columns — `{clean, robustness}` and the fault-injection
+   * config, both null until the submission reaches a terminal state. Parsed
+   * out into `trace`/`robustness`/`faultInjection` by `attachResult` rather
+   * than returned to callers in this raw shape. */
+  execution_trace: { clean: SubmissionTrace; robustness: RobustnessReport | null } | null;
+  fault_injection: FaultInjectionConfig | null;
 };
 
 const SUBMISSION_COLS = `
   id, user_id, model_label, source_kind, endpoint_url, status, error_message, case_count,
   (extract(epoch from submitted_at) * 1000)::bigint as submitted_at,
-  (extract(epoch from completed_at) * 1000)::bigint as completed_at`;
+  (extract(epoch from completed_at) * 1000)::bigint as completed_at,
+  execution_trace, fault_injection`;
 
 async function attachResult(row: SubmissionRow): Promise<BenchmarkSubmission> {
-  if (row.status !== "completed") return { ...row, result: null };
+  const { execution_trace, fault_injection, ...base } = row;
+  const trace = execution_trace?.clean ?? null;
+  const robustness = execution_trace?.robustness ?? null;
+  const faultInjection = fault_injection ?? null;
+  if (row.status !== "completed") {
+    return { ...base, result: null, trace, robustness, faultInjection };
+  }
   const sql = await getSql();
   const results = await sql.query<{
     qtype: string;
@@ -231,9 +353,12 @@ async function attachResult(row: SubmissionRow): Promise<BenchmarkSubmission> {
       brier: r.brier ?? 0,
       nll: r.nll ?? 0,
     }));
-  if (!overall) return { ...row, result: null };
+  if (!overall) return { ...base, result: null, trace, robustness, faultInjection };
   return {
-    ...row,
+    ...base,
+    trace,
+    robustness,
+    faultInjection,
     result: {
       case_count: overall.case_count,
       accuracy: overall.accuracy ?? 0,
@@ -283,12 +408,22 @@ export async function listSubmissions(userId: string, limit = 50): Promise<Bench
  */
 export async function listPublicLeaderboardSubmissions(
   limit = 100,
-): Promise<Array<{ id: string; model_label: string; submitted_at: number; result: SubmissionResult }>> {
+): Promise<
+  Array<{
+    id: string;
+    model_label: string;
+    submitted_at: number;
+    result: SubmissionResult;
+    trace: SubmissionTrace | null;
+    robustness: RobustnessReport | null;
+  }>
+> {
   const sql = await getSql();
   const rows = await sql.query<{
     id: string;
     model_label: string;
     submitted_at: number;
+    execution_trace: { clean: SubmissionTrace; robustness: RobustnessReport | null } | null;
     r_case_count: number;
     r_accuracy: number | null;
     r_strict_pass_rate: number | null;
@@ -301,6 +436,7 @@ export async function listPublicLeaderboardSubmissions(
   }>(
     `select s.id, s.model_label,
             (extract(epoch from s.submitted_at) * 1000)::bigint as submitted_at,
+            s.execution_trace,
             r.case_count as r_case_count, r.accuracy as r_accuracy,
             r.strict_pass_rate as r_strict_pass_rate, r.avg_confidence as r_avg_confidence,
             r.ece as r_ece, r.adaptive_ece as r_adaptive_ece, r.mce as r_mce,
@@ -316,6 +452,8 @@ export async function listPublicLeaderboardSubmissions(
     id: r.id,
     model_label: r.model_label,
     submitted_at: r.submitted_at,
+    trace: r.execution_trace?.clean ?? null,
+    robustness: r.execution_trace?.robustness ?? null,
     result: {
       case_count: r.r_case_count,
       accuracy: r.r_accuracy ?? 0,

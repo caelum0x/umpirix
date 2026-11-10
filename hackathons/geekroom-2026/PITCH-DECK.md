@@ -56,8 +56,13 @@ anyone:
 3. OpenJev runs the full 93-case gold suite through it and returns, in the
    same request: **accuracy, strict pass rate, ECE, adaptive ECE, MCE,
    Brier score, NLL** — overall and broken down per question type
-   (choice / noul / score).
-4. The submission appears live as a "Community submitted" row on the public
+   (choice / noul / score) — plus a real **execution trace** (steps,
+   outbound/tool-call count, latency p50/p95, tokens + cost when reported,
+   error/timeout counts).
+4. Opt into a **fault-injection** stress test and OpenJev re-runs the whole
+   suite with deterministically injected timeouts/5xx/malformed responses,
+   reporting **robustness**: accuracy under faults vs. the clean run.
+5. The submission appears live as a "Community submitted" row on the public
    `/leaderboard`, in the exact same table, same columns, as OpenJev's own
    models — not a separate, lesser page.
 
@@ -73,7 +78,16 @@ demo page bolted on for the hackathon.
   `benchmark_submissions` (submitter, model label, source: endpoint or
   answers upload, status) and `benchmark_results` (one row overall, one row
   per question type: accuracy, strict pass, ECE, adaptive ECE, MCE, Brier,
-  NLL).
+  NLL). `migrations/0012_benchmark_execution_trace.sql` adds two more
+  additive, nullable columns for the execution trace + fault-injection
+  result (no backfill, no breaking change to existing rows).
+- **Execution trace + fault injection**: `instrumentRunner` (same file) wraps
+  every submission's runner — steps, outbound/tool-call count, wall-clock
+  latency p50/p95, tokens + cost when the submitter's own endpoint reports
+  them, error/timeout counts. An opt-in, mulberry32-seeded fault-injection
+  wrapper re-runs the suite with injected timeouts/5xx/malformed responses at
+  configurable rates and reports robustness (faulted accuracy / clean
+  accuracy) — real numbers in slide 4.
 - **One scoring engine, not two**: `src/lib/jev/benchmark-scoring.ts` builds
   an HTTP-endpoint runner or a precomputed-answers runner, then feeds both
   into the *exact same* `evalGoldWith` (`src/lib/jev/gold.ts`) and
@@ -140,6 +154,21 @@ npm test             # 138 passed, 1 pre-existing skip, 0 failed
 npm run gold          # 61 passed, 0 failed (unchanged by this work)
 ```
 
+**Execution trace + fault injection (2026-11-10), also real, also run twice:**
+a real HTTP POST to a running dev server (fault injection on, seed 42, 10%
+each of timeout/5xx/malformed) returned clean accuracy 0.8557 with a
+real-but-trivial trace (93 cases, 0 outbound calls — an "answers" replay
+makes no network call) and a faulted-run accuracy of 0.0722 (30 of 93 cases
+hit, robustness 0.0844) — then read back, trace and all, from the public
+`/api/v1/benchmark-submissions/leaderboard` feed. Separately,
+`endpointRunner` against a REAL local HTTP agent (reporting real
+`usage`/`cost_usd` on its own response) made 93 real round trips: latency
+p50/p95 3.3ms/21.5ms, tokens in/out 3906/651, cost $0.011439 — all exactly
+93x the per-call numbers the agent actually reported. Injecting faults
+against that same real endpoint (60% total fault rate) made only 58 of 93
+real calls — proof `timeout`/`server_error` faults short-circuit before the
+real network call, not after.
+
 ---
 
 ## 5. Honest scope and limitations
@@ -205,21 +234,29 @@ reported?** Benchmark Submissions makes that axis a one-form, no-setup
 check for anyone, reusing a production calibration engine instead of asking
 every team to write their own ECE/Brier/NLL math from scratch.
 
-Roadmap if this keeps going past the hackathon (honest, not promised —
-none of this is built yet):
+**Update, 2026-11-10: the execution-trace + fault-injection line below
+shipped for real** (see slide 4) — steps/outbound-call count, latency
+p50/p95, tokens + cost when reported, error/timeout counts, and a
+deterministic fault-injection mode reporting robustness (faulted vs. clean
+accuracy), live as real leaderboard columns and a per-submission trace view.
+One honest remaining gap: the 93 gold cases are single-turn, so today's
+trace is one call per case — the schema (separate `steps`/`outboundCalls`
+counters) is built to extend to a real multi-step/multi-tool-call agent
+trace, but nothing here exercises more than one call per case yet.
+
+Roadmap if this keeps going past the hackathon (honest, not promised — none
+of this is built yet):
 - A hosted, public OpenJev instance so a judge (or anyone) can submit
   without cloning the repo.
 - A background job queue so endpoint submissions don't block on 93
   sequential round trips.
 - Pluggable gold sets, so a team can benchmark a different kind of agent on
   this same calibration-grade engine, not just OpenJev's own case set.
-- Execution-trace metrics (steps, tool calls, tokens, cost, wall-clock time
-  per run) and fault-injection scenarios (failing tools, an unavailable
-  model, misleading instructions) layered on top of the existing
-  accuracy/calibration score — the harness already gates real tool calls
-  with typed decisions (`src/lib/jev/loop.ts`, `src/lib/jev/compact.ts`) in
-  the wider platform; recording those as first-class benchmark columns is
-  the next real increment, not yet built.
+- A real multi-step/multi-tool-call agent runner (today's trace is one call
+  per gold case; the schema already supports more without a shape change,
+  but no runner exercises it yet) and named fault kinds for "unavailable
+  model" / "misleading instructions" specifically, rather than approximating
+  them with `server_error`/`malformed`.
 
 **Repo:** `github.com/caelum0x/openjev` · **Try it live (self-hosted):**
 `/leaderboard` and `/submit-model` after `npm run dev` · **Full writeup:**
@@ -233,10 +270,10 @@ none of this is built yet):
 |---|---|
 | Innovation | Slide 1–2: calibration (not just accuracy) as a public, submit-and-score platform feature — not a research notebook |
 | Technical execution | Slide 3, 4: real migration + one shared scoring engine + auth/quota + SSRF guard, verified end-to-end, not described |
-| Problem & potential impact | Slide 1, 7: miscalibrated-confidence risk in deployed agents; roadmap to execution-trace + fault-injection scoring |
+| Problem & potential impact | Slide 1, 4, 7: miscalibrated-confidence risk in deployed agents; execution-trace + fault-injection scoring is built and run with real numbers, not just a roadmap line |
 | Use of AI | Slide 6: what's benchmarked (typed-decision/agent models), how scoring stays deterministic, how LLM-backed agents plug in |
-| User experience | Slide 2, 4: one form (`/submit-model`), same table as the native leaderboard, no separate "community" tier |
-| Scalability & potential | Slide 7: pluggable gold sets, hosted instance, job queue, execution-trace/fault-injection extensions |
+| User experience | Slide 2, 4: one form (`/submit-model`), same table as the native leaderboard, no separate "community" tier, real trace + robustness shown inline |
+| Scalability & potential | Slide 7: pluggable gold sets, hosted instance, job queue, a real multi-step agent runner on top of the already-shipped trace schema |
 
 ---
 

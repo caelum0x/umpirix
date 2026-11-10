@@ -150,9 +150,15 @@ What a System One model alone does not give you:
   scoring engine the built-in models use (accuracy, strict pass rate, ECE,
   adaptive ECE, MCE, Brier, NLL, per-question-type breakdown), auth- and
   quota-checked through the existing API-key system and SSRF-guarded before
-  any submitted URL is called. Completed runs show up as extra
-  "Community submitted" rows on `/leaderboard`'s gold-suite tab, next to
-  OpenJev's own models. This is the feature behind our Geek Room Global AI
+  any submitted URL is called. Every run also carries a real **execution
+  trace** — steps, outbound/tool-call count, wall-clock latency p50/p95,
+  tokens and cost when the endpoint reports them, and error/timeout counts —
+  and an opt-in **fault-injection** stress test (deterministically seeded
+  timeouts/5xx/malformed responses at configurable rates) that reports
+  **robustness**: accuracy under faults vs. the same model's clean-run
+  accuracy. Completed runs show up as extra "Community submitted" rows (with
+  their trace + robustness columns) on `/leaderboard`'s gold-suite tab, next
+  to OpenJev's own models. This is the feature behind our Geek Room Global AI
   Hackathon entry — see
   [`hackathons/geekroom-2026/HACKATHON-SUBMISSION.md`](hackathons/geekroom-2026/HACKATHON-SUBMISSION.md)
   for the full writeup, the problem-statement fit ("a benchmarking platform

@@ -8,6 +8,18 @@ import { api } from "@/lib/jev/browser";
 import { cn } from "@/lib/utils";
 import { absUrl, articleLd, OG_IMAGE, SITE_NAME } from "@/lib/seo/site";
 
+/** Execution trace of one run — see src/lib/jev/benchmark-scoring.ts
+ * `SubmissionTrace`. Only the fields the leaderboard table renders. */
+type ExternalTrace = {
+  totalOutboundCalls: number;
+  latencyP50Ms: number;
+  latencyP95Ms: number;
+  errorCount: number;
+  timeoutCount: number;
+};
+
+type ExternalRobustness = { robustness: number };
+
 /** The shape `/api/v1/benchmark-submissions/leaderboard` returns per row. */
 type ExternalSubmission = {
   id: string;
@@ -21,11 +33,15 @@ type ExternalSubmission = {
     ece: number;
     brier: number;
   };
+  trace: ExternalTrace | null;
+  robustness: ExternalRobustness | null;
 };
 
 /** A completed community submission, reshaped into a real `LeaderboardRow` —
  * same columns, same table, scored by the same engine (see
- * benchmark-submissions.server.ts) as every other gold-suite row. */
+ * benchmark-submissions.server.ts) as every other gold-suite row. Execution
+ * trace + robustness (when the submitter opted into fault injection) ride
+ * along on the same row, surfaced as extra columns in `GoldView` below. */
 function toLeaderboardRow(s: ExternalSubmission): LeaderboardRow {
   return {
     id: s.id,
@@ -40,6 +56,11 @@ function toLeaderboardRow(s: ExternalSubmission): LeaderboardRow {
       ece: s.result.ece,
       brier: s.result.brier,
     },
+    latency_ms: s.trace ? { p50: s.trace.latencyP50Ms, p95: s.trace.latencyP95Ms } : undefined,
+    errors: s.trace?.errorCount,
+    outbound_calls: s.trace?.totalOutboundCalls,
+    timeouts: s.trace?.timeoutCount,
+    robustness: s.robustness?.robustness,
   };
 }
 
@@ -250,7 +271,16 @@ function LeaderboardPage() {
               : the same 93-case gold suite, scored by the same calibration engine
               (<code className="font-mono">src/lib/jev/calibration.ts</code>), not a
               self-reported number. They are not run against the out-of-scope probe
-              set, so their OOD columns are blank.
+              set, so their OOD columns are blank. Each submission also carries a real
+              execution trace (outbound/tool-call count, wall-clock latency, error/timeout
+              counts) and, when the submitter opts into fault injection, a robustness score
+              (accuracy under injected timeouts/5xx/malformed responses vs. the same model's
+              clean-run accuracy) — see the trace columns above and the per-submission trace
+              view on{" "}
+              <Link to="/submit-model" className="underline decoration-border underline-offset-2">
+                Submit your model
+              </Link>
+              .
             </li>
           </ul>
           <p className="text-sm">
@@ -417,6 +447,12 @@ function GoldView() {
   const allRows = [...DATA.rows, ...external];
   const ran = allRows.filter((r) => r.status === "ok");
   const pending = allRows.filter((r) => r.status !== "ok");
+  // Execution-trace + robustness columns only exist for community
+  // submissions (this repo's own rows make no outbound call and are never
+  // fault-injected) — shown only when at least one row actually has them,
+  // same conditional-column pattern PublicTrackView uses for OOD/latency.
+  const hasTrace = ran.some((r) => r.latency_ms);
+  const hasRobustness = ran.some((r) => r.robustness !== undefined);
   return (
     <>
       <section className="space-y-3">
@@ -446,6 +482,27 @@ function GoldView() {
                 >
                   OOD at 0.9+
                 </th>
+                {hasTrace ? (
+                  <>
+                    <th className="px-3 py-2" title="Wall-clock latency, median of per-case round trips">
+                      p50 ms
+                    </th>
+                    <th className="px-3 py-2" title="Outbound/tool calls made to run the whole suite">
+                      Outbound calls
+                    </th>
+                    <th className="px-3 py-2" title="Calls that errored or timed out, of the whole suite">
+                      Errors
+                    </th>
+                  </>
+                ) : null}
+                {hasRobustness ? (
+                  <th
+                    className="px-3 py-2"
+                    title="Accuracy under injected timeouts/5xx/malformed responses vs. the same model's clean-run accuracy, higher is better"
+                  >
+                    Robustness
+                  </th>
+                ) : null}
               </tr>
             </thead>
             <tbody className="font-mono text-xs tabular-nums">
@@ -462,6 +519,14 @@ function GoldView() {
                   <td className="px-3 py-2">{num(r.gold?.brier)}</td>
                   <td className="px-3 py-2">{pct(r.ood?.flag_rate)}</td>
                   <td className="px-3 py-2">{pct(r.ood?.confident_rate)}</td>
+                  {hasTrace ? (
+                    <>
+                      <td className="px-3 py-2">{r.latency_ms?.p50.toFixed(1) ?? ""}</td>
+                      <td className="px-3 py-2">{r.outbound_calls ?? ""}</td>
+                      <td className="px-3 py-2">{r.errors ?? ""}</td>
+                    </>
+                  ) : null}
+                  {hasRobustness ? <td className="px-3 py-2">{pct(r.robustness)}</td> : null}
                 </tr>
               ))}
             </tbody>

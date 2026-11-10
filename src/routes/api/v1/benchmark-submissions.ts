@@ -10,6 +10,7 @@ import {
   createSubmission,
   getSubmission,
   listSubmissions,
+  type FaultInjectionConfig,
   type SubmissionSourceKind,
 } from "@/lib/jev/benchmark-submissions.server";
 
@@ -23,7 +24,11 @@ import {
  * GET  — list the caller's own submissions (?id=<id> for one, with its result).
  * POST — create + synchronously run a submission.
  *   Body: { modelLabel, sourceKind: "endpoint" | "answers",
- *           endpointUrl?, answers?, timeoutMs? }
+ *           endpointUrl?, answers?, timeoutMs?,
+ *           faultInjection?: { enabled, seed?, timeoutRate?, serverErrorRate?, malformedRate? } }
+ *   Response `data` carries `trace` (execution trace of the clean run) and,
+ *   when `faultInjection.enabled` was set, `faultInjection` (the config
+ *   actually used) and `robustness` (faulted-vs-clean accuracy).
  */
 export const Route = createFileRoute("/api/v1/benchmark-submissions")({
   server: {
@@ -63,6 +68,7 @@ export const Route = createFileRoute("/api/v1/benchmark-submissions")({
             endpointUrl?: string;
             answers?: unknown;
             timeoutMs?: number;
+            faultInjection?: { enabled: boolean } & Partial<FaultInjectionConfig>;
           }>(request);
           if (typeof body.modelLabel !== "string" || !body.modelLabel.trim()) {
             return badRequest("modelLabel is required");
@@ -84,6 +90,7 @@ export const Route = createFileRoute("/api/v1/benchmark-submissions")({
             endpointUrl: body.endpointUrl,
             answers: body.answers,
             timeoutMs: body.timeoutMs,
+            faultInjection: body.faultInjection,
           });
 
           await logActivity({

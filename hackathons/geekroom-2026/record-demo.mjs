@@ -1,12 +1,13 @@
 /**
  * Record a REAL screen capture of the live Benchmark Submissions flow:
- * /keys (create an API key) -> /submit-model (submit TWO genuinely different
- * real answer sources) -> /leaderboard (both appear live as "Community
- * submitted" rows with real computed scores).
+ * /keys (create an API key) -> /submit-model (submit THREE genuinely
+ * different real answer sources, the third with fault injection enabled)
+ * -> /leaderboard (all three appear live as "Community submitted" rows
+ * with real computed scores, trace, and robustness columns).
  *
  * This drives an ACTUAL running dev server (no mocking, no staged
  * screenshots) with Playwright's Chromium and its built-in video recorder.
- * The two submissions:
+ * The three submissions:
  *   1. "system-one-replay" — OpenJev's own model replayed through the
  *      external path (hackathons/geekroom-2026/system-one-replay-answers.json,
  *      built by generate-system-one-replay.ts). Expected ~85.6% accuracy,
@@ -17,21 +18,29 @@
  *      generate-baseline-submission.ts). Expected much lower accuracy
  *      (~35%), proving the platform scores more than one self-referential
  *      submission.
+ *   3. "trace-fault-demo" (2026-11-10) — the system-one-replay answers again,
+ *      this time with "Stress-test with fault injection" checked, to show
+ *      the real execution-trace + robustness-under-faults cards and the
+ *      matching new leaderboard columns (p50 ms, outbound calls, errors,
+ *      robustness) — the "Not Just Models" half of the hackathon theme.
  *
  * Usage (dev server must already be running, e.g. `npm run dev -- --port 8099`):
  *   BASE_URL=http://localhost:8099 node hackathons/geekroom-2026/record-demo.mjs
  *
  * Requires the `playwright` package resolvable on NODE_PATH (this repo does
- * not depend on Playwright itself; point NODE_PATH at a cached install,
- * e.g. a prior `npx playwright` run's node_modules, to avoid adding it as a
- * project dependency just for a one-off demo capture):
+ * not depend on Playwright itself; point NODE_PATH at a cached install whose
+ * `playwright-core` chromium revision matches a REALLY cached browser binary
+ * on this machine — check with
+ * `node -e "console.log(require('playwright').chromium.executablePath())"`
+ * under candidate NODE_PATHs, then `ls ~/Library/Caches/ms-playwright`; a
+ * mismatch doesn't fail loudly, it silently records zero video):
  *   NODE_PATH=/path/to/node_modules node hackathons/geekroom-2026/record-demo.mjs
  *
  * Writes hackathons/geekroom-2026/demo-raw.webm (Playwright's native output,
  * kept as the source-of-truth capture) — convert to the final demo.mp4 with
  * ffmpeg (see README note alongside this file).
  */
-import { readFileSync, mkdirSync, renameSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, mkdirSync, renameSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -96,19 +105,49 @@ async function main() {
   //    a real third-party submission source works, not just a self-replay). ─
   await submitAnswers("uniform-baseline-v1", baselineAnswers);
 
-  // ── 4. Leaderboard: both real "Community submitted" rows, live. ──────────
+  // ── 4. Submission #3 (2026-11-10): the same replay answers, this time
+  //    with fault injection on — shows the real "Execution trace" +
+  //    "Robustness under faults" cards (the theme's execution half). ───────
+  await page.goto(`${BASE_URL}/submit-model`, { waitUntil: "networkidle" });
+  await page.getByPlaceholder("acme-typed-v1").fill("trace-fault-demo");
+  await page.getByText("Precomputed answers (JSON)").click();
+  await page.getByPlaceholder(/gold case id/).fill(systemOneAnswers);
+  await page.getByText("Stress-test with fault injection").click();
+  await page.waitForTimeout(500);
+  await page.getByRole("button", { name: /Running 93 gold cases|Submit and score/ }).click();
+  await page
+    .getByRole("heading", { name: "Scored: trace-fault-demo" })
+    .waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(800);
+  await page.getByText("Execution trace").first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2500);
+  await page.getByText("Robustness under faults").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(3500);
+
+  // ── 5. Leaderboard: all three real "Community submitted" rows, live,
+  //    including the new trace + robustness columns. ───────────────────────
   await page.getByRole("link", { name: "View on leaderboard" }).click();
   await page.getByRole("tab", { name: "Gold suite (in-repo)" }).click();
   const baselineRow = page.getByText("uniform-baseline-v1").first();
   const systemOneRow = page.getByText("system-one-replay").first();
+  const traceRow = page.getByText("trace-fault-demo").first();
   await systemOneRow.waitFor({ timeout: 15_000 });
   await baselineRow.waitFor({ timeout: 15_000 });
+  await traceRow.waitFor({ timeout: 15_000 });
   // Scroll the real community rows into view so the proof is on camera, not
   // just present-but-off-screen in the DOM.
-  await baselineRow.scrollIntoViewIfNeeded();
+  await traceRow.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
-  await page.mouse.wheel(0, -150);
-  await page.waitForTimeout(4000);
+  await page.mouse.wheel(0, -80);
+  await page.waitForTimeout(1500);
+  // Scroll the table horizontally so the new trailing columns (p50 ms,
+  // Outbound calls, Errors, Robustness) are actually on camera.
+  const table = page.locator("table").last();
+  await table.evaluate((el) => {
+    const scroller = el.closest(".overflow-x-auto");
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+  });
+  await page.waitForTimeout(4500);
 
   await context.close();
   await browser.close();

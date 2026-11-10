@@ -55,6 +55,14 @@ export type LeaderboardRow = {
   };
   latency_ms?: { p50: number; p95: number };
   errors?: number;
+  /** Execution-trace extras populated only for "external" (community
+   * submission) rows (see benchmark-submissions.server.ts) — this repo's own
+   * committed rows don't make outbound calls or get fault-injected. */
+  outbound_calls?: number;
+  timeouts?: number;
+  /** Faulted-vs-clean accuracy ratio, present only when the submitter opted
+   * into fault injection. */
+  robustness?: number;
 };
 
 /** One backend's score on one public dataset. */

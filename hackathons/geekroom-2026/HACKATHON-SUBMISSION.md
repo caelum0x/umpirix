@@ -100,6 +100,33 @@ explicitly allows reusing.
    parallel one) and `src/lib/jev/outbound-guard.server.test.ts` (5 tests for
    the SSRF guard), run via the existing native-Node `--test` runner
    (`npm test`).
+7. **Execution tracing + fault injection** (2026-11-10, the "Not Just Models"
+   half of the official theme) —
+   [`src/lib/jev/benchmark-scoring.ts`](../../src/lib/jev/benchmark-scoring.ts)
+   wraps a submission's `Runner` with `instrumentRunner`: every gold case's
+   run records steps, outbound/tool-call count, wall-clock latency, tokens
+   in/out, and `cost_usd` when the submitter's own endpoint reports them on
+   its response body (an optional, additive `{answers, usage?, cost_usd?}`
+   contract — a plain `{answers}` response still works exactly as before).
+   The rollup (`buildSubmissionTrace`) reports latency p50/p95 and
+   error/timeout counts across the whole suite. Opting into
+   `faultInjection: {enabled: true, seed?, timeoutRate?, serverErrorRate?,
+   malformedRate?}` re-runs the whole suite a SECOND time through a
+   deterministic mulberry32-seeded wrapper that injects timeouts, 5xx
+   responses, and malformed answers at the given rates (same seed + rates
+   always fault the same cases the same way — reproducible, not a one-off
+   roll) and reports **robustness**: the faulted run's accuracy divided by
+   the clean run's own accuracy. Persisted on two new, additive, nullable
+   columns (`migrations/0012_benchmark_execution_trace.sql`:
+   `execution_trace`, `fault_injection` — existing rows keep both null and
+   render with no trace, no backfill, no breaking change) and surfaced as
+   real UI: new "p50 ms" / "Outbound calls" / "Errors" / "Robustness"
+   columns on `/leaderboard`'s gold-suite tab
+   ([`src/routes/leaderboard.tsx`](../../src/routes/leaderboard.tsx)), and a
+   full per-submission "Execution trace" + "Robustness under faults" card on
+   [`/submit-model`](../../src/routes/submit-model.tsx) (a checkbox opts into
+   the stress test; the result card shows clean vs. faulted accuracy,
+   robustness, and both runs' traces).
 
 ## Real run against the real gold set (not simulated)
 
@@ -153,7 +180,11 @@ touched `benchmark-scoring.ts` / `benchmark-submissions.server.ts` /
   `/keys`, submit **two** real, different answer sources through the actual
   `/submit-model` form, then scroll to the live `/leaderboard` rows showing
   the real computed scores. No staged footage, no mocked UI — built by
-  `hackathons/geekroom-2026/record-demo.mjs`.
+  `hackathons/geekroom-2026/record-demo.mjs`. **Re-recorded 2026-11-10**
+  (same script, extended) to add a THIRD submission with "Stress-test with
+  fault injection" checked, showing the real "Execution trace" +
+  "Robustness under faults" cards and the leaderboard's new trace/
+  robustness columns — real h264, 1280x800, 33.1s, ~1.0MB.
 - **A second, genuinely different example submission: `uniform-baseline-v1`**
   — not another replay of `system-one`. It is a content-blind uninformed
   baseline (`hackathons/geekroom-2026/generate-baseline-submission.ts`): for
@@ -183,6 +214,73 @@ touched `benchmark-scoring.ts` / `benchmark-submissions.server.ts` /
   node --experimental-strip-types hackathons/geekroom-2026/generate-system-one-replay.ts
   node --experimental-strip-types hackathons/geekroom-2026/generate-baseline-submission.ts
   ```
+
+## Real execution-trace + fault-injection run (2026-11-10, not simulated)
+
+Verified end to end, twice, with real network round trips and a real
+running server — `hackathons/geekroom-2026/verify-execution-trace.mjs`
+reproduces both:
+
+**1. Real HTTP POST to a real `npm run dev` instance** (sourceKind
+"answers", the existing `system-one-replay-answers.json` fixture, fault
+injection on, seed 42, 10% each of timeout/5xx/malformed):
+
+```
+status: completed
+accuracy: 0.8557   ece: 0.0961
+clean trace:   93 cases, 0 errors, 0 outbound calls (no real network call —
+               an "answers" replay never fabricates tokens/cost no provider
+               reported)
+faulted trace: 93 cases, 30 errors (11 of them timeouts), accuracy 0.0722
+robustness (faulted accuracy / clean accuracy): 0.0844
+```
+
+The just-created submission was then read back from the PUBLIC, unauthenticated
+`/api/v1/benchmark-submissions/leaderboard` feed — confirming the trace and
+robustness are real persisted/queryable columns
+(`migrations/0012_benchmark_execution_trace.sql`), not response-only values.
+
+**2. `endpointRunner` against a REAL local HTTP agent** (plain `node:http`,
+backed by the real `runLocal` engine, reporting real `usage`/`cost_usd` on
+its own response body — the exact optional contract `endpointRunner` now
+parses):
+
+```
+93 real HTTP round trips (verified: the server's own request counter == 93)
+latency p50/p95: 3.3ms / 21.5ms (real measured wall-clock, not simulated)
+tokens in/out:   3906 / 651   (= 93 x the real {42, 7} the agent reported)
+cost:            $0.011439    (= 93 x the real $0.000123 the agent reported)
+errors/timeouts: 0 / 0
+```
+
+**3. Fault injection against the SAME real endpoint** (seed 7, 20% each of
+timeout/5xx/malformed = 60% total fault rate):
+
+```
+faulted accuracy: 0.3402   clean accuracy: 0.8557   robustness: 0.3976
+faulted errors/timeouts: 55 / 19
+real HTTP hits during the faulted pass: 58 of 93 — fewer than the gold-case
+count, the expected signature of timeout/server_error faults short-
+circuiting BEFORE the real call is ever made (verified via the same server
+request counter: it did not advance on those cases).
+```
+
+Honest scope on "steps": today's runners (endpoint, answers) make exactly
+one outbound call per gold case, so `steps`/`outboundCalls` are 1 per case —
+the trace shape (`CaseTrace.steps`/`outboundCalls` as separate counters) is
+built so a future multi-step/multi-tool-call agent runner can report more
+than one call per step without a schema change, but nothing in this
+submission exercises that yet; the 93 in-repo gold cases are single-turn
+typed-decision questions, not multi-step agent tasks.
+
+```bash
+node hackathons/geekroom-2026/verify-execution-trace.mjs   # parts 2-3, standalone
+npm run dev -- --port 8099   # then, in another shell, with part 1 included:
+BASE_URL=http://localhost:8099 node hackathons/geekroom-2026/verify-execution-trace.mjs
+npm run typecheck   # clean
+npm test             # 138 passed, 1 pre-existing skip, 0 failed — unchanged
+npm run gold          # gold: 61 passed, 0 failed — unchanged
+```
 
 ## How to run it yourself
 
@@ -245,14 +343,25 @@ local CLI script for teams that only want the Python harness.
   calls, token usage, cost, and completion time across repeated runs...
   test how agents respond to failing tools, unavailable models, and
   misleading instructions, while providing a comparison interface with
-  detailed execution traces") — this submission covers the **accuracy and
-  calibration half** (task-success quality, confidence trustworthiness) of
-  that spec with a real, working, production-integrated feature. It does
-  **not yet** cover execution-trace metrics (steps/tool calls/tokens/cost/
-  completion time per run) or fault-injection scenarios (failing tools,
-  unavailable models, misleading instructions) — those are documented as
-  not-yet-built roadmap items (see the pitch deck, slide 7), not claimed as
-  done.
+  detailed execution traces") — as of 2026-11-10 this submission covers
+  **both halves** with real, working, production-integrated code: accuracy
+  and calibration (task-success quality, confidence trustworthiness), AND
+  execution-trace metrics (steps, outbound/tool-call count, wall-clock
+  latency p50/p95, tokens + cost when reported, error/timeout counts) plus
+  fault injection (deterministically seeded timeouts, 5xx responses, and
+  malformed responses at configurable rates, reporting a robustness score)
+  — see "Real execution-trace + fault-injection run" above for real numbers
+  from both a real HTTP submission and a real local agent endpoint. One
+  real, narrower gap remains, stated plainly: the 93 in-repo gold cases are
+  single-turn typed-decision questions, so today's trace is one outbound
+  call per case (`steps`/`outboundCalls` = 1), not a multi-step/multi-tool-
+  call agent trace across a longer task — the trace schema is built to
+  extend to that (separate `steps`/`outboundCalls` counters, not one merged
+  counter) but nothing in this submission exercises more than one call per
+  case yet. "Unavailable models" and "misleading instructions" (two of the
+  theme's named fault scenarios) are approximated by `server_error`/
+  `malformed` faults rather than modeled as distinct fault kinds of their
+  own.
 
 ## Links
 
@@ -264,13 +373,14 @@ local CLI script for teams that only want the Python harness.
   deck (11 slides — title + 10 numbered sections — YAML front matter),
   exportable to PPTX/PDF in one command: `npx @marp-team/marp-cli@latest
   PITCH-DECK.md --pptx -o PITCH-DECK.pptx` (re-verified live 2026-11-10 via
-  `unzip -l PITCH-DECK.pptx`: 11 real slide XML parts, 3.1MB file, valid
+  `unzip -l PITCH-DECK.pptx`: 11 real slide XML parts, ~3.2MB file, valid
   zip; a built `PITCH-DECK.pptx` is committed alongside the source for
   judges who want the file directly).
 - Live-in-repo capability (after `npm run dev`):
   `http://localhost:8080/leaderboard` (gold-suite tab, "Community submitted"
   rows) and `http://localhost:8080/submit-model` (the submission form).
 - New platform code: `migrations/0011_external_benchmarks.sql`,
+  `migrations/0012_benchmark_execution_trace.sql`,
   `src/lib/jev/benchmark-scoring.ts`, `src/lib/jev/benchmark-scoring.test.ts`,
   `src/lib/jev/benchmark-submissions.server.ts`,
   `src/lib/jev/outbound-guard.server.ts`,
@@ -279,6 +389,8 @@ local CLI script for teams that only want the Python harness.
   `src/routes/api/v1/benchmark-submissions.leaderboard.ts`,
   `src/routes/submit-model.tsx`, plus the `/leaderboard` integration in
   `src/routes/leaderboard.tsx` and `src/lib/jev/leaderboard.ts`.
+- Execution-trace + fault-injection verification (2026-11-10):
+  `hackathons/geekroom-2026/verify-execution-trace.mjs`.
 - Existing calibration engine this reuses (not reimplements):
   `src/lib/jev/calibration.ts`, `src/lib/jev/gold.ts`,
   `src/lib/jev/leaderboard.ts`.

@@ -36,6 +36,36 @@ type SubmissionResult = {
   by_type: QuestionTypeBreakdown[];
 };
 
+/** Execution trace of one run (clean or faulted) — see
+ * src/lib/jev/benchmark-scoring.ts `SubmissionTrace`. */
+type SubmissionTrace = {
+  caseCount: number;
+  totalSteps: number;
+  totalOutboundCalls: number;
+  latencyP50Ms: number;
+  latencyP95Ms: number;
+  totalTokensIn: number | null;
+  totalTokensOut: number | null;
+  totalCostUsd: number | null;
+  errorCount: number;
+  timeoutCount: number;
+};
+
+type FaultInjectionConfig = {
+  seed: number;
+  timeoutRate: number;
+  serverErrorRate: number;
+  malformedRate: number;
+};
+
+type RobustnessReport = {
+  config: FaultInjectionConfig;
+  cleanAccuracy: number;
+  faultedAccuracy: number;
+  robustness: number;
+  faultedTrace: SubmissionTrace;
+};
+
 type Submission = {
   id: string;
   model_label: string;
@@ -46,6 +76,9 @@ type Submission = {
   submitted_at: number;
   completed_at: number | null;
   result?: SubmissionResult | null;
+  trace?: SubmissionTrace | null;
+  faultInjection?: FaultInjectionConfig | null;
+  robustness?: RobustnessReport | null;
 };
 
 // ── Route ──────────────────────────────────────────────────────────────────
@@ -87,6 +120,7 @@ function SubmitPage() {
   const [sourceKind, setSourceKind] = useState<SourceKind>("endpoint");
   const [endpointUrl, setEndpointUrl] = useState("");
   const [answersText, setAnswersText] = useState("");
+  const [faultInjectionEnabled, setFaultInjectionEnabled] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Submission | null>(null);
@@ -128,6 +162,13 @@ function SubmitPage() {
           throw new Error("answers must be valid JSON");
         }
         body.answers = parsed;
+      }
+      if (faultInjectionEnabled) {
+        // Rates/seed left at the server's own defaults (10% each of
+        // timeout/5xx/malformed, seed 1) — deterministic and reproducible,
+        // and enough to show a real robustness number without a second
+        // form full of knobs most submitters would leave untouched anyway.
+        body.faultInjection = { enabled: true };
       }
       const res = await api<{ data: Submission }>("/api/v1/benchmark-submissions", {
         method: "POST",
@@ -256,10 +297,30 @@ function SubmitPage() {
             </div>
           )}
 
+          <div className="space-y-1.5 rounded-sm bg-inset p-3">
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={faultInjectionEnabled}
+                onChange={(e) => setFaultInjectionEnabled(e.target.checked)}
+              />
+              Stress-test with fault injection
+            </label>
+            <p className="font-mono text-[10px] leading-relaxed text-subtle">
+              Re-runs the whole suite a second time with deterministically injected timeouts,
+              5xx responses, and malformed answers (10% each, seeded), and reports robustness —
+              your model's accuracy under faults vs. its own clean-run accuracy.
+            </p>
+          </div>
+
           {error ? <p className="text-sm text-danger">{error}</p> : null}
 
           <Button type="submit" disabled={submitting || !hasKey}>
-            {submitting ? "Running 93 gold cases…" : "Submit and score"}
+            {submitting
+              ? faultInjectionEnabled
+                ? "Running 93 gold cases, clean + faulted…"
+                : "Running 93 gold cases…"
+              : "Submit and score"}
           </Button>
         </form>
 
@@ -287,6 +348,12 @@ function SubmitPage() {
                     <div className="flex items-center gap-3 font-mono text-xs">
                       <span className="text-muted">{s.status}</span>
                       {s.result ? <span className="text-fg">{pct(s.result.accuracy)} acc</span> : null}
+                      {s.trace ? (
+                        <span className="text-muted">{s.trace.latencyP50Ms.toFixed(0)}ms p50</span>
+                      ) : null}
+                      {s.robustness ? (
+                        <span className="text-fg">{pct(s.robustness.robustness)} robust</span>
+                      ) : null}
                     </div>
                   </li>
                 ))}
@@ -356,7 +423,66 @@ function ResultCard({ submission }: { submission: Submission }) {
           </table>
         </div>
       ) : null}
+
+      {submission.trace ? <TraceCard title="Execution trace" trace={submission.trace} /> : null}
+
+      {submission.robustness ? <RobustnessCard robustness={submission.robustness} /> : null}
     </section>
+  );
+}
+
+/** Per-case execution trace of one run (steps, outbound/tool calls, latency,
+ * tokens + cost when reported, error/timeout counts) — the "Not Just
+ * Models" half of the Geek Room theme: how the submission RAN, not just
+ * whether its answers were right. */
+function TraceCard({ title, trace }: { title: string; trace: SubmissionTrace }) {
+  return (
+    <div className="space-y-2">
+      <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">{title}</h3>
+      <div className="grid grid-cols-2 gap-3 font-mono text-xs tabular-nums sm:grid-cols-4">
+        <Stat label="Steps" value={String(trace.totalSteps)} />
+        <Stat label="Outbound calls" value={String(trace.totalOutboundCalls)} />
+        <Stat label="Latency p50" value={`${trace.latencyP50Ms.toFixed(1)}ms`} />
+        <Stat label="Latency p95" value={`${trace.latencyP95Ms.toFixed(1)}ms`} />
+        <Stat label="Tokens in" value={trace.totalTokensIn == null ? "—" : String(trace.totalTokensIn)} />
+        <Stat
+          label="Tokens out"
+          value={trace.totalTokensOut == null ? "—" : String(trace.totalTokensOut)}
+        />
+        <Stat
+          label="Cost"
+          value={trace.totalCostUsd == null ? "—" : `$${trace.totalCostUsd.toFixed(4)}`}
+        />
+        <Stat label="Errors / timeouts" value={`${trace.errorCount} / ${trace.timeoutCount}`} />
+      </div>
+    </div>
+  );
+}
+
+/** Faulted-vs-clean accuracy comparison, present only when the submitter
+ * opted into fault injection. */
+function RobustnessCard({ robustness }: { robustness: RobustnessReport }) {
+  return (
+    <div className="space-y-2 rounded-md bg-surface p-4 shadow-[var(--shadow-border)]">
+      <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+        Robustness under faults
+      </h3>
+      <p className="font-mono text-[10px] leading-relaxed text-muted">
+        Second run with injected timeouts ({pct(robustness.config.timeoutRate)}), 5xx (
+        {pct(robustness.config.serverErrorRate)}), and malformed responses (
+        {pct(robustness.config.malformedRate)}), seed {robustness.config.seed}.
+      </p>
+      <div className="grid grid-cols-2 gap-3 font-mono text-xs tabular-nums sm:grid-cols-4">
+        <Stat label="Clean accuracy" value={pct(robustness.cleanAccuracy)} />
+        <Stat label="Faulted accuracy" value={pct(robustness.faultedAccuracy)} />
+        <Stat label="Robustness" value={pct(robustness.robustness)} />
+        <Stat
+          label="Faulted errors / timeouts"
+          value={`${robustness.faultedTrace.errorCount} / ${robustness.faultedTrace.timeoutCount}`}
+        />
+      </div>
+      <TraceCard title="Faulted-run execution trace" trace={robustness.faultedTrace} />
+    </div>
   );
 }
 
