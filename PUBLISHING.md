@@ -47,10 +47,13 @@ configuration):**
   log into pypi.org, create the project (or use "pending publisher" for a project that doesn't
   exist yet) and add a Trusted Publisher: repo `caelum0x/openjev`, workflow filename
   `publish.yml`, environment `pypi` (and separately `testpypi` for the `workflow_dispatch`
-  dry-run path against `test.pypi.org`). `openjev-adapters` is already a real PyPI project at
-  0.2.1 per this table; `openjev-client` has never been published under that name (renamed from
-  `openjev` on 2026-11-09 because the plain name was taken by an unrelated project) — its first
-  release also needs the project to exist on PyPI first, same bootstrap order as npm above.
+  dry-run path against `test.pypi.org`). Both `openjev-adapters` and `openjev-client` are
+  **unclaimed on PyPI** (confirmed 404 on `pypi.org/pypi/<name>/json` as of 2026-11-11, and no
+  git tag or GitHub Release has ever been pushed in this repo) — neither has ever actually been
+  published; the version numbers in the table above only reflect what's set in each package's
+  local `pyproject.toml`. Both need "pending publisher" bootstrap (the project doesn't exist yet,
+  so Trusted Publishing must be configured via PyPI's pending-publisher flow before the first
+  real tag push) — same bootstrap order as npm above, not an easier path for `openjev-adapters`.
 - Both workflows also require `github.repository == 'caelum0x/openjev'` and (for a real, non-dry
   run) the repository to be public — already true.
 
