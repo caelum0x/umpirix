@@ -44,7 +44,9 @@ The Benchmark Submissions subsystem itself (migration 0011,
 on 2026-11-07, inside the hackathon's official Nov 1–15 problem-statement/
 build window; the surrounding OpenJev platform (leaderboard, calibration
 engine, auth/quota system) is the pre-existing infrastructure Rule 1
-explicitly allows reusing.
+explicitly allows reusing. The execution-trace + fault-injection half
+(migration 0012, item 7 below) landed in commit `cececb2` on 2026-11-10,
+also inside the same build window.
 
 ### What was built
 

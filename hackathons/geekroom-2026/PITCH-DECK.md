@@ -287,7 +287,9 @@ Benchmark Submissions subsystem itself (migration 0011, `benchmark-scoring.ts`,
 `benchmark-submissions.server.ts`, `outbound-guard.server.ts`,
 `submit-model.tsx`) was built in commit `c70f3d0` on 2026-11-07, inside the
 hackathon's official Nov 1–15 build window; the surrounding OpenJev platform
-is the pre-existing infrastructure Rule 1 explicitly allows reusing.
+is the pre-existing infrastructure Rule 1 explicitly allows reusing. The
+execution-trace + fault-injection half (migration 0012) landed in commit
+`cececb2` on 2026-11-10, also inside the same build window.
 
 ---
 
