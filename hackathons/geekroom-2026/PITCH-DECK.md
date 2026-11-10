@@ -25,7 +25,7 @@ style: |
 Geek Room Global AI Hackathon · Track: "Build a Benchmarking Platform for AI Agents, Not Just Models"
 
 Read time: under 2 minutes as Markdown. Export to slides with Marp (command
-below) for a projector/PDF/PPTX version. 11 slides (title + 10 numbered
+below) for a projector/PDF/PPTX version. 13 slides (title + 12 numbered
 sections below), separated by `---`.
 
 **Export this deck to real slides, one command, no setup beyond Node:**
@@ -86,7 +86,7 @@ demo page bolted on for the hackathon.
 
 ---
 
-## 3. Real technical architecture
+## 3. Real technical architecture (data + execution tracing)
 
 - **Migration**: `migrations/0011_external_benchmarks.sql` — two tables,
   `benchmark_submissions` (submitter, model label, source: endpoint or
@@ -101,7 +101,12 @@ demo page bolted on for the hackathon.
   them, error/timeout counts. An opt-in, mulberry32-seeded fault-injection
   wrapper re-runs the suite with injected timeouts/5xx/malformed responses at
   configurable rates and reports robustness (faulted accuracy / clean
-  accuracy) — real numbers in slide 4.
+  accuracy) — real numbers in slide 6.
+
+---
+
+## 4. Real technical architecture (scoring, auth, SSRF, UI, API)
+
 - **One scoring engine, not two**: `src/lib/jev/benchmark-scoring.ts` builds
   an HTTP-endpoint runner or a precomputed-answers runner, then feeds both
   into the *exact same* `evalGoldWith` (`src/lib/jev/gold.ts`) and
@@ -110,28 +115,25 @@ demo page bolted on for the hackathon.
   leaderboard entry are graded by identical code — no divergent "benchmark
   mode" math that could quietly drift from the real thing.
 - **Auth + quota, not an open hole**: `src/lib/jev/benchmark-submissions.server.ts`
-  wraps the scoring engine with the platform's real
-  `resolveConsoleUser` auth and real `checkQuota` rate-limit/quota system —
-  the same tables (`key_quotas`, `usage_events`) every other `/api/v1/*`
-  route uses. A submission costs quota like any other decision volume.
+  wraps the scoring engine with the platform's real `resolveConsoleUser`
+  auth and real `checkQuota` rate-limit/quota system — the same tables
+  (`key_quotas`, `usage_events`) every other `/api/v1/*` route uses.
 - **SSRF-guarded outbound calls**: `src/lib/jev/outbound-guard.server.ts`,
   a shared guard (extracted from the pre-existing outbound-webhooks
   protection, so there's one implementation instead of two that could
   drift) — rejects loopback / RFC1918-private / link-local / cloud-metadata
   / CGNAT targets, by both a literal-IP check and a real DNS-resolution
   check, before any submitted endpoint URL is ever called.
-- **Real UI, in the real product**: `src/routes/leaderboard.tsx` renders
-  completed submissions as extra rows in the same gold-suite table; the new
+- **Real UI + API, in the real product**: `src/routes/leaderboard.tsx`
+  renders completed submissions as extra rows in the same gold-suite table;
   `src/routes/submit-model.tsx` is the real submission form, linked from the
-  leaderboard header.
-- **Real API**: `src/routes/api/v1/benchmark-submissions.ts`
+  leaderboard header. Backed by `src/routes/api/v1/benchmark-submissions.ts`
   (auth + quota enforced, `GET`/`POST`) and
-  `.../benchmark-submissions.leaderboard.ts` (public, unauthenticated feed
-  for the page).
+  `.../benchmark-submissions.leaderboard.ts` (public, unauthenticated feed).
 
 ---
 
-## 4. Real proof it works
+## 5. Real proof it works (accuracy + calibration)
 
 This was run end to end against a real local server, not described from
 source and not simulated:
@@ -168,24 +170,29 @@ npm test             # 138 passed, 1 pre-existing skip, 0 failed
 npm run gold          # 61 passed, 0 failed (unchanged by this work)
 ```
 
-**Execution trace + fault injection (2026-11-10), also real, also run twice:**
-a real HTTP POST to a running dev server (fault injection on, seed 42, 10%
-each of timeout/5xx/malformed) returned clean accuracy 0.8557 with a
+---
+
+## 6. Real proof it works (execution trace + fault injection)
+
+**Also real, also run twice, also 2026-11-10:** a real HTTP POST to a
+running dev server (fault injection on, seed 42, 10% each of
+timeout/5xx/malformed) returned clean accuracy 0.8557 with a
 real-but-trivial trace (93 cases, 0 outbound calls — an "answers" replay
 makes no network call) and a faulted-run accuracy of 0.0722 (30 of 93 cases
 hit, robustness 0.0844) — then read back, trace and all, from the public
-`/api/v1/benchmark-submissions/leaderboard` feed. Separately,
-`endpointRunner` against a REAL local HTTP agent (reporting real
-`usage`/`cost_usd` on its own response) made 93 real round trips: latency
-p50/p95 3.3ms/21.5ms, tokens in/out 3906/651, cost $0.011439 — all exactly
-93x the per-call numbers the agent actually reported. Injecting faults
-against that same real endpoint (60% total fault rate) made only 58 of 93
-real calls — proof `timeout`/`server_error` faults short-circuit before the
-real network call, not after.
+`/api/v1/benchmark-submissions/leaderboard` feed.
+
+Separately, `endpointRunner` against a REAL local HTTP agent (reporting
+real `usage`/`cost_usd` on its own response) made 93 real round trips:
+latency p50/p95 3.3ms/21.5ms, tokens in/out 3906/651, cost $0.011439 — all
+exactly 93x the per-call numbers the agent actually reported. Injecting
+faults against that same real endpoint (60% total fault rate) made only 58
+of 93 real calls — proof `timeout`/`server_error` faults short-circuit
+before the real network call, not after.
 
 ---
 
-## 5. Honest scope and limitations
+## 7. Honest scope and limitations
 
 - **Self-host only.** There is no hosted `openjev.com` a judge can submit a
   model to right now — clone the repo and run `npm run dev` (or Docker) to
@@ -212,7 +219,7 @@ real network call, not after.
 
 ---
 
-## 6. Explanation of how AI is used in the solution
+## 8. Explanation of how AI is used in the solution
 
 Two distinct, honest roles — neither is "call an LLM and hope":
 
@@ -240,14 +247,14 @@ Two distinct, honest roles — neither is "call an LLM and hope":
 
 ---
 
-## 7. Why this matters, and what's next
+## 9. Why this matters, and what's next
 
 Model benchmarking has converged on "did it get the right answer." Agent
 benchmarking needs a second axis: **can you trust the confidence it
 reported?** Benchmark Submissions makes that a one-form, no-setup check,
 reusing a production calibration engine instead of a one-off script.
 
-**Shipped for real, 2026-11-10** (see slide 4): execution trace (steps,
+**Shipped for real, 2026-11-10** (see slide 6): execution trace (steps,
 latency p50/p95, tokens, cost, errors) and deterministic fault injection
 reporting robustness, live as real leaderboard columns and a per-submission
 trace view. Honest gap: the 93 gold cases are single-turn, so today's trace
@@ -264,20 +271,20 @@ Roadmap past the hackathon (honest, not promised — none of this is built):
 
 ---
 
-## 8. Judging-criteria map
+## 10. Judging-criteria map
 
 | Criterion | Where it's covered |
 |---|---|
 | Innovation | Slide 1–2: calibration (not just accuracy) as a public, submit-and-score platform feature — not a research notebook |
-| Technical execution | Slide 3, 4: real migration + one shared scoring engine + auth/quota + SSRF guard, verified end-to-end, not described |
-| Problem & potential impact | Slide 1, 4, 7: miscalibrated-confidence risk in deployed agents; execution-trace + fault-injection scoring is built and run with real numbers, not just a roadmap line |
-| Use of AI | Slide 6: what's benchmarked (typed-decision/agent models), how scoring stays deterministic, how LLM-backed agents plug in |
-| User experience | Slide 2, 4: one form (`/submit-model`), same table as the native leaderboard, no separate "community" tier, real trace + robustness shown inline |
-| Scalability & potential | Slide 7: pluggable gold sets, hosted instance, job queue, a real multi-step agent runner on top of the already-shipped trace schema |
+| Technical execution | Slide 3–4: real migration + one shared scoring engine + auth/quota + SSRF guard, verified end-to-end, not described |
+| Problem & potential impact | Slide 1, 5–6, 9: miscalibrated-confidence risk in deployed agents; execution-trace + fault-injection scoring is built and run with real numbers, not just a roadmap line |
+| Use of AI | Slide 8: what's benchmarked (typed-decision/agent models), how scoring stays deterministic, how LLM-backed agents plug in |
+| User experience | Slide 2, 5–6: one form (`/submit-model`), same table as the native leaderboard, no separate "community" tier, real trace + robustness shown inline |
+| Scalability & potential | Slide 9: pluggable gold sets, hosted instance, job queue, a real multi-step agent runner on top of the already-shipped trace schema |
 
 ---
 
-## 9. Team
+## 11. Team
 
 Built and maintained by the OpenJev project (`github.com/caelum0x`) as the
 open-source decision substrate behind a small products portfolio — this
@@ -293,7 +300,7 @@ execution-trace + fault-injection half (migration 0012) landed in commit
 
 ---
 
-## 10. Links
+## 12. Links
 
 **Repo:** `github.com/caelum0x/openjev` · **Try it live (self-hosted):**
 `/leaderboard` and `/submit-model` after `npm run dev` · **Full writeup:**

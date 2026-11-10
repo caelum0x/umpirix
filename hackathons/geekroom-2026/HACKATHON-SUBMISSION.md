@@ -381,19 +381,29 @@ local CLI script for teams that only want the Python harness.
   used to point at, `dev-tools/openjev`, was a stale duplicate removed on
   2026-11-09; `github.com/caelum0x/openjev` is the sole real repo now.)
 - Pitch deck: `hackathons/geekroom-2026/PITCH-DECK.md` — a real Marp-format
-  deck (11 slides — title + 10 numbered sections — YAML front matter with a
+  deck (13 slides — title + 12 numbered sections — YAML front matter with a
   tuned `style:` block so every slide's real content fits the frame),
   exportable to PPTX/PDF in one command: `npx @marp-team/marp-cli@latest
   PITCH-DECK.md --pptx -o PITCH-DECK.pptx` / `--pdf -o PITCH-DECK.pdf`
-  (re-verified live 2026-11-11 via `unzip -l`/`unzip -t PITCH-DECK.pptx`: 90
-  real parts incl. 11 slide images, ~3.3MB, valid zip; `pdfinfo
-  PITCH-DECK.pdf`: 11 pages, valid PDF 1.7; every slide was also rendered to
-  PNG via `--images png` and visually reviewed — 8 of 11 slides were
-  overflowing/truncating real content off the bottom of the frame before
-  this pass, fixed by a smaller/tighter `style:` block plus trimming one
-  slide's duplicate repo-link paragraph, not by deleting any claim). Built
-  `PITCH-DECK.pptx` and `PITCH-DECK.pdf` are committed alongside the source
-  for judges who want the file directly.
+  (re-verified live 2026-11-11 via `unzip -l`/`unzip -t PITCH-DECK.pptx`: 100
+  real parts incl. 13 slide images, ~3.9MB, valid zip; `pdfinfo
+  PITCH-DECK.pdf`: 13 pages, valid PDF 1.7; every slide was also rendered to
+  PNG via `--images png` and visually reviewed). Honest history: a same-day
+  earlier pass claimed "8 of 11 slides fixed, zero overflow" after a
+  font/padding tighten — a second, independent judge pass re-rendered every
+  slide to PNG *and the actual committed PDF* and found that claim was
+  still false for 2 of the 11 slides (the architecture slide was missing 3
+  full bullets — SSRF guard, Real UI, Real API — and the proof slide was
+  missing its entire "execution trace + fault injection real numbers"
+  paragraph, both silently clipped below the frame with no visual
+  indicator). Fixed for real this time by splitting the two overloaded
+  slides into four (architecture → data/tracing + scoring/auth/SSRF/UI/API;
+  proof → accuracy/calibration + execution-trace/fault-injection), not by
+  shrinking fonts further, and re-verified by rendering every one of the 13
+  slides in the rebuilt PPTX/PDF to PNG and looking at pixel-level crops of
+  every slide that had been near the edge. Built `PITCH-DECK.pptx` and
+  `PITCH-DECK.pdf` are committed alongside the source for judges who want
+  the file directly.
 - Live-in-repo capability (after `npm run dev`):
   `http://localhost:8080/leaderboard` (gold-suite tab, "Community submitted"
   rows) and `http://localhost:8080/submit-model` (the submission form).
