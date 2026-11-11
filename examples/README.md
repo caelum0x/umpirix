@@ -33,3 +33,6 @@ The first two read `OPENJEV_BASE_URL` (default `http://localhost:3000` for the N
 `http://localhost:8080` for the Python one — match whichever you started). No API key is
 needed: the SDK sends no `Authorization` header unless `OPENJEV_API_KEY` is set, which you
 only do when your server issues keys.
+
+[`feedback.txt`](./feedback.txt) is sample input for the no-server command line classifier:
+`node scripts/cli.mjs classify bug,feature,praise < examples/feedback.txt` (see the main README).

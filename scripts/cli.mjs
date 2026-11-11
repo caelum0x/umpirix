@@ -10,6 +10,9 @@
  *                   delegating to `scripts/laya-download.sh` (respects
  *                   LAYA_BACKEND / LAYA_MODEL / LAYA_DEST). All extra args and
  *                   env pass straight through.
+ *   classify        Label text locally with the engine from src/ (no server,
+ *                   no key): stdin lines, CSV or JSONL in; table, CSV or
+ *                   JSONL out. See `openjev classify --help`.
  *   mcp             Model Context Protocol server on stdio: forwards each
  *                   JSON-RPC message to a running server's POST /v1/mcp
  *                   (OPENJEV_BASE_URL, default http://localhost:3000).
@@ -30,6 +33,7 @@ const HELP = `openjev — self-host CLI
 Usage:
   openjev serve                 Start the built Node server (.output/server/index.mjs)
   openjev laya-download [args]  Download Laya weights (delegates to scripts/laya-download.sh)
+  openjev classify <labels>     Label text locally, no server: openjev classify bug,feature,praise < feedback.txt
   openjev mcp                   MCP server on stdio, forwarding to a running server (OPENJEV_BASE_URL)
   openjev help                  Show this help
   openjev version               Show the package version
@@ -87,6 +91,24 @@ function layaDownload(rest) {
   run("bash", [script, ...rest]);
 }
 
+function classify(rest) {
+  // Runs in the caller's directory so relative --file / --out paths work; the
+  // embedding model is looked up in this checkout unless a path is already set.
+  const env = { ...process.env };
+  env.OPENJEV_EMBED_MODEL_PATH =
+    env.OPENJEV_EMBED_MODEL_PATH ?? join(ROOT, "models", "embed", "gte-small");
+  run(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      "--disable-warning=ExperimentalWarning",
+      join(ROOT, "scripts", "classify.mjs"),
+      ...rest,
+    ],
+    { cwd: process.cwd(), env },
+  );
+}
+
 function version() {
   return import("node:fs")
     .then(({ readFileSync }) =>
@@ -104,6 +126,9 @@ switch (cmd) {
     break;
   case "laya-download":
     layaDownload(rest);
+    break;
+  case "classify":
+    classify(rest);
     break;
   case "mcp": {
     const { runMcpStdio } = await import("./mcp-stdio.mjs");

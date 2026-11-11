@@ -93,6 +93,30 @@ Every response says which engine answered (`engine.kind` is `embedding` or `lexi
 Nothing is required to boot: no API key, no database (an in-memory PGlite is used unless
 you set `DATABASE_URL`), no model download.
 
+### No server: classify from the command line
+
+`openjev classify` labels text with the engine straight from this checkout. No server, no
+API key, no model download. It uses Node.js built-in type stripping (Node.js 22.6+):
+
+```bash
+git clone https://github.com/caelum0x/openjev && cd openjev && npm install
+
+# one text per line on stdin
+node scripts/cli.mjs classify \
+  "bug:crash error broken fails,feature:request add option,praise:love great thanks" \
+  < examples/feedback.txt
+
+# CSV or JSONL in, CSV or JSONL out; rows under the threshold are left blank for review
+node scripts/cli.mjs classify bug,feature,praise --file data.csv --column text --threshold 0.6 --out results.csv
+node scripts/cli.mjs classify bug,feature,praise --file data.jsonl --field text --json
+```
+
+Each row gets a label, a probability and the engine that answered. Labels are a
+comma-separated list; a description after a colon tells the engine when a label applies,
+which matters most for the lexical engine. With the gte-small model installed
+(`npm run embed-download`) the embedding engine answers instead. A row where the engine
+cannot tell the labels apart is left blank and marked for review.
+
 ## MCP server
 
 Agents that speak the Model Context Protocol can call typed decisions as tools. The running
@@ -236,7 +260,7 @@ src/                 API server + web console (TanStack Start / Vite)
   lib/jev/           the typed-decision engine (TS), backends, validation, cookbooks
 engine/              native engine: C++ kernel, Rust HTTP server, Python binding, gold suite
 migrations/          SQL migrations (PGlite in-memory by default, Postgres optional)
-scripts/             CLI (`openjev serve`, `openjev mcp`), Laya sidecar/download/distill helpers
+scripts/             CLI (`openjev serve`, `openjev mcp`, `openjev classify`), Laya sidecar/download/distill helpers
 otsone/              otsone model toolkit (Python): train / calibrate / export / serve
                      otsone-1 and run Laya on MLX or ONNX (formerly laya-mlx)
 sdk/js/              `@openjev/sdk` — full TypeScript SDK
