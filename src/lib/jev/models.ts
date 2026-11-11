@@ -299,6 +299,24 @@ export const MODEL_CARDS: ModelCard[] = [
   },
 ];
 
+/**
+ * Date every id in MODEL_CARDS first shipped in this repository (its first
+ * public commit). Reported as `release_date` on GET /v1/models.
+ */
+export const MODEL_CARDS_RELEASE_DATE = "2026-09-25";
+
+/** One entry of the TypeSafe-compatible `models` list on GET /v1/models. */
+export type WireModel = { name: string; description: string; release_date: string };
+
+/** MODEL_CARDS in the `{ name, description, release_date }` shape the TypeSafe SDKs parse. */
+export function wireModels(): WireModel[] {
+  return MODEL_CARDS.map((card) => ({
+    name: card.id,
+    description: card.blurb,
+    release_date: MODEL_CARDS_RELEASE_DATE,
+  }));
+}
+
 const ALIASES: Record<string, string> = {
   auto: AUTO_MODEL,
   cascade: AUTO_MODEL,

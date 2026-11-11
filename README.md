@@ -22,6 +22,39 @@ subdirectories derived from TypeSafe AI's MIT SDKs keep their MIT licenses; see
 > (see [SDKs](#sdks)). The `openjev.com` domain and the PyPI name `openjev` belong to
 > unrelated projects.
 
+## Already use the TypeSafe SDK? Change one line
+
+The official `typesafe-sdk` (Python) and `@typesafe-ai/sdk` (JavaScript) packages work
+against an OpenJev server unmodified. Point the base URL at your server and keep your code:
+
+```bash
+export TYPESAFE_BASE_URL=http://localhost:8080   # with or without a trailing /v1
+export TYPESAFE_API_KEY=anything                 # the SDK requires a value; a self-hosted server ignores it
+```
+
+```python
+from typesafe_sdk import Choice, TypeSafeClient
+
+with TypeSafeClient() as client:
+    response = client.system_one(
+        state="I was charged twice for order A-104, please refund the duplicate.",
+        questions={"team": Choice(instructions="Which team?", criteria={"billing": None, "technical": None})},
+    )
+print(response.choices["team"].choice, response.request_id)
+```
+
+Checked on 2026-11-11 with `typesafe-sdk` 0.7.5 and `@typesafe-ai/sdk` 0.7.0 against a local
+server: `choice`, `score` and `noul` questions, several questions in one request, string and
+object `state`, `models.list()`, request ids, error classes for a rejected request, and the
+zstd-compressed request bodies both SDKs send for bodies of 1 KiB or more. The runs are
+[`examples/official-sdk.py`](./examples/official-sdk.py) and
+[`examples/official-sdk.mjs`](./examples/official-sdk.mjs).
+
+Not supported: image assets (multipart requests get a 415) and `box` questions (400). An
+unknown model name, including the SDK default `jev-latest`, is answered by the local
+`system-one` engine, and the response's `model` field says so. Details:
+[`/docs/typesafe-sdk`](./src/lib/content/docs.ts).
+
 ## 60-second quickstart
 
 With Docker (API + console on http://localhost:3000, plus the optional laya-onnx sidecar):
@@ -224,10 +257,10 @@ stays `openjev`).
 
 ## Examples
 
-Two runnable, zero-dependency scripts in [`examples/`](./examples) — rank ad-copy hooks
-(Node.js) or triage support tickets (Python) by batching Choice + Score + Noul per item
-and applying a policy in code over the returned probabilities. See
-[`examples/README.md`](./examples/README.md).
+Runnable scripts in [`examples/`](./examples) — rank ad-copy hooks (Node.js) or triage
+support tickets (Python) by batching Choice + Score + Noul per item and applying a policy in
+code over the returned probabilities, plus the official TypeSafe SDKs pointed at OpenJev
+(`official-sdk.py`, `official-sdk.mjs`). See [`examples/README.md`](./examples/README.md).
 
 ---
 

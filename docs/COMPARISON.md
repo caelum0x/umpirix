@@ -16,6 +16,14 @@ our own numbers, with sources — nothing here is estimated or rounded in our fa
 | **Kev** (`jaredpalmer/kev`) | Self-hosted, open weights | Apache-2.0 (repo + Qwen3.5/3.8 base weights) | Free | A decoder-LLM (Qwen3.5-0.8B/4B/9B-Base, Qwen3.8-27B) + rank-16 LoRA + a pointer head that scores each option's token against a readout token. Needs a GPU. |
 | **OpenJev (us)** | Self-hosted, open source | Apache-2.0 (core); MIT (SDKs, derived from TypeSafe's) | Free | A sentence-embedding classifier (`system-one`, CPU, no GPU) plus an optional encoder-marker model family (`otsone-mini`/`otsone-base`) we train ourselves. |
 
+## Drop-in compatibility with the official TypeSafe SDKs
+
+| | Works with unmodified `typesafe-sdk` / `@typesafe-ai/sdk` | How it was checked |
+|---|---|---|
+| **TypeSafe Jev** | Yes (it is the API the SDKs were written for) | — |
+| **OpenJev (us)** | Yes for `choice` / `score` / `noul`, multi-question requests, `models.list()`, request ids, error classes and zstd request bodies, with `TYPESAFE_BASE_URL` set to the server (with or without `/v1`). No for image assets (415) and `box` questions (400). | Run on 2026-11-11 with `typesafe-sdk` 0.7.5 and `@typesafe-ai/sdk` 0.7.0 against a local server: [`examples/official-sdk.py`](../examples/official-sdk.py), [`examples/official-sdk.mjs`](../examples/official-sdk.mjs) |
+| **Kev**, **OpenAI Decisions API** | Not checked by us | — |
+
 ## Measured accuracy, with sources
 
 | Model | Benchmark | Accuracy | Calibration | Source |

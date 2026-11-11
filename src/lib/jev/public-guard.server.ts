@@ -11,8 +11,12 @@ import {
   publicMaxBodyBytesFromEnv,
   publicRateLimitResponse,
   PublicRateLimiter,
+  parseJsonText,
+  readBytesLimited,
   readJsonLimited,
+  type BodyReadResult,
 } from "./public-limit";
+import { decodeRequestBody } from "./body-encoding.server";
 
 /**
  * Shared admission guard for the public demo routes (cookbooks, loop, compact).
@@ -78,6 +82,34 @@ export async function guardPublicRequest(
   return read.ok ? { ok: true, body: read.value } : { ok: false, response: read.response };
 }
 
+/** Ceiling on a decompressed body when no public body cap applies (64 MiB). */
+const SELF_HOST_MAX_DECOMPRESSED_BYTES = 64 * 1024 * 1024;
+
+/**
+ * Read a decision request body as JSON: capped raw read, then Content-Encoding
+ * decoding (the official TypeSafe SDKs send zstd for bodies of 1 KiB or more),
+ * then a strict JSON parse. Multipart (image asset) requests get a 415.
+ */
+async function readDecisionJson(
+  request: Request,
+  maxBytes: number,
+  maxDecodedBytes: number,
+): Promise<BodyReadResult> {
+  const raw = await readBytesLimited(request, maxBytes);
+  if (!raw.ok) return raw;
+  const decoded = decodeRequestBody(raw.bytes, request.headers, maxDecodedBytes);
+  if (!decoded.ok) {
+    return {
+      ok: false,
+      response: Response.json(
+        { error: { type: decoded.type, message: decoded.message } },
+        { status: decoded.status },
+      ),
+    };
+  }
+  return parseJsonText(decoded.text);
+}
+
 export type DecisionGuardResult =
   | { ok: true; body: unknown; anonymousLimited: boolean }
   | { ok: false; response: Response };
@@ -102,10 +134,15 @@ export async function guardDecisionRequest(
   const anonymousLimited =
     hostedAnonymousLimitsEnabled() && !(await resolvesToLiveKey(parseBearer(request)));
   if (!anonymousLimited) {
-    return { ok: true, body: await request.json(), anonymousLimited };
+    // Self-host and keyed callers: no body cap, but a compressed body may not
+    // expand past SELF_HOST_MAX_DECOMPRESSED_BYTES.
+    const open = await readDecisionJson(request, Number.POSITIVE_INFINITY, SELF_HOST_MAX_DECOMPRESSED_BYTES);
+    if (!open.ok) return { ok: false, response: open.response };
+    return { ok: true, body: open.value, anonymousLimited };
   }
 
-  const read = await readJsonLimited(request, publicMaxBodyBytesFromEnv(opts.maxBodyBytes));
+  const cap = publicMaxBodyBytesFromEnv(opts.maxBodyBytes);
+  const read = await readDecisionJson(request, cap, cap);
   if (!read.ok) return { ok: false, response: read.response };
 
   const rl = publicLimiter();

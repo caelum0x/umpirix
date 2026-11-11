@@ -7,11 +7,15 @@ import { checkSystemOneAllowance, meterSystemOneCall } from "@/lib/railyard/mete
 import { checkQuota } from "@/lib/jev/quota.server";
 import { DEFAULT_PUBLIC_MAX_BODY_BYTES, planQuotaResponse } from "@/lib/jev/public-limit";
 import { guardDecisionRequest } from "@/lib/jev/public-guard.server";
+import { requestIdFor, withRequestId } from "@/lib/jev/request-id";
 
 export const Route = createFileRoute("/api/v1/systemone")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        // Every response (answers and errors) carries a request id header.
+        const requestId = requestIdFor(request);
+        const respond = (response: Response) => withRequestId(response, requestId);
         try {
           // Hosted deployment only: anonymous callers get the public demo
           // per-IP + global limits and a body cap. Self-host is unlimited.
@@ -19,7 +23,7 @@ export const Route = createFileRoute("/api/v1/systemone")({
             maxBodyBytes: DEFAULT_PUBLIC_MAX_BODY_BYTES,
             costOf: () => 1,
           });
-          if (!guard.ok) return guard.response;
+          if (!guard.ok) return respond(guard.response);
           const body = guard.body;
           const key = parseBearer(request);
 
@@ -27,7 +31,7 @@ export const Route = createFileRoute("/api/v1/systemone")({
           // configured; only a definitive denial blocks (self-host stays open).
           const allowance = await checkSystemOneAllowance({ key });
           if (allowance && !allowance.allowed) {
-            return Response.json(
+            return respond(Response.json(
               {
                 error: {
                   type: "rate_limit",
@@ -36,7 +40,7 @@ export const Route = createFileRoute("/api/v1/systemone")({
                 },
               },
               { status: 402 },
-            );
+            ));
           }
 
           // Built-in per-key rate limit + monthly quota enforcement. Runs after
@@ -45,7 +49,7 @@ export const Route = createFileRoute("/api/v1/systemone")({
           // pass here; on the hosted deployment they were already held to the
           // public demo limits above. Unknown keys pass through.
           const quota = await checkQuota(key).catch(() => ({ allowed: true } as const));
-          if (!quota.allowed) return planQuotaResponse(quota);
+          if (!quota.allowed) return respond(planQuotaResponse(quota));
 
           const out = await executeSystemOne(body, {
             key,
@@ -56,11 +60,11 @@ export const Route = createFileRoute("/api/v1/systemone")({
           // throws, so a metering failure can't fail the decision request.
           await meterSystemOneCall({ key });
 
-          return Response.json(out);
+          return respond(Response.json(out));
         } catch (err) {
           const payload = errorPayload(err);
           const status = payload.error.type === "internal" ? 500 : 400;
-          return Response.json(payload, { status });
+          return respond(Response.json(payload, { status }));
         }
       },
       GET: async () =>

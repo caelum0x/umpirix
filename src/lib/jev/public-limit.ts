@@ -318,25 +318,24 @@ function invalidJson(message: string): Response {
   return Response.json({ error: { type: "invalid_request", message } }, { status: 400 });
 }
 
+/** Result of reading a raw request body under a byte cap. */
+export type BytesReadResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; response: Response };
+
 /**
- * Read and parse a JSON body, refusing anything over `maxBytes` — first by
+ * Read a request body as bytes, refusing anything over `maxBytes` — first by
  * Content-Length, then by counting streamed bytes (Content-Length can be absent
- * or wrong on chunked uploads). With `lenient`, an empty or unparseable body
- * yields `{}` instead of a 400 (the cookbook demos default every field).
+ * or wrong on chunked uploads).
  */
-export async function readJsonLimited(
-  request: Request,
-  maxBytes: number,
-  opts: { lenient?: boolean } = {},
-): Promise<BodyReadResult> {
+export async function readBytesLimited(request: Request, maxBytes: number): Promise<BytesReadResult> {
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > maxBytes) return { ok: false, response: tooLarge(maxBytes) };
 
-  let text = "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
   if (request.body) {
     const reader = request.body.getReader();
-    const decoder = new TextDecoder();
-    let total = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -345,11 +344,20 @@ export async function readJsonLimited(
         await reader.cancel().catch(() => undefined);
         return { ok: false, response: tooLarge(maxBytes) };
       }
-      text += decoder.decode(value, { stream: true });
+      chunks.push(value);
     }
-    text += decoder.decode();
   }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { ok: true, bytes };
+}
 
+/** Parse JSON text into a body result. With `lenient`, empty or invalid text yields `{}`. */
+export function parseJsonText(text: string, opts: { lenient?: boolean } = {}): BodyReadResult {
   if (!text.trim()) {
     return opts.lenient ? { ok: true, value: {} } : { ok: false, response: invalidJson("Request body must be JSON.") };
   }
@@ -359,4 +367,24 @@ export async function readJsonLimited(
     if (opts.lenient) return { ok: true, value: {} };
     return { ok: false, response: invalidJson(err instanceof Error ? err.message : "Invalid JSON") };
   }
+}
+
+/** 413 for a body (or its decompressed form) over the cap. */
+export function payloadTooLargeResponse(maxBytes: number): Response {
+  return tooLarge(maxBytes);
+}
+
+/**
+ * Read and parse a JSON body, refusing anything over `maxBytes`. With
+ * `lenient`, an empty or unparseable body yields `{}` instead of a 400 (the
+ * cookbook demos default every field).
+ */
+export async function readJsonLimited(
+  request: Request,
+  maxBytes: number,
+  opts: { lenient?: boolean } = {},
+): Promise<BodyReadResult> {
+  const read = await readBytesLimited(request, maxBytes);
+  if (!read.ok) return read;
+  return parseJsonText(new TextDecoder().decode(read.bytes), opts);
 }

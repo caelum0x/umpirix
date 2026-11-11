@@ -2000,11 +2000,113 @@ await db.insert("decisions").values({
   ],
 };
 
+const typesafeSdk: DocPage = {
+  slug: "typesafe-sdk",
+  title: "Use the official TypeSafe SDK",
+  nav: "TypeSafe SDK",
+  summary:
+    "Keep your typesafe-sdk or @typesafe-ai/sdk code and change the base URL. What was checked, and what is not supported.",
+  blocks: [
+    {
+      kind: "p",
+      text: "The official TypeSafe SDKs work against an OpenJev server without code changes. Set the base URL to your server and keep the rest. The SDKs require an API key value; a self-hosted server that does not issue keys ignores it, so any placeholder works.",
+    },
+    {
+      kind: "code",
+      lang: "bash",
+      code: `export TYPESAFE_BASE_URL=http://localhost:8080   # with or without a trailing /v1
+export TYPESAFE_API_KEY=anything`,
+    },
+    { kind: "h2", text: "Python" },
+    {
+      kind: "code",
+      lang: "python",
+      code: `# pip install typesafe-sdk
+from typesafe_sdk import Choice, Noul, Score, TypeSafeClient
+
+with TypeSafeClient() as client:
+    response = client.system_one(
+        state="I was charged twice for order A-104, please refund the duplicate.",
+        questions={
+            "department": Choice(
+                instructions="Which team should handle this?",
+                criteria={"billing": None, "technical": None, "sales": None},
+            ),
+            "urgency": Score(instructions="How urgent is this?", criteria=["low", "medium", "high"]),
+            "is_refund": Noul(instructions="Is the customer asking for a refund?"),
+        },
+    )
+
+print(response.choices["department"].choice)
+print(response.scores["urgency"].score)
+print(response.nouls["is_refund"].noul)
+print(response.request_id)`,
+    },
+    { kind: "h2", text: "JavaScript" },
+    {
+      kind: "code",
+      lang: "ts",
+      code: `// npm install @typesafe-ai/sdk
+import { choice, noul, score, TypeSafeClient } from "@typesafe-ai/sdk";
+
+const client = new TypeSafeClient();
+const { data, requestId } = await client
+  .systemOne({
+    state: "I was charged twice for order A-104, please refund the duplicate.",
+    questions: {
+      department: choice("Which team should handle this?", { billing: null, technical: null, sales: null }),
+      urgency: score("How urgent is this?", ["low", "medium", "high"]),
+      isRefund: noul("Is the customer asking for a refund?"),
+    },
+  })
+  .withResponse();
+
+console.log(data.answers.department.choice, data.answers.urgency.score, data.answers.isRefund.noul, requestId);`,
+    },
+    { kind: "h2", text: "What was checked" },
+    {
+      kind: "p",
+      text: "Run on 2026-11-11 with `typesafe-sdk` 0.7.5 (Python 3.12) and `@typesafe-ai/sdk` 0.7.0 (Node.js 24) against a local server. The two scripts are `examples/official-sdk.py` and `examples/official-sdk.mjs` in the repository.",
+    },
+    {
+      kind: "table",
+      head: ["Feature", "Result"],
+      rows: [
+        ["`choice`, `score`, `noul` questions", "Works. Typed answers with probabilities."],
+        ["Several questions in one request", "Works."],
+        ["String and object `state`", "Works."],
+        ["`models.list()`", "Works. `GET /v1/models` returns `models: [{ name, description, release_date }]`."],
+        ["Request id (`request_id`, `requestId`)", "Works. Sent as `x-typesafe-request-id` on answers and errors."],
+        ["Rejected request", "Raises the SDK's bad-request error (HTTP 400) with the server's message."],
+        ["zstd request bodies (sent for bodies of 1 KiB or more)", "Works. The server needs Node.js 22.15 or newer; gzip, deflate and br are also accepted."],
+        ["Base URL with a trailing `/v1`, or `/api`, or `/api/v1`", "Works. All resolve to the same handlers."],
+        ["Image assets (`image()`, multipart requests)", "Not supported. HTTP 415."],
+        ["`box` questions", "Not supported. HTTP 400."],
+      ],
+    },
+    { kind: "h2", text: "Differences to know" },
+    {
+      kind: "list",
+      items: [
+        "Model names: the SDK default `jev-latest` and any unknown name are answered by the local `system-one` engine. The response's `model` field names the model that answered.",
+        "Rejected requests come back as HTTP 400 with `{ error: { type, message }, detail: [{ loc, msg, type }] }`. Catch the SDK's bad-request error class.",
+        "Answers carry extra fields the TypeSafe API does not send, such as `ood` (out-of-scope score). The SDKs ignore fields they do not know.",
+        "To send uncompressed bodies to a server on an older Node.js, construct the client with `compression: false` (JavaScript) or `compression=False` (Python).",
+      ],
+    },
+    {
+      kind: "note",
+      text: "OpenJev is an independent project and is not affiliated with TypeSafe AI. The SDK names are used only to describe wire compatibility.",
+    },
+  ],
+};
+
 export const DOC_PAGES: DocPage[] = [
   quickstart,
   primitives,
   apiReference,
   sdk,
+  typesafeSdk,
   backends,
   selfHosting,
   skill,
@@ -2022,7 +2124,7 @@ export const DOC_PAGES: DocPage[] = [
 export const DOC_NAV: DocNavGroup[] = [
   { group: "Getting started", slugs: ["quickstart"] },
   { group: "Core concepts", slugs: ["primitives", "backends"] },
-  { group: "Reference", slugs: ["api-reference", "sdk", "errors", "authentication", "model-versioning"] },
+  { group: "Reference", slugs: ["api-reference", "sdk", "typesafe-sdk", "errors", "authentication", "model-versioning"] },
   { group: "Operations", slugs: ["self-hosting", "skill", "webhooks", "rate-limits"] },
   { group: "Advanced", slugs: ["batching", "streaming", "determinism"] },
 ];
