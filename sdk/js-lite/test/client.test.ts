@@ -29,16 +29,30 @@ const OK_BODY = {
   usage: { input_tokens: 100, output_tokens: 10 },
 };
 
-test('constructor throws without a key', () => {
+test('constructor works without a key and sends no Authorization header', async () => {
   const prev = {
     a: process.env.OPENJEV_API_KEY,
     b: process.env.TYPESAFE_API_KEY,
     c: process.env.typesafe_api_key,
+    d: process.env.OPENTYPESAFE_API_KEY,
   };
   delete process.env.OPENJEV_API_KEY;
   delete process.env.TYPESAFE_API_KEY;
   delete process.env.typesafe_api_key;
-  assert.throws(() => new OpenJevClient({ fetchImpl: fakeFetch(200, OK_BODY) }), OpenJevError);
+  delete process.env.OPENTYPESAFE_API_KEY;
+  try {
+    let sent: Headers | undefined;
+    const recording: typeof fetch = async (_input, init) => {
+      sent = new Headers(init?.headers);
+      return new Response(JSON.stringify(OK_BODY), { status: 200, headers: { 'content-type': 'application/json' } });
+    };
+    const client = new OpenJevClient({ fetchImpl: recording });
+    await client.systemOne({ state: 's', questions: { ok: noul('Is this fine?') } });
+    assert.ok(sent, 'a request was sent');
+    assert.equal(sent.has('authorization'), false);
+  } finally {
+    if (prev.d) process.env.OPENTYPESAFE_API_KEY = prev.d;
+  }
   if (prev.a) process.env.OPENJEV_API_KEY = prev.a;
   if (prev.b) process.env.TYPESAFE_API_KEY = prev.b;
   if (prev.c) process.env.typesafe_api_key = prev.c;

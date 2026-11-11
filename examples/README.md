@@ -15,11 +15,11 @@ Run either with the server already up:
 
 ```bash
 npm run dev                                           # http://localhost:8080
-node examples/rank-ads.mjs
-OPENJEV_BASE_URL=http://localhost:8080 python examples/triage-tickets.py
+OPENJEV_BASE_URL=http://localhost:8080 node examples/rank-ads.mjs
+pip install ./sdk/python && python examples/triage-tickets.py
 ```
 
 Both read `OPENJEV_BASE_URL` (default `http://localhost:3000` for the Node example,
-`http://localhost:8080` for the Python one — match whichever you started) and
-`OPENJEV_API_KEY` if your server enforces keys; a self-hosted server with none configured
-answers either way.
+`http://localhost:8080` for the Python one — match whichever you started). No API key is
+needed: the SDK sends no `Authorization` header unless `OPENJEV_API_KEY` is set, which you
+only do when your server issues keys.

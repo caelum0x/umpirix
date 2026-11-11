@@ -40,13 +40,22 @@ def _resolve_string(
     return resolved or default
 
 
-def resolve_and_validate_api_key(api_key: str | None) -> str:
-    """Resolve an API key from the argument or environment, strip whitespace, and validate it."""
+def resolve_and_validate_api_key(api_key: str | None) -> str | None:
+    """Resolve an optional API key from the argument or environment, strip whitespace, and validate it.
+
+    Returns `None` when no key is configured: a self-hosted OpenJev server needs none, so the
+    client then sends requests without an `Authorization` header. A key that is present is still
+    validated.
+    """
     key = _resolve_string(api_key, API_KEY_ENV, alias=API_KEY_ENV_ALIAS).strip()
     if not key:
-        raise TypeSafeError(
-            f"No API key was provided. Pass api_key or set the {API_KEY_ENV} environment variable."
-        )
+        if api_key is not None:
+            # An explicitly passed blank key is almost always a bug (an unset variable
+            # interpolated into the call), so it is rejected instead of silently going keyless.
+            raise TypeSafeError(
+                "API key was passed but is empty. Omit api_key (or pass None) for a server without keys."
+            )
+        return None
     if not key.isascii() or not key.isprintable() or " " in key:
         raise TypeSafeError(
             "API key must contain only printable ASCII characters without whitespace."
@@ -64,7 +73,7 @@ def resolve_timeout(timeout: float | httpx2.Timeout) -> float | httpx2.Timeout:
 
 @dataclass
 class Config:
-    api_key: str = field(repr=False)
+    api_key: str | None = field(repr=False)
     base_url: str
     default_model: str
     timeout: float | httpx2.Timeout

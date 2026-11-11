@@ -1,6 +1,6 @@
 {
   "name": "@openjev/sdk",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "TypeScript SDK for the OpenJev ecosystem, wire-compatible with the TypeSafe API and self-hosted OpenJev deployments",
   "keywords": [
     "openjev",

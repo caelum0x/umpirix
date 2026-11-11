@@ -43,10 +43,11 @@ class TypeSafeClient:
             redacted from log output; request and response bodies are not.
 
         Args:
-            api_key: Required API key; may be set via the `OPENJEV_API_KEY` environment variable
-                (or the back-compat alias `TYPESAFE_API_KEY`). Leading and trailing whitespace is
-                stripped. Empty keys, internal whitespace, control characters, and non-ASCII characters
-                are rejected.
+            api_key: Optional API key; may be set via the `OPENJEV_API_KEY` environment variable
+                (or the back-compat alias `TYPESAFE_API_KEY`). Leave it unset for a self-hosted
+                server that does not use keys: requests are then sent without an `Authorization`
+                header. Leading and trailing whitespace is stripped. Internal whitespace, control
+                characters, and non-ASCII characters are rejected.
             model: Model name; may be set via the `OPENJEV_DEFAULT_MODEL` environment variable.
             retry: A `RetryPolicy` controlling retry behavior; see `RetryPolicy` for the available options and their
                 defaults. Pass `RetryPolicy(max_retries=0)` to disable retries.

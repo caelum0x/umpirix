@@ -28,8 +28,9 @@ pip install ./openjev/sdk/python
 # or: uv add ./openjev/sdk/python
 ```
 
-Set `OPENJEV_API_KEY` (and optionally `OPENJEV_BASE_URL`) in your environment, then
-instantiate and use the client:
+No API key is needed for a self-hosted server: the client talks to `http://localhost:8080`
+by default and sends no `Authorization` header unless a key is configured. Start the server
+(`npm run dev` in the repository root), then:
 
 ```python
 from openjev import Choice, TypeSafeClient
@@ -55,7 +56,7 @@ environment variables or passing arguments to the client constructor.
 
 | Purpose            | Primary (OpenJev)           | Back-compat alias (legacy)  |
 | ------------------ | -------------------------------- | --------------------------- |
-| API key            | `OPENJEV_API_KEY`           | `TYPESAFE_API_KEY`          |
+| API key (optional) | `OPENJEV_API_KEY`           | `TYPESAFE_API_KEY`          |
 | Base URL           | `OPENJEV_BASE_URL`          | `TYPESAFE_BASE_URL`         |
 | Default model      | `OPENJEV_DEFAULT_MODEL`     | `TYPESAFE_DEFAULT_MODEL`    |
 | Log level          | `OPENJEV_LOG_LEVEL`         | `TYPESAFE_LOG_LEVEL`        |
@@ -66,11 +67,12 @@ without changes.
 
 Default base URL when no variable is set: `http://localhost:8080`.
 
-Example — point at a self-hosted deployment:
+Example — point at a self-hosted deployment (the key line is only needed if your server
+issues keys):
 
 ```bash
 export OPENJEV_BASE_URL="https://systemone.internal.example.com"
-export OPENJEV_API_KEY="your-self-hosted-key"
+export OPENJEV_API_KEY="ots_live_..."   # optional
 ```
 
 Example — point at the upstream TypeSafe AI API using the back-compat alias:

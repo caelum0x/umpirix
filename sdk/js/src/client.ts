@@ -46,12 +46,6 @@ export const DEFAULT_MODEL = "otsone-latest";
 // Construction-time checks
 // ---------------------------------------------------------------------------
 
-const missingApiKey = (): never => {
-  throw new OpenJevError(
-    `No API key was provided. Pass \`apiKey\` to the OpenJevClient constructor or set the ${ENV.apiKey} environment variable.`,
-  );
-};
-
 const missingFetch = (): never => {
   throw new OpenJevError(
     "No global `fetch` is available in this runtime. Pass a `fetch` implementation to the OpenJevClient constructor.",
@@ -245,8 +239,8 @@ const RUNTIME = describeRuntime();
 
 /** Client for the OpenJev API. */
 export class OpenJevClient {
-  /** API key excluded from serialization and public properties. */
-  readonly #apiKey: string;
+  /** Optional API key, excluded from serialization and public properties. */
+  readonly #apiKey: string | undefined;
   /** API root with trailing slashes removed. */
   readonly baseURL: string;
   /** Model used when a request omits `model`. */
@@ -278,12 +272,16 @@ export class OpenJevClient {
    * Explicit options take precedence over environment variables, then SDK defaults.
    * Empty or whitespace-only environment values are ignored.
    *
-   * @throws {OpenJevError} The API key is missing, configuration is invalid, or the runtime is unsupported.
+   * The API key is optional: without one, requests carry no `Authorization` header, which is
+   * what a self-hosted server without keys expects.
+   *
+   * @throws {OpenJevError} Configuration is invalid, or the runtime is unsupported.
    */
   constructor(config: OpenJevClientConfig = {}) {
     if (isBrowser() && !config.dangerouslyAllowBrowser) refuseBrowser();
 
-    this.#apiKey = fromCodeOrEnv(config.apiKey, ENV.apiKey) ?? missingApiKey();
+    // Optional: a self-hosted server needs no key, and no Authorization header is sent without one.
+    this.#apiKey = fromCodeOrEnv(config.apiKey, ENV.apiKey);
     this.baseURL = stripTrailingSlashes(
       fromCodeOrEnv(config.baseURL, ENV.baseURL) ?? DEFAULT_BASE_URL,
     );
@@ -368,7 +366,8 @@ export class OpenJevClient {
     const url = `${this.baseURL}${req.path}`;
     // User-supplied headers go first so they can't clobber auth or the JSON content type.
     const headers = mergeHeaders(req.headers, {
-      Authorization: `Bearer ${this.#apiKey}`,
+      // Sent only when a key is configured (a keyless self-hosted server needs none).
+      ...(this.#apiKey === undefined ? {} : { Authorization: `Bearer ${this.#apiKey}` }),
       Accept: "application/json",
       "User-Agent": `openjev-sdk/${VERSION}`,
       "X-OpenJev-SDK": `openjev-sdk/${VERSION}`,

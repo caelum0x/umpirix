@@ -143,9 +143,12 @@ def prepare(
     merged.pop(RETRY_COUNT_HEADER, None)
     merged.pop(RETRY_COUNT_HEADER_COMPAT, None)
     sdk_version_value = f"{SDK_NAME}/{__version__}"
+    if config.api_key is not None:
+        # A keyless client (self-hosted server without keys) sends no Authorization header;
+        # one the caller put in `headers`/`default_headers` is left as is.
+        merged[AUTHORIZATION_HEADER] = f"Bearer {config.api_key}"
     merged.update(
         {
-            AUTHORIZATION_HEADER: f"Bearer {config.api_key}",
             ACCEPT_HEADER: JSON_CONTENT_TYPE,
             USER_AGENT_HEADER: sdk_version_value,
             # New branded header (primary).

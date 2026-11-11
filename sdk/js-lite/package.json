@@ -1,6 +1,6 @@
 {
   "name": "@openjev/lite",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Zero-dependency OpenJev (System One / otsone) client SDK: typed judgments as programming primitives (Choice / Score / Noul) plus the decide doctrine, over POST /v1/systemone. Points at any self-hosted OpenJev instance (default: http://localhost:8080).",
   "keywords": [

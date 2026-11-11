@@ -90,7 +90,7 @@ export interface HttpClientOptions {
   userAgent?: string;
 }
 
-export const CLIENT_VERSION = '0.2.0';
+export const CLIENT_VERSION = '0.2.1';
 const DEFAULT_TIMEOUT_MS = 30_000;
 const DEFAULT_MAX_RETRIES = 2;
 const DEFAULT_BACKOFF_INITIAL_MS = 500;
@@ -187,7 +187,7 @@ export class HttpClient {
     const headers = new Headers({
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      Authorization: `Bearer ${this.config.apiKey}`,
+      ...(this.config.apiKey ? { Authorization: `Bearer ${this.config.apiKey}` } : {}),
       'User-Agent': this.userAgent,
       'X-Request-Id': requestId,
     });

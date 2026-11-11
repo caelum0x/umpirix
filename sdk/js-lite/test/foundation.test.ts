@@ -19,7 +19,6 @@ import {
   ConnectionError,
   AbortError,
   NetworkError,
-  OpenJevError,
   TypeSafeError,
   retryAfterMs,
 } from '../src/errors.ts';
@@ -95,11 +94,21 @@ test('resolveConfig: TYPESAFE_* alias resolves when OPENJEV_* absent', () => {
   );
 });
 
-test('resolveConfig: missing key throws OpenJevError', () => {
+test('resolveConfig: missing key is allowed (keyless self-hosted server)', () => {
   withEnv(
-    { OPENJEV_API_KEY: undefined, TYPESAFE_API_KEY: undefined, typesafe_api_key: undefined },
+    {
+      OPENJEV_API_KEY: undefined,
+      OPENTYPESAFE_API_KEY: undefined,
+      TYPESAFE_API_KEY: undefined,
+      typesafe_api_key: undefined,
+    },
     () => {
-      assert.throws(() => resolveConfig({}, () => {}), OpenJevError);
+      let warned = '';
+      const cfg = resolveConfig({}, (m) => {
+        warned = m;
+      });
+      assert.equal(cfg.apiKey, undefined);
+      assert.equal(warned, '');
     },
   );
 });

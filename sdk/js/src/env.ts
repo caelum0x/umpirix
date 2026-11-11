@@ -6,7 +6,7 @@
  * pointing at `https://api.typesafe.ai` with a `TYPESAFE_API_KEY` keep working unchanged.
  */
 export const ENV = {
-  /** Required API key; used when `apiKey` is omitted. */
+  /** Optional API key; used when `apiKey` is omitted. A self-hosted server without keys needs none. */
   apiKey: "OPENJEV_API_KEY",
   /** API root; defaults to `http://localhost:8080`. Point this at any openjev host URL. */
   baseURL: "OPENJEV_BASE_URL",

@@ -60,7 +60,10 @@ function fromCodeOrEnv(fromCode: string | undefined, pair: EnvPair): string | un
 
 /** User-supplied configuration; every field falls back to env then defaults. */
 export interface ResolveConfigOptions {
-  /** API key. Falls back to `OPENJEV_API_KEY` / `TYPESAFE_API_KEY` (back-compat alias). */
+  /**
+   * Optional API key. Falls back to `OPENJEV_API_KEY` / `TYPESAFE_API_KEY` (back-compat
+   * alias). Leave it unset for a self-hosted server without keys.
+   */
   apiKey?: string;
   /** API root. Falls back to env, then {@link DEFAULT_BASE_URL}. */
   baseURL?: string;
@@ -72,7 +75,8 @@ export interface ResolveConfigOptions {
 
 /** Fully-resolved, validated configuration consumed by the transport. */
 export interface ResolvedConfig {
-  readonly apiKey: string;
+  /** Undefined when no key is configured (keyless self-hosted server). */
+  readonly apiKey: string | undefined;
   /** Normalized: no trailing slash. */
   readonly baseURL: string;
   readonly model: string;
@@ -97,7 +101,8 @@ function normalizeBaseURL(url: string): string {
 /**
  * Resolve and validate configuration from explicit options and the environment.
  *
- * Throws {@link OpenJevError} for a missing key or malformed base URL. An
+ * Throws {@link OpenJevError} for a malformed base URL. A missing key is allowed
+ * (requests are then sent without an Authorization header). An
  * unknown key prefix warns through `warn` (default `console.warn`) rather than
  * throwing, so custom/self-hosted keys keep working.
  */
@@ -109,13 +114,9 @@ export function resolveConfig(
     options.apiKey?.trim() ||
     fromCodeOrEnv(undefined, ENV.apiKey) ||
     process.env?.[LEGACY_API_KEY_ENV]?.trim();
-  if (!apiKey) {
-    throw new OpenJevError(
-      `No API key provided. Pass \`apiKey\` or set ${ENV.apiKey.primary} ` +
-        `(or ${ENV.apiKey.alias}) in the environment.`,
-    );
-  }
-  if (!KNOWN_KEY_PREFIXES.some((prefix) => apiKey.startsWith(prefix))) {
+  // The key is optional: a self-hosted server needs none, and no Authorization
+  // header is sent without one. A key that is present is still sanity-checked.
+  if (apiKey && !KNOWN_KEY_PREFIXES.some((prefix) => apiKey.startsWith(prefix))) {
     warn(
       `API key does not start with a known prefix (${KNOWN_KEY_PREFIXES.join(', ')}); ` +
         'proceeding anyway. Ensure it is a valid OpenJev key.',
@@ -128,5 +129,5 @@ export function resolveConfig(
   const logLevel =
     options.logLevel ?? parseLogLevel(readEnv(ENV.logLevel)) ?? 'off';
 
-  return { apiKey, baseURL, model, logLevel };
+  return { apiKey: apiKey || undefined, baseURL, model, logLevel };
 }

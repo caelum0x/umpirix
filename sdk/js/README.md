@@ -26,8 +26,9 @@ npm install /path/to/openjev/sdk/js
 
 Once published, this becomes `npm install @openjev/sdk`.
 
-Provide an API key and create the client. The client reads configuration from explicit options
-first, then the environment, then SDK defaults.
+Create the client. No API key is needed for a self-hosted server: the default base URL is
+`http://localhost:8080` and no `Authorization` header is sent unless a key is configured. The
+client reads configuration from explicit options first, then the environment, then SDK defaults.
 
 ```ts
 import { choice, OpenJevClient } from "@openjev/sdk";
@@ -57,11 +58,12 @@ variables. Explicit options always win over the environment.
 
 ### Against a self-hosted OpenJev deployment (default)
 
-The default base URL is `http://localhost:8080`. Set your host and API key:
+The default base URL is `http://localhost:8080`. Set your host, and a key only if your server
+issues them:
 
 ```sh
 export OPENJEV_BASE_URL="https://openjev.internal.example.com"
-export OPENJEV_API_KEY="your-self-hosted-key"
+export OPENJEV_API_KEY="ots_live_..."   # optional
 ```
 
 or pass options in code:
@@ -69,7 +71,7 @@ or pass options in code:
 ```ts
 const client = new OpenJevClient({
   baseURL: "https://openjev.internal.example.com",
-  apiKey: "your-self-hosted-key",
+  // apiKey: "ots_live_...",  // only if your server issues keys
 });
 ```
 
@@ -93,7 +95,7 @@ export TYPESAFE_API_KEY="sk-..."
 
 | Purpose        | Primary variable             | Back-compat alias         | Default                    |
 | -------------- | ---------------------------- | ------------------------- | -------------------------- |
-| API key        | `OPENJEV_API_KEY`       | `TYPESAFE_API_KEY`        | _(required)_               |
+| API key        | `OPENJEV_API_KEY`       | `TYPESAFE_API_KEY`        | _(none; optional)_         |
 | Base URL       | `OPENJEV_BASE_URL`      | `TYPESAFE_BASE_URL`       | `http://localhost:8080`    |
 | Default model  | `OPENJEV_DEFAULT_MODEL` | `TYPESAFE_DEFAULT_MODEL`  | `otsone-latest`            |
 | Log level      | `OPENJEV_LOG_LEVEL`     | `TYPESAFE_LOG_LEVEL`      | `warn`                     |

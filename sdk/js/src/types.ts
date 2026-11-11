@@ -429,7 +429,8 @@ export interface Logger {
 /** Client options. Explicit values take precedence over environment variables, then SDK defaults. */
 export interface OpenJevClientConfig {
   /**
-   * Required API key.
+   * Optional API key. Leave it unset for a self-hosted server without keys; no
+   * `Authorization` header is sent then.
    * Falls back to `OPENJEV_API_KEY` (primary), then `TYPESAFE_API_KEY` (back-compat alias).
    */
   apiKey?: string;

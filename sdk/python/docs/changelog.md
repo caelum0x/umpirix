@@ -5,6 +5,15 @@ icon: lucide/history
 
 # Changelog
 
+## v0.7.2 (2026-11-11)
+
+### Bug fixes
+
+- the API key is now optional: a client created without `api_key` and without `OPENJEV_API_KEY` /
+  `TYPESAFE_API_KEY` no longer raises, and sends requests without an `Authorization` header, which
+  is what a self-hosted server without keys expects. A key that is present is validated as before,
+  and an explicitly passed blank `api_key` is still rejected.
+
 ## v0.7.1 (2026-09-21)
 
 ### Bug fixes

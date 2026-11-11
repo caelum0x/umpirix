@@ -43,7 +43,9 @@ import { TypeSafeClient, noul, choice, score, decideNoul } from '@caelum/typesaf
 ```ts
 import { TypeSafeClient, noul, choice, score, decide } from '@caelum/typesafe';
 
-const client = new TypeSafeClient(); // reads TYPESAFE_API_KEY from the environment
+// No key needed for a self-hosted server on http://localhost:8080 (the default).
+// Set OPENJEV_API_KEY (or TYPESAFE_API_KEY) only if your server issues keys.
+const client = new TypeSafeClient();
 
 // Batch every judgment you might need into ONE call — they run in parallel server-side.
 const res = await client.systemOne({
@@ -74,25 +76,28 @@ console.log(out.escalations);  // fields whose confidence was too low to commit
 ## Configuration and environment
 
 Construct with explicit options or rely on environment variables. Precedence for
-every setting is: **explicit option → `TYPESAFE_*` → `OPENJEV_*` alias →
-default**. `TYPESAFE_*` is primary so the client stays wire-compatible with the
-hosted API; the branded `OPENJEV_*` names are read only as a fallback.
+every setting is: **explicit option → `OPENJEV_*` → `TYPESAFE_*` alias →
+default**. The `TYPESAFE_*` names are read as a fallback so existing setups keep
+working.
 
-| Setting  | Option     | Primary env         | Alias env                | Default                     |
-| -------- | ---------- | ------------------- | ------------------------ | --------------------------- |
-| API key  | `apiKey`   | `TYPESAFE_API_KEY`  | `OPENJEV_API_KEY` * | (required)                  |
-| Base URL | `baseURL`  | `TYPESAFE_BASE_URL` | `OPENJEV_BASE_URL`  | `https://api.typesafe.ai`   |
-| Model    | `model`    | `TYPESAFE_MODEL`    | `OPENJEV_MODEL`     | `jev-latest`                |
-| Log level| `logLevel` | `TYPESAFE_LOG_LEVEL`| `OPENJEV_LOG_LEVEL` | `off`                       |
+| Setting  | Option     | Primary env         | Alias env              | Default                   |
+| -------- | ---------- | ------------------- | ---------------------- | ------------------------- |
+| API key  | `apiKey`   | `OPENJEV_API_KEY`   | `TYPESAFE_API_KEY` *   | (none; optional)          |
+| Base URL | `baseURL`  | `OPENJEV_BASE_URL`  | `TYPESAFE_BASE_URL`    | `http://localhost:8080`   |
+| Model    | `model`    | `OPENJEV_MODEL`     | `TYPESAFE_MODEL`       | `otsone-latest`           |
+| Log level| `logLevel` | `OPENJEV_LOG_LEVEL` | `TYPESAFE_LOG_LEVEL`   | `off`                     |
+
+Without a key the client sends no `Authorization` header, which is what a self-hosted
+server without keys expects.
 
 \* The lowercase `typesafe_api_key` is also accepted as a last-resort fallback for
 the shared `products/.env` convention.
 
 ```ts
 const client = new TypeSafeClient({
-  apiKey: process.env.TYPESAFE_API_KEY,
-  baseURL: 'https://api.typesafe.ai', // or your self-hosted OpenJev URL
-  model: 'jev-latest',
+  apiKey: process.env.OPENJEV_API_KEY, // optional; undefined means no Authorization header
+  baseURL: 'http://localhost:8080',    // your self-hosted OpenJev URL
+  model: 'system-one',
   timeoutMs: 30_000,
   maxRetries: 2,
 });

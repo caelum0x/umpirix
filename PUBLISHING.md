@@ -4,10 +4,10 @@ How to ship a new release of each package in this repo. Current versions (2026-1
 
 | Package | Registry | Current version | Automation |
 |---|---|---|---|
-| `@openjev/sdk` (`sdk/js`) | npm | 0.6.0 | tag-triggered CI (`sdk/js/.github/workflows/publish.yml`) |
-| `@openjev/lite` (`sdk/js-lite`) | npm | 0.2.0 | none — manual |
-| `openjev-client` (`sdk/python`, import `openjev`) | PyPI | 0.7.1 | tag-triggered CI (`sdk/python/.github/workflows/publish.yml`) |
-| `openjev-adapters` (`adapters/python`) | PyPI | 0.2.1 | tag-triggered CI (`adapters/python/.github/workflows/publish.yml`) |
+| `@openjev/sdk` (`sdk/js`) | npm | 0.6.1 | tag-triggered CI (`sdk/js/.github/workflows/publish.yml`) |
+| `@openjev/lite` (`sdk/js-lite`) | npm | 0.2.1 | none — manual |
+| `openjev-client` (`sdk/python`, import `openjev`) | PyPI | 0.7.2 | tag-triggered CI (`sdk/python/.github/workflows/publish.yml`) |
+| `openjev-adapters` (`adapters/python`) | PyPI | 0.2.2 | tag-triggered CI (`adapters/python/.github/workflows/publish.yml`) |
 | `otsone` (`otsone/`) | PyPI | 0.3.0 | none — manual |
 
 `sdk/js-lite` and `otsone` have no publish workflow by design — this repo does not add CI/CD

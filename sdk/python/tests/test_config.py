@@ -4,7 +4,7 @@ import httpx2
 import pytest
 from pydantic_core import from_json
 
-from openjev import AsyncTypeSafeClient, TypeSafeClient, TypeSafeError
+from openjev import TypeSafeError
 from tests.conftest import ClientFactory
 from tests.helpers import models, system_one
 from tests.test_clients import RESULT
@@ -107,17 +107,23 @@ async def test_resolution(
     )
 
 
-@pytest.mark.parametrize("client_type", [TypeSafeClient, AsyncTypeSafeClient])
 @pytest.mark.parametrize("key", [None, "", " \t\n "])
-def test_missing_key(
-    client_type: type[TypeSafeClient] | type[AsyncTypeSafeClient],
+async def test_missing_key(
+    clients: ClientFactory,
     monkeypatch: pytest.MonkeyPatch,
     key: str | None,
 ) -> None:
+    """A missing or blank key is allowed (keyless self-hosted server): no Authorization header is sent."""
+    for name in ("OPENJEV_API_KEY", "OPENTYPESAFE_API_KEY", "TYPESAFE_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
     if key is not None:
         monkeypatch.setenv("OPENJEV_API_KEY", key)
-    with pytest.raises(TypeSafeError, match="OPENJEV_API_KEY"):
-        client_type()
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        assert "authorization" not in request.headers
+        return httpx2.Response(200, json={"models": []})
+
+    assert await models(clients(handler, api_key=None)) == ()
 
 
 @pytest.mark.parametrize("source", ["env", "constructor"])

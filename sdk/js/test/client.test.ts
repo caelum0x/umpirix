@@ -97,9 +97,15 @@ describe("TypeSafeClient configuration", () => {
     expect(client.logLevel).toBe(DEFAULT_LOG_LEVEL);
   });
 
-  it("throws a TypeSafeError naming the env var when no API key is available", () => {
-    expect(() => new TypeSafeClient()).toThrow(TypeSafeError);
-    expect(() => new TypeSafeClient()).toThrow(ENV.apiKey);
+  it("constructs without an API key and sends no Authorization header", async () => {
+    expect(() => new TypeSafeClient()).not.toThrow();
+    const { fetch, requests } = mockFetch(() => json({ models: [] }));
+    await new TypeSafeClient({ fetch }).models.list();
+    const headers = requests[0]?.init?.headers as Record<string, string> | undefined;
+    expect(headers).toBeDefined();
+    expect(Object.keys(headers ?? {}).map((name) => name.toLowerCase())).not.toContain(
+      "authorization",
+    );
   });
 
   it("strips trailing slashes from baseURL from either source", () => {
