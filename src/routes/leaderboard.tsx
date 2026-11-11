@@ -453,6 +453,10 @@ function GoldView() {
   // same conditional-column pattern PublicTrackView uses for OOD/latency.
   const hasTrace = ran.some((r) => r.latency_ms);
   const hasRobustness = ran.some((r) => r.robustness !== undefined);
+  // The "Gateway" column only exists for rows run with BENCH_LLM_GATEWAY=bifrost
+  // (the `llm`/`auto` rows when that env var is set for the committed run) —
+  // shown only when at least one row actually went through it.
+  const hasGateway = ran.some((r) => r.gateway);
   return (
     <>
       <section className="space-y-3">
@@ -503,6 +507,14 @@ function GoldView() {
                     Robustness
                   </th>
                 ) : null}
+                {hasGateway ? (
+                  <th
+                    className="px-3 py-2"
+                    title="LLM calls routed through the Bifrost AI gateway (github.com/maximhq/bifrost) instead of the provider directly — real per-call telemetry Bifrost itself reported"
+                  >
+                    Gateway
+                  </th>
+                ) : null}
               </tr>
             </thead>
             <tbody className="font-mono text-xs tabular-nums">
@@ -527,6 +539,25 @@ function GoldView() {
                     </>
                   ) : null}
                   {hasRobustness ? <td className="px-3 py-2">{pct(r.robustness)}</td> : null}
+                  {hasGateway ? (
+                    <td className="px-3 py-2">
+                      {r.gateway ? (
+                        <span className="inline-flex flex-col gap-0.5">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-canvas px-2 py-0.5 text-[10px] uppercase tracking-wide text-fg">
+                            Bifrost
+                          </span>
+                          <span className="text-[10px] text-subtle">
+                            {r.gateway.provider}/{r.gateway.model} · {r.gateway.calls} calls
+                            {r.gateway.fallback_count > 0
+                              ? ` · ${r.gateway.fallback_count} fallback`
+                              : ""}
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="text-subtle">—</span>
+                      )}
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -541,7 +572,12 @@ function GoldView() {
           <code className="font-mono">OTS_SCOPE_DAMPING=off</code>): it shows what the layer buys on
           off-topic input and what it costs on in-scope calibration. Latency is not in the committed
           file because it depends on the machine; set{" "}
-          <code className="font-mono">LEADERBOARD_LATENCY=1</code> to record it locally.
+          <code className="font-mono">LEADERBOARD_LATENCY=1</code> to record it locally. The{" "}
+          <span className="font-mono">Gateway</span> column appears when the{" "}
+          <span className="font-mono">llm</span>/<span className="font-mono">auto</span> rows were run
+          with <code className="font-mono">BENCH_LLM_GATEWAY=bifrost</code>: every number in it
+          (provider, model, call count, fallback count) is Bifrost's own per-call telemetry, not
+          recomputed by this app — see the README's &ldquo;How Bifrost powers Umpirix&rdquo; section.
         </p>
       </section>
 

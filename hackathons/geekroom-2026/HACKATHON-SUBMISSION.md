@@ -1,4 +1,11 @@
-# Geek Room Global AI Hackathon submission — OpenJev "Benchmark Submissions"
+# Geek Room Global AI Hackathon submission — Umpirix, the benchmark arena for AI agents
+
+**Project title (as submitted on the form): Umpirix — Benchmark Arena for AI
+Agents.** Umpirix is the submission identity; the underlying open-source
+repo/package are still named `openjev` (not renamed for this submission — see
+[Links](#links)). "Jev-compatible" below refers to the typed-decision wire
+contract Umpirix's engine shares with the TypeSafe/Jev SDKs, not a product
+name.
 
 Geek Room Global AI Hackathon, $11,500 pool, prototype submission deadline
 **Nov 15, 2026, 11:59 PM IST = Nov 15, 2026, 18:29 UTC**, judging Nov 29 2026.
@@ -17,6 +24,72 @@ repeated runs. It should also test how agents respond to failing tools,
 unavailable models, and misleading instructions, while providing a comparison
 interface with detailed execution traces to help developers understand agent
 performance and reliability."
+
+## How Bifrost powers Umpirix (read this first)
+
+Umpirix is built USING [**Bifrost**](https://github.com/maximhq/bifrost),
+Maxim AI's open-source LLM gateway — this is not a track name bolted on
+after the fact. One env switch (`BENCH_LLM_GATEWAY=bifrost`) routes every
+LLM-backed call this platform makes — the public leaderboard's `llm` row,
+the `auto` escalation cascade, and the judge stage of the router→gate→judge
+agent loop (`src/lib/jev/loop.ts`) — through Bifrost's universal
+OpenAI-compatible endpoint instead of the provider directly. All three reach
+the SAME choke point, `src/lib/jev/llm.server.ts`'s `callBifrostStructured`,
+so there is one Bifrost integration, not three.
+
+**Verified live against a real local Bifrost gateway (v2.5.1, run the
+documented way — `npx -y @maximhq/bifrost -port 8099` — with a file-based
+`config.json` provider and `ANTHROPIC_API_KEY`), 2026-11-11, no mocks:**
+
+| What | Real number |
+| --- | --- |
+| Gold-suite run through Bifrost → Anthropic claude-opus-5 | **93/93 real calls**, accuracy **0.9794**, strict pass 100% |
+| Bifrost's OWN measured latency (from `extra_fields`, not our timer) | p50 **1567 ms** / p95 **2324 ms** |
+| This app's independent timer on the same calls (cross-check) | p50 1580 ms / p95 2327 ms |
+| Real tokens (Bifrost-reported = this app's own usage sum, exact match) | **106,543 in / 7,350 out** |
+| Fault-injected re-run (15%/15%/10% timeout/5xx/malformed) | **67/93 real calls** (26 short-circuited before the network call) — accuracy **0.6082**, robustness **0.621** |
+| Bifrost's real server-side **fallback** (primary model deliberately invalid, `BIFROST_FALLBACK_MODEL` set) | **5/5 calls** served by the fallback model, `routing_info.is_fallback: true` on every one |
+| Committed leaderboard row (`/leaderboard`, real, not a script-only number) | `llm` row: **242 real Bifrost calls** (93 gold + 150 OOD probes − 1 transient error), 273,825 in / 22,321 out tokens, p50 1981 ms / p95 3023 ms |
+
+Full machine-readable output:
+[`hackathons/geekroom-2026/bifrost-run-results.json`](bifrost-run-results.json).
+Reproduce it yourself:
+
+```bash
+npx -y @maximhq/bifrost -port 8099   # with a config.json provider, see README
+BENCH_LLM_GATEWAY=bifrost BIFROST_BASE_URL=http://localhost:8099 \
+LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=... \
+node hackathons/geekroom-2026/verify-bifrost.mjs
+```
+
+**What this gets you that calling the provider directly doesn't:**
+
+1. **Multi-provider routing with zero code changes** — switching providers
+   is an env var (`LLM_PROVIDER` + Bifrost's own provider config), because
+   Bifrost's provider slugs (anthropic/groq/openai/xai/ollama/…) are
+   identical to the `LlmProvider` ids this app already used before Bifrost
+   existed in this codebase.
+2. **Real fallback, proven, not asserted** — the table above is an actual
+   run where the primary model does not exist and Bifrost's own
+   `fallbacks` array served a working one, visible in the response's
+   `routing_info`. This is the robustness signal the official theme asks
+   for ("test how agents respond to... unavailable models"), demonstrated
+   at the GATEWAY level, not simulated by this app.
+3. **A Gateway column judges can see**, not just a log line: `/leaderboard`'s
+   gold-suite table renders a **Gateway** badge (provider/model, call count,
+   fallback count) on any row run with `BENCH_LLM_GATEWAY=bifrost`
+   (`src/routes/leaderboard.tsx`, `LeaderboardRow.gateway` in
+   `src/lib/jev/leaderboard.ts`) — real Bifrost telemetry, not recomputed.
+4. **Honest scope, not oversold:** Bifrost's dashboard-auth-gated features
+   (`GET /api/logs` history, budget/rate-limit governance) need an admin
+   account (`BIFROST_SETUP_TOKEN`) this integration does not provision —
+   every number above comes straight off the inference response itself
+   (`extra_fields`), which needs no extra auth. The fallback demo used the
+   SAME real Anthropic key as the primary (a different, invalid model id)
+   because only one real provider key was available for this pass —
+   Bifrost's `fallbacks` field is provider-agnostic and would failover
+   across providers identically with a second key configured; this was
+   not fabricated to look cross-provider.
 
 ## What this actually is (read this before the pitch)
 
@@ -195,7 +268,9 @@ touched `benchmark-scoring.ts` / `benchmark-submissions.server.ts` /
   anywhere). Mastered to -14.6 LUFS integrated / -2.3 dBTP true peak
   (`alimiter`, not `loudnorm` apply mode) — real h264, 1280x800, 119.8s,
   ~5.6MB. Every contact-sheet frame was reviewed for overflow/legibility
-  before shipping.
+  before shipping. **Superseded as the primary `demo.mp4` on 2026-11-11**
+  (see "Bifrost demo video" below) and kept for provenance as
+  `demo-v2-120s-narrated.mp4`.
 - **A second, genuinely different example submission: `uniform-baseline-v1`**
   — not another replay of `system-one`. It is a content-blind uninformed
   baseline (`hackathons/geekroom-2026/generate-baseline-submission.ts`): for
@@ -344,6 +419,18 @@ local CLI script for teams that only want the Python harness.
   competitive model. Both are shown to prove the platform scores more than
   one submission and shows a real, honest spread, not to claim a third-party
   leaderboard result.
+- **Bifrost integration scope:** verified against providers'/Bifrost's real
+  behavior (anthropic, confirmed live) using a file-based `config.json` and
+  no dashboard admin account — `GET /api/logs` history, budget/rate-limit
+  governance, and virtual keys are real Bifrost features this pass does not
+  provision (they need `BIFROST_SETUP_TOKEN` + an admin login), so
+  per-call telemetry comes from the inference response's own `extra_fields`
+  rather than Bifrost's historical log store. The fallback demo used one
+  real provider (Anthropic) with a deliberately-invalid model as "primary"
+  and the real model as the `fallbacks` target, because only one real
+  provider key was available for this pass — this is real, Bifrost-side
+  server failover (not a client-side retry), just not demonstrated
+  cross-provider.
 - The SSRF guard blocks loopback/private/link-local/metadata/CGNAT
   addresses via both a literal-IP check and a DNS-resolution check; it does
   not defend against a submitter's endpoint being compromised *after*
@@ -373,6 +460,35 @@ local CLI script for teams that only want the Python harness.
   theme's named fault scenarios) are approximated by `server_error`/
   `malformed` faults rather than modeled as distinct fault kinds of their
   own.
+
+## Bifrost demo video (2026-11-11, now the primary `demo.mp4`)
+
+`hackathons/geekroom-2026/demo.mp4` (poster: `poster.png`, re-captured from
+the same real frame) was rebuilt to make the Bifrost integration the headline,
+per the owner's explicit direction to go fully on Bifrost. Real h264,
+1280x800, **42.9s** (well under the 3-minute cap), silent (title/stat cards,
+no narration this cut — a deliberate scope choice to keep every number
+on-screen and exact rather than spoken/rounded). Built entirely from real
+material, no AI-generated footage:
+
+1. A real Playwright screen recording (`record-bifrost-demo.mjs`, raw source
+   `bifrost-demo-raw.webm`) of the actual `/leaderboard` page's gold-suite
+   tab, scrolled to the real `llm` row — **"LLM via Bifrost gateway
+   (anthropic:claude-opus-5)"**, 97.9% accuracy, and the real **Gateway**
+   badge (`anthropic/claude-opus-5 · 242 calls`) — against a dev server
+   serving the actual patched `src/lib/content/leaderboard.json`.
+2. Plain typographic/code-rendered stat cards (`build-bifrost-cards.py`,
+   assembled by `build-bifrost-demo-video.sh`) quoting the exact real numbers
+   from `bifrost-run-results.json` and this doc's own tables: the 93/93 gold
+   run, the fault-injected re-run (67/93 calls, robustness 0.621), and the
+   real fallback demo (5/5 calls, `is_fallback: true`, real Anthropic
+   completion ids).
+
+A 1-frame/3s contact sheet (plus a direct check of the actual final seconds
+via `ffmpeg -sseof`) was reviewed before shipping — no blank or unreadable
+frames. The prior 120s narrated cut (Benchmark Submissions, pre-Bifrost) is
+kept for provenance as `demo-v2-120s-narrated.mp4`, and the original 33s
+silent capture as `demo-v1-33s-silent.mp4`.
 
 ## Links
 
@@ -404,6 +520,25 @@ local CLI script for teams that only want the Python harness.
   every slide that had been near the edge. Built `PITCH-DECK.pptx` and
   `PITCH-DECK.pdf` are committed alongside the source for judges who want
   the file directly.
+  **Update, 2026-11-11 (same day, Bifrost pass):** title renamed to
+  **Umpirix — Benchmark Arena for AI Agents**; a new slide 5, "How Bifrost
+  powers Umpirix" (architecture + the real run table), was inserted,
+  renumbering every later slide and every internal cross-reference
+  (including the judging-criteria map's cells) — the deck is now **14
+  slides** (title + 13 numbered). Re-exported, re-rendered every slide to
+  PNG, and additionally cross-checked the ACTUAL committed PDF with
+  `pdftoppm` (not just the Marp PNG preview, the same lesson from the prior
+  pass above) — found one real, new overflow this time: old slide 6's final
+  verification command block sat with its bottom border touching the
+  literal frame edge with zero margin (confirmed by cropping the last 10% of
+  the PDF page). Fixed by trimming that slide's content (condensed the
+  per-question-type table row to one line, shortened the SSRF paragraph,
+  merged the 3-line verification command into 2 lines) — re-rendered and
+  re-cropped the same page: real margin now visible before the page number.
+  Every one of the 14 pages' bottom 18-25% was then cropped and visually
+  checked against the real PDF; all clean. `PITCH-DECK.pptx` (105 real
+  parts, valid zip, ~4.3MB) and `PITCH-DECK.pdf` (14 pages, valid PDF)
+  rebuilt from the fixed source.
 - Live-in-repo capability (after `npm run dev`):
   `http://localhost:8080/leaderboard` (gold-suite tab, "Community submitted"
   rows) and `http://localhost:8080/submit-model` (the submission form).
@@ -419,17 +554,29 @@ local CLI script for teams that only want the Python harness.
   `src/routes/leaderboard.tsx` and `src/lib/jev/leaderboard.ts`.
 - Execution-trace + fault-injection verification (2026-11-10):
   `hackathons/geekroom-2026/verify-execution-trace.mjs`.
+- **Bifrost gateway integration (2026-11-11):** `src/lib/jev/bifrost.server.ts`
+  (URL/model helpers, `telemetryFromResponse`), the `callBifrostStructured`
+  gateway switch in `src/lib/jev/llm.server.ts`, the `SystemOneBifrostTelemetry`
+  type in `src/lib/jev/types.ts`, the `judge_bifrost` field on
+  `src/lib/jev/loop.ts`'s `LoopResult`, the `LeaderboardRow.gateway`
+  summary + `buildGatewaySummary` in `src/lib/jev/leaderboard.ts`, and the
+  **Gateway** column in `src/routes/leaderboard.tsx`. Real run output:
+  `hackathons/geekroom-2026/bifrost-run-results.json`, reproducible with
+  `hackathons/geekroom-2026/verify-bifrost.mjs`.
 - Existing calibration engine this reuses (not reimplements):
   `src/lib/jev/calibration.ts`, `src/lib/jev/gold.ts`,
   `src/lib/jev/leaderboard.ts`.
 - The earlier, smaller Python addition this supersedes as the primary
   submission: `otsone/laya_mlx/eval_external.py`,
   `otsone/tests/test_eval_external.py`.
-- Recorded demo + second example submission (2026-11-09), upgraded to a
-  120s narrated cut (2026-11-11):
-  `hackathons/geekroom-2026/demo.mp4` (poster: `poster.png`; original 33s
-  silent capture kept as `demo-v1-33s-silent.mp4`, raw source:
-  `demo-raw.webm`), `hackathons/geekroom-2026/record-demo.mjs`,
+- **Current `demo.mp4` (2026-11-11, the Bifrost demo)**: poster
+  `poster.png`; built from `hackathons/geekroom-2026/record-bifrost-demo.mjs`
+  (raw source `bifrost-demo-raw.webm`), `build-bifrost-cards.py`, and
+  `build-bifrost-demo-video.sh`.
+- Prior demo cuts, kept for provenance: `demo-v2-120s-narrated.mp4`
+  (Benchmark Submissions, narrated, 2026-11-11 pre-Bifrost) and
+  `demo-v1-33s-silent.mp4` (original 33s silent capture, raw source
+  `demo-raw.webm`), built by `hackathons/geekroom-2026/record-demo.mjs`,
   `hackathons/geekroom-2026/build-demo-video.py`,
   `hackathons/geekroom-2026/narration-script.json`,
   `hackathons/geekroom-2026/narration-lines.json`,

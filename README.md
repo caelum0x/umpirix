@@ -275,10 +275,86 @@ What a System One model alone does not give you:
   accuracy. Completed runs show up as extra "Community submitted" rows (with
   their trace + robustness columns) on `/leaderboard`'s gold-suite tab, next
   to OpenJev's own models. This is the feature behind our Geek Room Global AI
-  Hackathon entry — see
+  Hackathon entry, **Umpirix — Benchmark Arena for AI Agents** — see
   [`hackathons/geekroom-2026/HACKATHON-SUBMISSION.md`](hackathons/geekroom-2026/HACKATHON-SUBMISSION.md)
   for the full writeup, the problem-statement fit ("a benchmarking platform
   for AI agents, not just models"), and a recorded demo.
+
+### How Bifrost powers Umpirix
+
+Umpirix's agent-under-test and judge LLM calls run through
+[**Bifrost**](https://github.com/maximhq/bifrost), Maxim AI's open-source LLM
+gateway, instead of hitting a provider directly. One env switch flips every
+LLM-backed call in this repo onto it — the public leaderboard's `llm` row
+(`scripts/leaderboard.mjs`), the `auto` escalation cascade, and the judge
+stage of the router→gate→judge agent loop (`src/lib/jev/loop.ts`) — all
+funnel through the SAME choke point, `src/lib/jev/llm.server.ts`, so flipping
+the switch benchmarks the real call every one of those features already
+makes, not a separate demo path.
+
+**Install & run Bifrost locally** (the documented quickstart):
+
+```bash
+npx -y @maximhq/bifrost -port 8099    # gateway + dashboard on :8099
+```
+
+Configure a provider with a file-based `config.json` in Bifrost's app dir
+(`-app-dir`), referencing a key from YOUR OWN environment — never Umpirix's:
+
+```json
+{
+  "providers": {
+    "anthropic": {
+      "keys": [{ "name": "anthropic-primary", "value": "env.ANTHROPIC_API_KEY", "models": ["*"], "weight": 1.0 }]
+    }
+  },
+  "client": { "enforce_auth_on_inference": false, "enable_logging": true }
+}
+```
+
+Point Umpirix at it:
+
+```bash
+export BENCH_LLM_GATEWAY=bifrost
+export BIFROST_BASE_URL=http://localhost:8099
+export LLM_PROVIDER=anthropic         # or groq / openai / xai / ollama — Bifrost's
+export ANTHROPIC_API_KEY=...          # provider slugs match this app's LlmProvider ids 1:1
+```
+
+**What's real, verified against a live local gateway (2026-11-11), not guessed
+from docs:**
+
+- **Multi-provider routing, OpenAI-compatible.** Every call goes to
+  `POST ${BIFROST_BASE_URL}/v1/chat/completions` with
+  `{"model":"<provider>/<model>", ...}` — Bifrost translates to whichever
+  real backend (anthropic/groq/openai/xai/ollama/…) that provider needs.
+- **Real server-side fallback.** Setting `BIFROST_FALLBACK_MODEL` passes it
+  as Bifrost's own `fallbacks` array. Verified live: pointing the primary at
+  a model that does not exist still returned a correct answer, with
+  Bifrost's response reporting `routing_info.is_fallback: true` and the real
+  model that actually served it — Bifrost's failover, not a client-side
+  retry this app writes.
+- **Per-call telemetry straight from Bifrost's response**, not recomputed:
+  `extra_fields.latency`, `routing_info.provider`/`model`, and the real
+  token usage, read by `telemetryFromResponse` (`src/lib/jev/bifrost.server.ts`)
+  into every `SystemOneResponse.bifrost` and surfaced as a **Gateway**
+  column/badge on `/leaderboard`'s gold-suite table and in the
+  `/submit-model` execution trace.
+- **A real 93-case gold-suite run through the gateway**: 93/93 real calls,
+  accuracy 0.9794, Bifrost-measured latency p50/p95 1567/2324 ms, 106,543
+  input + 7,350 output tokens — all read back from Bifrost's own
+  `extra_fields`, not this app's timer (which independently measured
+  1580/2327 ms — a cross-check, not a guess). Full numbers, plus a faulted
+  pass (67/93 real calls after timeout/server_error faults short-circuited
+  the rest, robustness 0.621) and the fallback demo above, are committed at
+  [`hackathons/geekroom-2026/bifrost-run-results.json`](hackathons/geekroom-2026/bifrost-run-results.json)
+  and reproducible with
+  [`hackathons/geekroom-2026/verify-bifrost.mjs`](hackathons/geekroom-2026/verify-bifrost.mjs).
+- **Not yet wired to Bifrost's own `/api/logs`/rate-limit/governance
+  features** — those need a dashboard admin account (`BIFROST_SETUP_TOKEN`),
+  which this integration deliberately skips for a local/CI gateway; every
+  number above comes from the inference response itself, which needs no
+  extra auth. Honest gap, not hidden.
 - **Signed audit reports.** `GET /v1/reports/:calibrationId` (`?format=html` for a
   printable copy) bundles a calibration's maps, raw vs calibrated ECE / Brier, the
   recommended threshold, drift history and shadow agreement, signed with

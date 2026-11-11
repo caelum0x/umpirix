@@ -11,6 +11,7 @@ import type {
   ChoiceAnswer,
   NoulAnswer,
   ScoreAnswer,
+  SystemOneBifrostTelemetry,
   SystemOneEngine,
   SystemOneResponse,
 } from "./types.ts";
@@ -35,6 +36,11 @@ export type LoopResult = {
   engine: SystemOneEngine | null;
   usage: SystemOneResponse["usage"];
   latency_ms: number;
+  /** Bifrost gateway telemetry for the JUDGE stage's call (the stage most
+   * worth tracing for an agent loop), when the loop ran on an LLM-backed
+   * model with `BENCH_LLM_GATEWAY=bifrost` set. Absent for the local/default
+   * evaluator or when bifrost mode is off. */
+  judge_bifrost?: SystemOneBifrostTelemetry;
 };
 
 export type LoopOptions = { model?: string; evaluate?: Evaluator };
@@ -63,6 +69,11 @@ export async function runAgentLoop(goal: string, opts: LoopOptions = {}): Promis
       { input_tokens: 0, output_tokens: 0 },
     ),
     latency_ms: Math.round(calls.reduce((n, c) => n + c.latency_ms, 0) * 10) / 10,
+    // `calls` mirrors `steps` 1:1 (each ask() is immediately followed by its
+    // step push) — so when the loop actually reached the judge stage, the
+    // last call IS the judge's, and its bifrost telemetry (if any) is real.
+    judge_bifrost:
+      steps[steps.length - 1]?.stage === "judge" ? calls[calls.length - 1]?.bifrost : undefined,
   });
 
   const router = await ask({

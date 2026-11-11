@@ -63,6 +63,26 @@ export type LeaderboardRow = {
   /** Faulted-vs-clean accuracy ratio, present only when the submitter opted
    * into fault injection. */
   robustness?: number;
+  /**
+   * Present only when this row's calls were routed through the Bifrost AI
+   * gateway (`BENCH_LLM_GATEWAY=bifrost`, llm.server.ts). Real numbers read
+   * back from Bifrost's own `extra_fields` on each response
+   * (bifrost.server.ts's `telemetryFromResponse`), aggregated across every
+   * call this row made — this is the "Gateway" badge/card the
+   * leaderboard/submit-model UI renders for a Bifrost-routed row.
+   */
+  gateway?: {
+    name: "bifrost";
+    provider: string;
+    model: string;
+    calls: number;
+    tokens_in: number;
+    tokens_out: number;
+    latency_ms: { p50: number; p95: number };
+    /** Calls where Bifrost's own server-side `fallbacks` list served a
+     * different model than the one requested (real failover, not ours). */
+    fallback_count: number;
+  };
 };
 
 /** One backend's score on one public dataset. */
@@ -148,11 +168,13 @@ export async function scoreRunner(
 ): Promise<LeaderboardRow> {
   const latencies: number[] = [];
   let errors = 0;
+  const bifrostSamples: NonNullable<SystemOneResponse["bifrost"]>[] = [];
   const timed: Runner = async (req) => {
     const t0 = performance.now();
     try {
       const out = await runner(req);
       if (!out) errors += 1;
+      if (out?.bifrost) bifrostSamples.push(out.bifrost);
       return out;
     } catch {
       errors += 1;
@@ -183,9 +205,11 @@ export async function scoreRunner(
   }
 
   const sorted = [...latencies].sort((a, b) => a - b);
+  const gateway = buildGatewaySummary(bifrostSamples);
   return {
     ...meta,
     status: "ok",
+    ...(gateway ? { gateway } : {}),
     gold: {
       cases: gold.caseCount,
       strict_pass_rate: r4(strictTotal ? gold.passed / strictTotal : 0),
@@ -202,6 +226,30 @@ export async function scoreRunner(
     },
     latency_ms: { p50: r4(percentile(sorted, 50)), p95: r4(percentile(sorted, 95)) },
     errors,
+  };
+}
+
+/**
+ * Aggregate every real `SystemOneBifrostTelemetry` sample a row's calls
+ * produced into the one `LeaderboardRow.gateway` summary. Returns `undefined`
+ * when the row made no Bifrost-routed calls at all (every other backend),
+ * so the field is omitted rather than present-but-empty.
+ */
+function buildGatewaySummary(
+  samples: readonly NonNullable<SystemOneResponse["bifrost"]>[],
+): LeaderboardRow["gateway"] | undefined {
+  const real = samples.filter((s) => s.source === "response_body");
+  if (real.length === 0) return undefined;
+  const latencies = real.map((s) => s.latencyMs).filter((n): n is number => typeof n === "number").sort((a, b) => a - b);
+  return {
+    name: "bifrost",
+    provider: real[0]!.provider,
+    model: real[0]!.model,
+    calls: real.length,
+    tokens_in: real.reduce((sum, s) => sum + (s.tokensIn ?? 0), 0),
+    tokens_out: real.reduce((sum, s) => sum + (s.tokensOut ?? 0), 0),
+    latency_ms: { p50: r4(percentile(latencies, 50)), p95: r4(percentile(latencies, 95)) },
+    fallback_count: real.filter((s) => s.fallbackUsed).length,
   };
 }
 

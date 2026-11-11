@@ -8,10 +8,19 @@ import {
 } from "@/lib/railyard/llm";
 import type { OpenAIChatBody } from "@/lib/railyard/abacus";
 import {
+  bifrostChatUrl,
+  bifrostFallbackModel,
+  bifrostGatewayEnabled,
+  bifrostModelId,
+  telemetryFromResponse,
+  type BifrostChatCompletion,
+} from "./bifrost.server";
+import {
   LOCAL_MODEL,
   type Answer,
   type EntryType,
   type Question,
+  type SystemOneBifrostTelemetry,
   type SystemOneRequest,
   type SystemOneResponse,
 } from "./types";
@@ -35,6 +44,16 @@ import { peakedConfidence, round4, softmax } from "./vector";
  *   - Each provider reads its own key and an optional `<PROVIDER>_MODEL`.
  *   - With no usable provider we fall back to the always-on local engine
  *     (`runLocal`) under an explicit `fallback` marker.
+ *
+ * `BENCH_LLM_GATEWAY=bifrost` routes every one of the above calls through
+ * the Bifrost AI gateway (github.com/maximhq/bifrost) instead of the
+ * provider directly, via its universal OpenAI-compatible endpoint
+ * (`callBifrostStructured`, `bifrost.server.ts`). This is the real
+ * "agent-under-test" / "judge" LLM path the gold-suite leaderboard's `llm`
+ * row (scripts/leaderboard.mjs) and the router→gate→judge agent loop
+ * (loop.ts, via serveSystemOne → dispatch → runLlm) both already use, so
+ * flipping the switch benchmarks the SAME calls through Bifrost with no
+ * separate code path to drift out of sync.
  */
 
 const WINDOW_MS = 5 * 60 * 1000;
@@ -233,6 +252,10 @@ type LlmOut = { answers: Array<LlmChoice | LlmScore | LlmNoul> };
 type ProviderResult = {
   parsed: LlmOut | null;
   usage: { input_tokens: number; output_tokens: number };
+  /** Set only when this call was routed through the Bifrost gateway
+   * (`BENCH_LLM_GATEWAY=bifrost`) — Bifrost's own observed telemetry for the
+   * call, looked up from its `GET /api/logs`, not this app's own timer. */
+  bifrost?: SystemOneBifrostTelemetry;
 };
 
 function openAiBase(provider: LlmProvider): string {
@@ -311,6 +334,9 @@ export type LlmEscalationResult =
       answers: Record<string, Answer>;
       usage: { input_tokens: number; output_tokens: number };
       latency_ms: number;
+      /** Bifrost's own telemetry for this call, when routed through the
+       * gateway (`BENCH_LLM_GATEWAY=bifrost`); absent otherwise. */
+      bifrost?: SystemOneBifrostTelemetry;
     }
   | { ok: false; reason: "no_llm_configured" | "rate_limited" | "llm_error"; detail: string };
 
@@ -349,6 +375,7 @@ export async function escalateToLlm(req: SystemOneRequest): Promise<LlmEscalatio
         answers: coerceAnswers(req.questions, result.parsed),
         usage: result.usage,
         latency_ms: Date.now() - t0,
+        ...(result.bifrost ? { bifrost: result.bifrost } : {}),
       };
     }
     failures.push(cfg.provider);
@@ -370,6 +397,7 @@ export async function runLlm(
       answers: result.answers,
       usage: result.usage,
       latency_ms: result.latency_ms,
+      ...(result.bifrost ? { bifrost: result.bifrost } : {}),
     };
   }
   if (result.reason === "rate_limited") {
@@ -400,10 +428,73 @@ async function callStructured(
     questions[id] = { type: q.type, instructions: q.instructions, criteria: q.criteria };
   }
   const payload = JSON.stringify({ state: req.state, questions });
+  // Gateway switch: when BENCH_LLM_GATEWAY=bifrost every provider — including
+  // anthropic — is spoken to through Bifrost's universal OpenAI-compatible
+  // `/v1/chat/completions` endpoint (model id `"<provider>/<model>"`) instead
+  // of the provider-native call below. This takes priority over railyard
+  // (postOpenAiChat's gateway) when both are configured, since Bifrost is the
+  // one asked for by this hackathon track.
+  if (bifrostGatewayEnabled()) {
+    return callBifrostStructured(cfg, payload);
+  }
   if (cfg.provider === "anthropic") {
     return callAnthropicStructured(cfg, payload);
   }
   return callOpenAiCompatibleStructured(cfg, payload);
+}
+
+/**
+ * Speak the typed contract to the Bifrost gateway instead of the provider
+ * directly. Bifrost translates its own OpenAI-compatible request into
+ * whatever the underlying provider (groq/openai/xai/ollama/anthropic/…)
+ * actually needs, so this one code path replaces BOTH
+ * `callOpenAiCompatibleStructured` and `callAnthropicStructured` while
+ * bifrost mode is on. After the call settles, reads Bifrost's own per-call
+ * telemetry straight back out of its response body
+ * (`telemetryFromResponse` — `extra_fields.latency`/`routing_info`/etc.,
+ * verified live against a real Bifrost gateway) so the returned
+ * `ProviderResult.bifrost` carries the gateway's own measured
+ * latency/tokens/provider/model/fallback-used, not just this app's timer.
+ */
+async function callBifrostStructured(
+  cfg: ProviderConfig,
+  payload: string,
+): Promise<ProviderResult | null> {
+  const body: Record<string, unknown> = {
+    model: bifrostModelId(cfg.provider, cfg.model),
+    temperature: 0,
+    max_tokens: 700,
+    response_format: { type: "json_object" },
+    messages: [
+      { role: "system", content: SYSTEM },
+      { role: "user", content: payload },
+    ],
+  };
+  const fallback = bifrostFallbackModel();
+  if (fallback) body.fallbacks = [fallback];
+
+  let json: (OpenAiChatJson & BifrostChatCompletion) | null = null;
+  try {
+    const res = await fetch(bifrostChatUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return null;
+    json = (await res.json()) as OpenAiChatJson & BifrostChatCompletion;
+  } catch {
+    return null;
+  }
+
+  const text = json.choices?.[0]?.message?.content ?? "";
+  return {
+    parsed: parseLlm(text),
+    usage: {
+      input_tokens: json.usage?.prompt_tokens ?? 0,
+      output_tokens: json.usage?.completion_tokens ?? 0,
+    },
+    bifrost: telemetryFromResponse(json, { provider: cfg.provider, model: cfg.model }),
+  };
 }
 
 /** OpenAI + xAI (Grok) both speak the `chat/completions` wire format. */

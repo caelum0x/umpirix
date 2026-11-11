@@ -151,6 +151,29 @@ export type SystemOneEscalation = {
   llm_usage?: { input_tokens: number; output_tokens: number };
 };
 
+/**
+ * Present when an LLM-backed response was routed through the Bifrost AI
+ * gateway (`BENCH_LLM_GATEWAY=bifrost`, see bifrost.server.ts). `requestId`
+ * is Bifrost's own completion id; `source` says whether the numbers below
+ * come from Bifrost's own `extra_fields` on the response to that exact call
+ * (its real observability data, not our own timer) or were unavailable (an
+ * older Bifrost build, or an error path, that omitted `extra_fields` —
+ * never fabricated).
+ */
+export type SystemOneBifrostTelemetry = {
+  gateway: "bifrost";
+  requestId: string | null;
+  provider: string;
+  model: string;
+  source: "response_body" | "unavailable";
+  latencyMs: number | null;
+  tokensIn: number | null;
+  tokensOut: number | null;
+  costUsd: number | null;
+  status: string | null;
+  fallbackUsed: boolean;
+};
+
 /** Present when a customer calibration map was applied. */
 export type SystemOneCalibrationApplied = {
   id: string;
@@ -189,6 +212,7 @@ export type SystemOneResponse = {
   fallback?: SystemOneFallback;
   escalation?: SystemOneEscalation;
   calibration?: SystemOneCalibrationApplied;
+  bifrost?: SystemOneBifrostTelemetry;
 };
 
 export type SystemOneError = {

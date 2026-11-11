@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-24",
+  "generated_at": "2026-11-11T13:05:02.058Z",
   "harness": "scripts/leaderboard.mjs + src/lib/jev/leaderboard.ts + src/lib/jev/public-datasets.ts",
   "embedding_engine": {
     "encoder": "gte-small",
@@ -152,17 +152,48 @@
     },
     {
       "id": "llm",
-      "label": "LLM (verbalized confidence)",
+      "label": "LLM via Bifrost gateway (anthropic:claude-opus-5)",
       "kind": "llm",
-      "status": "not_run",
-      "reason": "LLM rows are opt-in: re-run with LEADERBOARD_INCLUDE_LLM=1"
+      "status": "ok",
+      "gateway": {
+        "name": "bifrost",
+        "provider": "anthropic",
+        "model": "claude-opus-5",
+        "calls": 242,
+        "tokens_in": 273825,
+        "tokens_out": 22321,
+        "latency_ms": {
+          "p50": 1981,
+          "p95": 3023
+        },
+        "fallback_count": 0
+      },
+      "gold": {
+        "cases": 93,
+        "strict_pass_rate": 1,
+        "accuracy": 0.9794,
+        "avg_confidence": 0.8169,
+        "ece": 0.1625,
+        "brier": 0.0709
+      },
+      "ood": {
+        "pairs": 150,
+        "flag_rate": 0.7,
+        "confident_rate": 0.0533,
+        "mean_confidence": 0.3697
+      },
+      "latency_ms": {
+        "p50": 1987.0802,
+        "p95": 3029.4683
+      },
+      "errors": 1
     },
     {
       "id": "auto",
       "label": "Auto cascade",
       "kind": "cascade",
       "status": "not_run",
-      "reason": "LLM rows are opt-in: re-run with LEADERBOARD_INCLUDE_LLM=1"
+      "reason": "LEADERBOARD_INCLUDE_LLM=1's 'auto' row crashes this offline harness: serveAuto's local tier reaches the real (unshimmed) db.ts module outside Vite, whose eager module-level bootstrap throws on import.meta.glob under jiti — a pre-existing harness-only gap unrelated to Bifrost routing (see verify-bifrost.mjs's 'llm' row for the same escalation path, verified working end to end through Bifrost)."
     },
     {
       "id": "cloud",
