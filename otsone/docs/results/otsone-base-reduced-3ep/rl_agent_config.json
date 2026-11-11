@@ -1,0 +1,32 @@
+{
+  "format": "openjev-otsone",
+  "format_version": 2,
+  "architecture": "otsone-v2-corn",
+  "model_name": "otsone-1",
+  "family": "openjev",
+  "backbone_tier": "otsone-base",
+  "encoder": "answerdotai/ModernBERT-base",
+  "head_layers": 0,
+  "corn_levels": 12,
+  "max_len": 512,
+  "head_max_len": 192,
+  "temperature": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "temperatures": {
+    "choice": 0.5,
+    "score": 0.5,
+    "noul": 0.5
+  },
+  "temperature_by_options": {},
+  "calibration": {
+    "method": "calibration-native (label-smoothing + Dual-Focal + Brier) + per-type temperature scaling",
+    "label_smoothing": 0.1,
+    "focal_gamma": 0.5,
+    "brier_weight": 0.05,
+    "held_out_frac": 0.1,
+    "note": "per-type T fit by NLL (choice/noul softmax, score CORN). Ties to openjev isotonic/ECE: strictly-proper train loss + argmax-preserving post-hoc T; isotonic/Venn-Abers stay offline when |D_cal| is large."
+  }
+}

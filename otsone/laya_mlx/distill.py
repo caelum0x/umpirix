@@ -983,7 +983,19 @@ def main(argv=None) -> int:
             "logits": {0: "batch", 1: "count"},
             "corn_logits": {0: "batch"},
         },
-        opset_version=17,
+        # opset 17 is otsone-mini's native export target, but newer backbones that use a
+        # gated-MLP activation (e.g. ModernBERT's GeGLU, which lowers to an ONNX Split)
+        # emit a Split node using the opset-18-only `num_outputs` attribute. torch's
+        # dynamo exporter already warns it will keep opset 18 when a requested opset is
+        # too low and its own downgrade-to-17 pass cannot rewrite that attribute, leaving
+        # an INVALID_GRAPH the onnxruntime loader rejects (confirmed live training
+        # otsone-base, 2026-11-11: epochs completed and loss converged fine; only this
+        # export step raised `onnxruntime.capi.onnxruntime_pybind11_state.InvalidGraph:
+        # ... Unrecognized attribute: num_outputs for operator Split`). Exporting at the
+        # opset the graph actually needs avoids the broken downgrade outright; MiniLM's
+        # plain-GELU MLP never hits this Split path, which is why it was never surfaced
+        # as a bug until a GeGLU backbone was trained for the first time.
+        opset_version=18,
         do_constant_folding=True,
     )
     print(f"[otsone] wrote {onnx_path} ({onnx_path.stat().st_size / 1e6:.1f} MB)")
