@@ -1,6 +1,6 @@
 [project]
 name = "openjev-adapters"
-version = "0.2.1"
+version = "0.2.2"
 description = "Drop-in SystemOneAdapterClient for OpenJev; backed by LLM APIs and wire-compatible with the /v1/systemone contract"
 readme = "README.md"
 license = "MIT"
@@ -32,7 +32,7 @@ dependencies = [
     "pydantic>=2.12.0",
     "pydantic-core>=2.41.1",
     "tenacity>=8.0.0",
-    "openjev>=0.7.0",
+    "openjev-client>=0.7.0",
     "typing-extensions>=4.0.0",
 ]
 
