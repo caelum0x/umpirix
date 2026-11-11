@@ -1,7 +1,7 @@
-OpenJev
-Copyright 2026 OpenJev contributors
+Umpirix
+Copyright 2026 Umpirix contributors
 
-This product includes software developed by the OpenJev contributors.
+This product includes software developed by the Umpirix contributors.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use
 this software except in compliance with the License. You may obtain a copy of
@@ -47,3 +47,7 @@ Bundled subprojects
   - sdk/js, sdk/python, adapters/python, skills/ — MIT-licensed. These are derived
     from the TypeSafe AI SDKs, and each keeps its original LICENSE and NOTICE.
   - sdk/js-lite/ — the zero-dependency client (Apache-2.0).
+  - sdk/ai-sdk/ — the Vercel AI SDK integration (Apache-2.0). Original Umpirix
+    code, not derived from a TypeSafe AI SDK; see sdk/ai-sdk/NOTICE.
+  - sdk/scribase-decisions/ — a thin Scribase-named re-export of sdk/js
+    (MIT, same TypeSafe AI SDK provenance as sdk/js). See its own NOTICE.

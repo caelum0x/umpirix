@@ -12,6 +12,13 @@ in your code and is free to change without another inference call.
 | [`triage-tickets.py`](./triage-tickets.py) | Python (`openjev` SDK) | Routing support tickets by department (`choice`) and a priority built from `score` + `noul` |
 | [`official-sdk.py`](./official-sdk.py) | Python (official `typesafe-sdk` from PyPI) | The unmodified TypeSafe SDK against OpenJev: choice, score, noul, several questions at once, `models.list()`, a rejected request |
 | [`official-sdk.mjs`](./official-sdk.mjs) | Node.js (official `@typesafe-ai/sdk` from npm) | The same, plus a zstd-compressed request body |
+| [`content-moderation/triage.py`](./content-moderation/triage.py) / [`.ts`](./content-moderation/triage.ts) | Python + Node.js (raw HTTP, no SDK) | Sorting comments into publish / hold / human-review from a `choice` category plus confidence, over [`posts.jsonl`](./content-moderation/posts.jsonl) |
+| [`lead-scoring/score.py`](./lead-scoring/score.py) / [`.ts`](./lead-scoring/score.ts) | Python + Node.js (raw HTTP, no SDK) | Three typed questions per lead (stage `score`, segment `choice`, inquiry-vs-pitch `choice`) combined into a points formula in code, over [`leads.jsonl`](./lead-scoring/leads.jsonl) |
+| [`support-ticket-routing/route.py`](./support-ticket-routing/route.py) / [`.ts`](./support-ticket-routing/route.ts) | Python + Node.js (raw HTTP, no SDK) | Team `choice` + urgency `score` + a refund `noul` flag per ticket, auto-routed vs sent to a human queue, over [`tickets.jsonl`](./support-ticket-routing/tickets.jsonl) |
+
+The three above use only `urllib`/`fetch` against the plain HTTP API — no SDK install —
+for anyone self-hosting without either language's client. `triage-tickets.py` shows the
+same idea through the `openjev` SDK client instead.
 
 Run either with the server already up:
 

@@ -13,7 +13,7 @@ TypeSafe AI API (https://api.typesafe.ai) and a self-hosted openjev deployment
 that implements the same /v1/systemone contract.
 
 Original work Copyright (c) TypeSafe AI, licensed under the MIT License.
-Modifications Copyright (c) 2026 openjev contributors, licensed under the MIT License.
+Modifications Copyright (c) 2026 umpirix contributors, licensed under the MIT License.
 
 "TypeSafe" is a trademark of its respective owner. This fork is not affiliated with
 or endorsed by TypeSafe AI; the name is retained only where required for wire and

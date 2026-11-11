@@ -1,0 +1,10 @@
+{"id":"L-01","company":"Northwind Logistics (220 employees)","message":"We need to route about 5,000 support emails a day and our LLM bill is too high. Can we get a demo this week and pricing for self-hosted support?","expected":"hot"}
+{"id":"L-02","company":"personal gmail","message":"Just curious how this works, reading about typed decisions for a blog post.","expected":"cold"}
+{"id":"L-03","company":"Acme Health (1,200 employees)","message":"Our procurement team is comparing vendors for ticket classification. Please send your security documentation and a quote.","expected":"hot"}
+{"id":"L-04","company":"student, university email","message":"I am doing a class project on text classification, is there a free tier?","expected":"cold"}
+{"id":"L-05","company":"GrowthBoost Agency","message":"We offer SEO and link building services to grow your traffic 10x. Reply to book a call.","expected":"junk"}
+{"id":"L-06","company":"Brightline SaaS (35 employees)","message":"We are evaluating options to replace our prompt-and-parse classifier next quarter. What does migration usually involve?","expected":"warm"}
+{"id":"L-07","company":"Contoso Retail (600 employees)","message":"Budget is approved, we want to start a pilot on content moderation next month. Who do we sign with?","expected":"hot"}
+{"id":"L-08","company":"indie developer","message":"Nice project. I might try it for a side project someday.","expected":"cold"}
+{"id":"L-09","company":"Offshore Dev Partners","message":"Hire our dedicated developers at 15 dollars per hour, we build any app fast.","expected":"junk"}
+{"id":"L-10","company":"Fabrikam Insurance (3,000 employees)","message":"We are researching calibrated classifiers for claims triage and would like to understand accuracy on our data.","expected":"warm"}

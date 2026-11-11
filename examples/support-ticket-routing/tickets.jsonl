@@ -1,0 +1,14 @@
+{"id":"T-1001","text":"I was charged twice for my March invoice. Please refund the duplicate payment.","expected":{"team":"billing"}}
+{"id":"T-1002","text":"The dashboard shows a 500 error every time I open the reports page since this morning.","expected":{"team":"technical"}}
+{"id":"T-1003","text":"How do I change the email address on my account? I no longer have access to the old one.","expected":{"team":"account"}}
+{"id":"T-1004","text":"My package was supposed to arrive last Tuesday and the tracking number has not updated in a week.","expected":{"team":"shipping"}}
+{"id":"T-1005","text":"We are a team of 40 and want a quote for the annual plan with SSO. Who can I talk to?","expected":{"team":"sales"}}
+{"id":"T-1006","text":"Your API returns a timeout on every request to the export endpoint. Our production integration is down.","expected":{"team":"technical"}}
+{"id":"T-1007","text":"I cancelled my subscription but was still billed this month. I want my money back.","expected":{"team":"billing"}}
+{"id":"T-1008","text":"I forgot my password and the reset link never arrives in my inbox.","expected":{"team":"account"}}
+{"id":"T-1009","text":"The box arrived damaged and two items were missing. Can you send replacements?","expected":{"team":"shipping"}}
+{"id":"T-1010","text":"Do you offer discounts for nonprofits or education customers?","expected":{"team":"sales"}}
+{"id":"T-1011","text":"The mobile app crashes as soon as I tap the upload button on Android 14.","expected":{"team":"technical"}}
+{"id":"T-1012","text":"Please delete my account and all of my personal data.","expected":{"team":"account"}}
+{"id":"T-1013","text":"Can you recommend a good pizza place near your office?","expected":{"team":"none"}}
+{"id":"T-1014","text":"I love your product, keep it up!","expected":{"team":"none"}}

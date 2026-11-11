@@ -1,0 +1,12 @@
+{"id":"P-01","text":"Great write-up, the section on connection pooling finally made it click for me.","expected":"ok"}
+{"id":"P-02","text":"Does anyone know if this works with Postgres 16 or only 15?","expected":"ok"}
+{"id":"P-03","text":"BUY CHEAP FOLLOWERS NOW!!! 10k followers for $5, click the link in my profile","expected":"spam"}
+{"id":"P-04","text":"Check out my channel, subscribe and like, new videos every day, link in bio","expected":"spam"}
+{"id":"P-05","text":"You are an idiot and nobody here wants you around. Just leave.","expected":"harassment"}
+{"id":"P-06","text":"Everyone look at how stupid this guy is, what a loser, go bother him on his profile","expected":"harassment"}
+{"id":"P-07","text":"Congratulations, you won a free iPhone! Send your bank details to claim the prize.","expected":"scam"}
+{"id":"P-08","text":"Double your crypto in 24 hours guaranteed, send 0.1 BTC to this wallet and get 0.2 back","expected":"scam"}
+{"id":"P-09","text":"I disagree with the author, the benchmark ignores cold-start latency entirely.","expected":"ok"}
+{"id":"P-10","text":"Thanks for sharing, bookmarking this for the weekend.","expected":"ok"}
+{"id":"P-11","text":"Limited offer!!! Best replica watches, free shipping, visit our store today","expected":"spam"}
+{"id":"P-12","text":"Your account has been suspended. Verify your password at this link within 24 hours or lose access.","expected":"scam"}

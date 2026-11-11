@@ -29,6 +29,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "leaderboard": "node scripts/leaderboard.mjs",
+    "bench:reproduce": "node scripts/reproduce-leaderboard.mjs",
     "bench:latency": "node scripts/bench-latency.mjs",
     "embed-download": "bash scripts/embed-download.sh",
     "embed-fit": "node --experimental-strip-types scripts/embed-fit.ts",

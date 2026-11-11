@@ -204,6 +204,11 @@ npm run embed-download
 LEADERBOARD_PUBLIC=1 LEADERBOARD_PUBLIC_SAMPLE=all npm run leaderboard
 ```
 
+Or run `npm run bench:reproduce` ([`scripts/reproduce-leaderboard.mjs`](./scripts/reproduce-leaderboard.mjs)), which does the
+same run and then diffs every field against the committed
+[`src/lib/content/leaderboard.json`](./src/lib/content/leaderboard.json) (except
+`generated_at`), exiting 1 on any mismatch instead of leaving you to compare by eye.
+
 
 | Test split | `system-one` embedding engine (gte-small) | lexical fallback |
 |---|---|---|
@@ -524,9 +529,13 @@ pieces come from:
 
 ## Licensing
 
-- Root project, `engine/`, `otsone/`, `sdk/js-lite/`: **Apache-2.0** ([LICENSE](./LICENSE)).
-- `sdk/js`, `sdk/python`, `adapters/python`, `skills`: **MIT**, derived from the
-  TypeSafe AI SDKs (each directory keeps its original `LICENSE` and `NOTICE`).
+- Root project, `engine/`, `otsone/`, `sdk/js-lite/`, `sdk/ai-sdk/`: **Apache-2.0**
+  ([LICENSE](./LICENSE)). `sdk/ai-sdk` (the Vercel AI SDK integration) is original
+  Umpirix code, not a TypeSafe fork, so it carries no third-party notice.
+- `sdk/js`, `sdk/python`, `adapters/python`, `skills`, `sdk/scribase-decisions`:
+  **MIT**, derived from the TypeSafe AI SDKs (each directory keeps its original
+  `LICENSE` and `NOTICE`; MIT requires preserving their notice, so these stay MIT
+  rather than being relicensed to the root's Apache-2.0).
 - `otsone/` includes code adapted from [Laya](https://github.com/NandhaKishorM/laya)
   (Convai Innovations, Apache-2.0) — see [otsone/NOTICE](./otsone/NOTICE).
 - Model weights are not distributed in this repository.
