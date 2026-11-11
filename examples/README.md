@@ -36,3 +36,9 @@ only do when your server issues keys.
 
 [`feedback.txt`](./feedback.txt) is sample input for the no-server command line classifier:
 `node scripts/cli.mjs classify bug,feature,praise < examples/feedback.txt` (see the main README).
+
+[`classify-eval.jsonl`](./classify-eval.jsonl) is a synthetic, hand-labeled gold set (65
+rows, built for this repo, not scraped) for measuring `openjev classify`'s lexical-engine
+accuracy, including rows that deliberately reuse a *different* label's vocabulary
+(`shared_vocab: true`). Run `npm run classify-eval` — see the "Lexical-engine accuracy"
+section in the main README for the measured before/after numbers.

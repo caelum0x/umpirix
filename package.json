@@ -31,7 +31,8 @@
     "bench:latency": "node scripts/bench-latency.mjs",
     "embed-download": "bash scripts/embed-download.sh",
     "embed-fit": "node --experimental-strip-types scripts/embed-fit.ts",
-    "cookbook-thresholds": "node --experimental-strip-types scripts/cookbook-thresholds.ts"
+    "cookbook-thresholds": "node --experimental-strip-types scripts/cookbook-thresholds.ts",
+    "classify-eval": "node --experimental-strip-types scripts/classify-eval.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.4",

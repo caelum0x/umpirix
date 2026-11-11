@@ -117,6 +117,42 @@ which matters most for the lexical engine. With the gte-small model installed
 (`npm run embed-download`) the embedding engine answers instead. A row where the engine
 cannot tell the labels apart is left blank and marked for review.
 
+**Lexical-engine accuracy, measured, not claimed.** Without the embedding model, the
+lexical engine's only signal for a bare label (`bug,feature,praise`, no `:description`) is
+the label word itself plus a small built-in synonym lexicon
+(`src/lib/jev/lexicon.ts`) — if a label's word isn't in that lexicon, texts that don't
+literally contain the word collapse to a tie and get left blank for review, and texts
+that happen to share a *different* label's vocabulary (e.g. a praise message that
+mentions a fixed "crash") can be scored confidently wrong. `scripts/classify-eval.mjs`
+measures this on a 65-row synthetic gold set (`examples/classify-eval.jsonl`, built for
+this repo, not scraped) across three label sets (`bug,feature,praise` /
+`positive,negative,neutral` / `spam,sales,support`), including rows tagged
+`shared_vocab: true` for ones that deliberately reuse another label's cue words.
+
+Run it: `npm run classify-eval`.
+
+Before this pass: `feature` and `praise` had zero lexicon coverage and `positive` /
+`negative` / `neutral` had none at all, so most rows either tied (positive → 32.3%
+accuracy counting ties as wrong, 67.7% on the rows it actually committed to) or, when a
+bug-shaped word like "crash" appeared anywhere, confidently mislabeled a praise or
+feature row as a bug. Adding two small synonym groups to the existing lexicon (positive
+sentiment + praise cues; feature-request cues) — no model, no training, no change to the
+scoring math — moved the same suite to **49.2% accuracy counting ties as wrong, 71.1% on
+decided rows**, with the `positive,negative,neutral` set (previously almost all ties) at
+35% and the `shared_vocab: true` subset at 47.5%. `npm run gold` (the product-wide 61-case
+regression suite) still passes 61/61 — the fix is additive new synonym entries, not a
+change to any existing one.
+
+**Real limit, not fixed here:** a lexical bag-of-words engine cannot fully resolve a
+praise sentence that mentions "crash" ("thanks for fixing the crash") from a bug report —
+that needs the embedding engine or richer per-call descriptions. `--threshold` trades
+coverage for precision on the lexical engine: in this suite, `--threshold 0.55` raises
+accuracy on the rows it still commits to from 71.1% to 83.8% by abstaining on 28/65 rows
+instead of 20/65 (`npm run classify-eval` prints the full sweep). For labels the lexicon
+doesn't know, a `name:description` (as in the stdin example above) still outperforms
+both, because it gives the lexical engine real words to match on instead of relying on
+the built-in lexicon.
+
 ## MCP server
 
 Agents that speak the Model Context Protocol can call typed decisions as tools. The running

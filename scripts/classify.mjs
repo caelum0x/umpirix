@@ -229,7 +229,7 @@ export function loadRecords(options, cwd) {
 }
 
 /** Load the engine from src/. The embedding engine is used when its model is installed. */
-async function loadEngine() {
+export async function loadEngine() {
   const [{ runLocal }, { runEmbed }, { embedCapability }, { validateRequest }] = await Promise.all([
     import("../src/lib/jev/engine.ts"),
     import("../src/lib/jev/embed/run.server.ts"),
@@ -241,7 +241,7 @@ async function loadEngine() {
 }
 
 /** Classify one text. Returns { label, probability, engine, probabilities }. */
-async function classifyOne(engine, text, labels, descriptions, question) {
+export async function classifyOne(engine, text, labels, descriptions, question) {
   const request = engine.validateRequest({
     model: "system-one",
     state: text,
@@ -273,7 +273,7 @@ async function classifyOne(engine, text, labels, descriptions, question) {
 }
 
 /** Blank the label and mark the row for review when it is a tie or under the threshold. */
-function applyThreshold(result, threshold) {
+export function applyThreshold(result, threshold) {
   const { tied, ...rest } = result;
   const review = tied || (threshold !== null && rest.probability < threshold);
   return { ...rest, label: review ? "" : rest.label, review };
