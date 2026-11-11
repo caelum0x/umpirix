@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:04,848
+Most AI benchmarks ask one question: did the model get the right answer.
+
+2
+00:00:10,000 --> 00:00:16,984
+But an agent that sounds confident and is still wrong often is dangerous in a way raw accuracy never shows.
+
+3
+00:00:20,000 --> 00:00:29,936
+This platform runs a real internal evaluation and opens it to anyone. Point your own endpoint, or upload precomputed answers, at the same 93 case gold suite.
+
+4
+00:00:32,000 --> 00:00:38,768
+Here it is, live. Create an API key, then submit real models through the actual submit model page.
+
+5
+00:00:44,000 --> 00:00:51,248
+The first model lands in the high 80s for accuracy. A blind baseline, submitted the same way, lands far behind it.
+
+6
+00:00:56,000 --> 00:01:03,824
+The third submission turns on fault injection: real injected timeouts and server errors, replayed against the same model.
+
+7
+00:01:08,000 --> 00:01:16,688
+Clean accuracy stays in the high 80s. Under fault injection, it collapses into the single digits, a real measured robustness score.
+
+8
+00:01:20,000 --> 00:01:26,264
+Every run also carries a real execution trace: steps, latency, tokens, and cost.
+
+9
+00:01:30,000 --> 00:01:37,104
+All three submissions land live on the public leaderboard, with trace and robustness columns next to this platform's own models.
+
+10
+00:01:42,000 --> 00:01:50,496
+That is the other half of the theme: benchmarking agents, not just models. Execution and robustness, not only accuracy.
+
+11
+00:01:54,000 --> 00:01:58,824
+This project is open source. Clone the repository and run submit model yourself.
+

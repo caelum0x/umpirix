@@ -1,6 +1,6 @@
-# OpenJev
+# Umpirix
 
-[![GitHub stars](https://img.shields.io/github/stars/caelum0x/openjev?style=social)](https://github.com/caelum0x/openjev/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/caelum0x/umpirix?style=social)](https://github.com/caelum0x/umpirix/stargazers)
 
 **Typed decisions instead of prompt-and-parse: an open-source, self-hostable service that
 turns text plus typed questions into calibrated `choice` / `score` / `noul` answers.**
@@ -17,15 +17,17 @@ and serve our own model family. Licensed under **Apache-2.0** (the SDK, adapter 
 subdirectories derived from TypeSafe AI's MIT SDKs keep their MIT licenses; see
 [Licensing](#licensing)).
 
-> **Status.** OpenJev is self-host only. There is no official hosted OpenJev service, and
-> the SDK packages are not yet published to npm or PyPI: install them from this repository
-> (see [SDKs](#sdks)). The `openjev.com` domain and the PyPI name `openjev` belong to
-> unrelated projects.
+> **Status.** Umpirix (formerly OpenJev — see [Renamed from OpenJev](#renamed-from-openjev))
+> is self-host only. There is no official hosted Umpirix service, and the SDK packages are
+> not yet published to npm or PyPI: install them from this repository (see [SDKs](#sdks)).
+> The `openjev.com` domain and the plain `openjev` PyPI name belong to unrelated projects;
+> the plain `umpirix` PyPI/npm names were unclaimed as of 2026-11-11, so packages publish
+> as `umpirix-client` / `@umpirix/sdk` etc. for consistency with the existing names.
 
 ## Already use the TypeSafe SDK? Change one line
 
 The official `typesafe-sdk` (Python) and `@typesafe-ai/sdk` (JavaScript) packages work
-against an OpenJev server unmodified. Point the base URL at your server and keep your code:
+against an Umpirix server unmodified. Point the base URL at your server and keep your code:
 
 ```bash
 export TYPESAFE_BASE_URL=http://localhost:8080   # with or without a trailing /v1
@@ -60,14 +62,14 @@ unknown model name, including the SDK default `jev-latest`, is answered by the l
 With Docker (API + console on http://localhost:3000, plus the optional laya-onnx sidecar):
 
 ```bash
-git clone https://github.com/caelum0x/openjev && cd openjev
+git clone https://github.com/caelum0x/umpirix && cd umpirix
 docker compose up --build
 ```
 
 Or with Node.js 22+ (dev server on http://localhost:8080):
 
 ```bash
-git clone https://github.com/caelum0x/openjev && cd openjev
+git clone https://github.com/caelum0x/umpirix && cd umpirix
 npm install
 npm run embed-download           # optional: ~33 MB gte-small model; without it the lexical engine answers
 npm run dev
@@ -95,11 +97,11 @@ you set `DATABASE_URL`), no model download.
 
 ### No server: classify from the command line
 
-`openjev classify` labels text with the engine straight from this checkout. No server, no
+`umpirix classify` labels text with the engine straight from this checkout. No server, no
 API key, no model download. It uses Node.js built-in type stripping (Node.js 22.6+):
 
 ```bash
-git clone https://github.com/caelum0x/openjev && cd openjev && npm install
+git clone https://github.com/caelum0x/umpirix && cd umpirix && npm install
 
 # one text per line on stdin
 node scripts/cli.mjs classify \
@@ -162,13 +164,13 @@ self-hosted server.
 
 ```bash
 # Claude Code, HTTP
-claude mcp add --transport http openjev http://localhost:8080/v1/mcp
+claude mcp add --transport http umpirix http://localhost:8080/v1/mcp
 
 # Claude Code, stdio (forwards to the server at OPENJEV_BASE_URL)
-claude mcp add openjev --env OPENJEV_BASE_URL=http://localhost:8080 -- node /path/to/openjev/scripts/cli.mjs mcp
+claude mcp add umpirix --env OPENJEV_BASE_URL=http://localhost:8080 -- node /path/to/umpirix/scripts/cli.mjs mcp
 ```
 
-For Cursor, add `{ "mcpServers": { "openjev": { "url": "http://localhost:8080/v1/mcp" } } }` to
+For Cursor, add `{ "mcpServers": { "umpirix": { "url": "http://localhost:8080/v1/mcp" } } }` to
 `.cursor/mcp.json`. Tool reference and a curl check: `/integrations/mcp` in the console
 (source: [`src/lib/content/integrations.ts`](./src/lib/content/integrations.ts)).
 
@@ -180,13 +182,13 @@ The same `POST /v1/systemone` contract runs on any of three families:
 
 | Family | Models | Runs on | Needs |
 |--------|--------|---------|-------|
-| **OpenJev (ours)** | `system-one` (sentence-embedding engine; lexical TF-IDF fallback), `otsone-1`, `otsone-mini` | anywhere Node runs; `system-one` in-process on CPU; otsone via the ONNX (CPU) or MLX (Apple silicon) sidecar | for `system-one`, the 33 MB gte-small model (`npm run embed-download`; without it the lexical engine answers and says so); the otsone sidecar + locally trained weights for `otsone-*` |
+| **Umpirix (ours)** | `system-one` (sentence-embedding engine; lexical TF-IDF fallback), `otsone-1`, `otsone-mini` | anywhere Node runs; `system-one` in-process on CPU; otsone via the ONNX (CPU) or MLX (Apple silicon) sidecar | for `system-one`, the 33 MB gte-small model (`npm run embed-download`; without it the lexical engine answers and says so); the otsone sidecar + locally trained weights for `otsone-*` |
 | **Laya (open weights)** | `laya-onnx`, `laya-mlx` | local sidecar (ONNX on Linux/CPU, MLX on Apple silicon) | the Laya checkpoints from Hugging Face (Convai Innovations, Apache-2.0) |
 | **Cloud** | `system-one-cloud` | any wire-compatible hosted System One v1 endpoint | `OPENJEV_API_KEY` + endpoint; degrades to local when unset |
 
 Neural models health-gate: if their sidecar is absent, the request is answered by the
 local engine and the response says so (`requested` vs `served_by`). An optional
-escalation model (`openjev-grok`) routes hard decisions to OpenAI / xAI / Anthropic
+escalation model (`openjev-grok`, kept as the model id for compatibility) routes hard decisions to OpenAI / xAI / Anthropic
 when you supply a provider key.
 
 ### Measured accuracy of the default engine
@@ -274,7 +276,7 @@ What a System One model alone does not give you:
   **robustness**: accuracy under faults vs. the same model's clean-run
   accuracy. Completed runs show up as extra "Community submitted" rows (with
   their trace + robustness columns) on `/leaderboard`'s gold-suite tab, next
-  to OpenJev's own models. This is the feature behind our Geek Room Global AI
+  to Umpirix's own models. This is the feature behind our Geek Room Global AI
   Hackathon entry, **Umpirix — Benchmark Arena for AI Agents** — see
   [`hackathons/geekroom-2026/HACKATHON-SUBMISSION.md`](hackathons/geekroom-2026/HACKATHON-SUBMISSION.md)
   for the full writeup, the problem-statement fit ("a benchmarking platform
@@ -372,14 +374,14 @@ src/                 API server + web console (TanStack Start / Vite)
   lib/jev/           the typed-decision engine (TS), backends, validation, cookbooks
 engine/              native engine: C++ kernel, Rust HTTP server, Python binding, gold suite
 migrations/          SQL migrations (PGlite in-memory by default, Postgres optional)
-scripts/             CLI (`openjev serve`, `openjev mcp`, `openjev classify`), Laya sidecar/download/distill helpers
+scripts/             CLI (`umpirix serve`, `umpirix mcp`, `umpirix classify`; `openjev`/`opentypesafe` still work), Laya sidecar/download/distill helpers
 otsone/              otsone model toolkit (Python): train / calibrate / export / serve
                      otsone-1 and run Laya on MLX or ONNX (formerly laya-mlx)
-sdk/js/              `@openjev/sdk` — full TypeScript SDK
-sdk/ai-sdk/          `@openjev/ai-sdk` — Vercel AI SDK integration
-sdk/js-lite/         `@openjev/lite` — zero-dependency client + decision modules
-sdk/python/          Python SDK (import `openjev`)
-adapters/python/     `openjev-adapters` (import `openjev_adapters`) — run the same API on top of OpenAI/Anthropic/...
+sdk/js/              `@umpirix/sdk` (formerly `@openjev/sdk`) — full TypeScript SDK
+sdk/ai-sdk/          `@umpirix/ai-sdk` (formerly `@openjev/ai-sdk`) — Vercel AI SDK integration
+sdk/js-lite/         `@umpirix/lite` (formerly `@openjev/lite`) — zero-dependency client + decision modules
+sdk/python/          Python SDK (import `openjev`; distributed as `umpirix-client`)
+adapters/python/     `umpirix-adapters` (formerly `openjev-adapters`; import `openjev_adapters`) — run the same API on top of OpenAI/Anthropic/...
 skills/              agent skills (Claude Code, Codex, ...) for building with typed decisions
 examples/            runnable examples (see examples/README.md)
 docs/                weights provenance, screenshots
@@ -390,23 +392,25 @@ docs/                weights provenance, screenshots
 ## SDKs
 
 The HTTP API is the primary interface; any language can call it. The SDKs below live in
-this repository. Registry names are reserved/claimed and verified free as of 2026-11-09
-(`@openjev/sdk` and `@openjev/lite` are unclaimed on npm; the plain `openjev` PyPI name
-belongs to an unrelated project, as do the `openjev-sdk` and `pyjev` fallbacks, so the
-Python package publishes as `openjev-client` instead) — publish to the real registries is
-pending owner npm/PyPI account auth, so install from a clone until then:
+this repository and are named for **Umpirix** (renamed from OpenJev on 2026-11-11 — see
+[Renamed from OpenJev](#renamed-from-openjev)). Registry names were verified free as of
+2026-11-11 (`@umpirix/sdk`, `@umpirix/lite` and `@umpirix/ai-sdk` are unclaimed on npm; the
+plain `umpirix` PyPI name is also unclaimed, but packages still publish under the
+`umpirix-*` form below for consistency with the project's existing naming) — publish to the
+real registries is pending owner npm/PyPI account auth, so install from a clone until then:
 
 | SDK | Directory | Install from source | Registry name (pending publish) |
 |-----|-----------|---------------------|----------------------------------|
-| TypeScript (full) | [`sdk/js`](./sdk/js) | `cd sdk/js && npm install && npm run build`, then `npm install /path/to/openjev/sdk/js` | `@openjev/sdk` |
-| TypeScript (zero-dependency) | [`sdk/js-lite`](./sdk/js-lite) | `cd sdk/js-lite && npm install && npm run build`, then install by path | `@openjev/lite` |
-| Vercel AI SDK integration | [`sdk/ai-sdk`](./sdk/ai-sdk) | build `sdk/js` first, then as above | (bundled with `@openjev/sdk`) |
-| Python | [`sdk/python`](./sdk/python) | `pip install ./sdk/python` | `openjev-client` |
-| Python provider adapters | [`adapters/python`](./adapters/python) | `pip install './adapters/python[openai]'` | (bundled with `openjev-client`) |
+| TypeScript (full) | [`sdk/js`](./sdk/js) | `cd sdk/js && npm install && npm run build`, then `npm install /path/to/umpirix/sdk/js` | `@umpirix/sdk` |
+| TypeScript (zero-dependency) | [`sdk/js-lite`](./sdk/js-lite) | `cd sdk/js-lite && npm install && npm run build`, then install by path | `@umpirix/lite` |
+| Vercel AI SDK integration | [`sdk/ai-sdk`](./sdk/ai-sdk) | build `sdk/js` first, then as above | (bundled with `@umpirix/sdk`) |
+| Python | [`sdk/python`](./sdk/python) | `pip install ./sdk/python` | `umpirix-client` |
+| Python provider adapters | [`adapters/python`](./adapters/python) | `pip install './adapters/python[openai]'` | (bundled with `umpirix-client`) |
 
-Do not `pip install openjev` from PyPI: that name belongs to an unrelated project. Once
-published, install the Python SDK with `pip install openjev-client` (the importable module
-stays `openjev`).
+Do not `pip install openjev` or `pip install umpirix` from PyPI: `openjev` belongs to an
+unrelated project, and the plain `umpirix` name is unclaimed but unused — this project
+publishes under `umpirix-client`. Once published, install the Python SDK with
+`pip install umpirix-client` (the importable module stays `openjev` for compatibility).
 
 ---
 
@@ -414,7 +418,7 @@ stays `openjev`).
 
 Runnable scripts in [`examples/`](./examples) — rank ad-copy hooks (Node.js) or triage
 support tickets (Python) by batching Choice + Score + Noul per item and applying a policy in
-code over the returned probabilities, plus the official TypeSafe SDKs pointed at OpenJev
+code over the returned probabilities, plus the official TypeSafe SDKs pointed at Umpirix
 (`official-sdk.py`, `official-sdk.mjs`). See [`examples/README.md`](./examples/README.md).
 
 ---
@@ -462,6 +466,27 @@ See [`PUBLISHING.md`](./PUBLISHING.md) for how each package ships a release.
 
 ---
 
+## Renamed from OpenJev
+
+This project was previously called **OpenJev** (itself previously **opentypesafe** — see
+[Renamed from opentypesafe](#renamed-from-opentypesafe) below). The HTTP API is unchanged
+(`POST /v1/systemone`, `/v1/batch`, ... and `ots_live_` keys), and old names keep working.
+Umpirix is an independent project; it is not, and has never been, made by or affiliated
+with TypeSafe AI. "Jev-compatible" is used only to describe wire compatibility with the
+TypeSafe System One API (see [Origins & licenses](#origins--licenses)).
+
+| Old | New | Compatibility |
+|-----|-----|---------------|
+| npm `@openjev/sdk` | `@umpirix/sdk` | same exports, same `OpenJevClient` / `TypeSafeClient` classes |
+| npm `@openjev/lite` | `@umpirix/lite` | same exports |
+| npm `@openjev/ai-sdk` | `@umpirix/ai-sdk` | same exports |
+| Python `openjev-client` (PyPI) | `umpirix-client` | importable module stays `openjev` |
+| Python `openjev-adapters` (PyPI) | `umpirix-adapters` | importable module stays `openjev_adapters` |
+| CLI `openjev` | `umpirix` | `openjev` and `opentypesafe` both still work and print a rename notice |
+| GitHub repo `caelum0x/openjev` | `caelum0x/umpirix` | old URL redirects |
+
+---
+
 ## Renamed from opentypesafe
 
 This project was previously called **opentypesafe**. The HTTP API is unchanged
@@ -471,29 +496,30 @@ registry yet.
 
 | Old | New | Compatibility |
 |-----|-----|---------------|
-| npm `opentypesafe-sdk` | `@openjev/sdk` | `OpenTypeSafeClient` / `TypeSafeClient` still exported |
-| npm `@caelum/opentypesafe` | `@openjev/lite` | `OpenTypeSafeClient` / `TypeSafeClient` still exported |
+| npm `opentypesafe-sdk` | `@umpirix/sdk` (then `@openjev/sdk`) | `OpenTypeSafeClient` / `TypeSafeClient` still exported |
+| npm `@caelum/opentypesafe` | `@umpirix/lite` (then `@openjev/lite`) | `OpenTypeSafeClient` / `TypeSafeClient` still exported |
 | Python `opentypesafe-sdk` (`import opentypesafe_sdk`) | `import openjev` | `opentypesafe_sdk` is kept as a deprecated alias module |
-| Python `opentypesafe-adapter` (`import opentypesafe_adapter`) | `openjev-adapters` (`import openjev_adapters`) | `opentypesafe_adapter` is kept as a deprecated alias module |
+| Python `opentypesafe-adapter` (`import opentypesafe_adapter`) | `umpirix-adapters` (`import openjev_adapters`) | `opentypesafe_adapter` is kept as a deprecated alias module |
 | `OPENTYPESAFE_*` env vars | `OPENJEV_*` | old names are read as a fallback (then `TYPESAFE_*`) |
 | model ids `opentypesafe-grok`, `opentypesafe-latest`, ... | `openjev-grok`, `openjev-latest`, ... | old ids still resolve |
-| CLI `opentypesafe` | `openjev` | both bin names are installed |
+| CLI `opentypesafe` | `umpirix` (then `openjev`) | all three bin names are installed |
 
 ---
 
 ## Origins & licenses
 
-OpenJev began as an open, wire-compatible reimplementation of the TypeSafe AI System One
-v1 API, and it is honest about where its pieces come from:
+Umpirix (formerly OpenJev, formerly opentypesafe) began as an open, wire-compatible
+reimplementation of the TypeSafe AI System One v1 API, and it is honest about where its
+pieces come from:
 
 - The MIT-licensed `sdk/js`, `sdk/python`, `adapters/python` and `skills` directories are
   derived from TypeSafe AI's SDKs; each keeps its original `LICENSE` and `NOTICE`.
 - "Jev" is the name of TypeSafe AI's model family, and "System One" is the name of
-  TypeSafe AI's API. OpenJev is an independent project and is **not affiliated with,
-  sponsored by or endorsed by TypeSafe AI**; those names are used only to describe wire
-  compatibility, and the `jev-*` model ids exist only as compatibility aliases. OpenJev
-  does not ship or reproduce TypeSafe AI's models. Other unrelated open-source projects
-  also use the name "OpenJev".
+  TypeSafe AI's API. Umpirix is an independent project and is **not, and has never been,
+  affiliated with, sponsored by, made by or endorsed by TypeSafe AI**; those names are used
+  only to describe wire compatibility ("Jev-compatible"), and the `jev-*` model ids exist
+  only as compatibility aliases. Umpirix does not ship or reproduce TypeSafe AI's models.
+  Other unrelated open-source projects also used the name "OpenJev".
 - The `otsone-1` model is our own; the Laya models are Convai Innovations' (Apache-2.0).
 
 ## Licensing
@@ -514,8 +540,9 @@ See [NOTICE](./NOTICE) for attributions.
 The live roadmap is rendered at `/roadmap` (source:
 [`src/lib/content/roadmap.ts`](./src/lib/content/roadmap.ts)). Near-term priorities:
 
-- Publish the SDKs to npm and PyPI (the Python distribution needs a new name; `openjev` is
-  taken on PyPI) and a prebuilt Docker image.
+- Publish the SDKs to npm (`@umpirix/*`) and PyPI (`umpirix-client`, `umpirix-adapters`;
+  the plain `openjev`/`umpirix` names are either taken or reserved, see [SDKs](#sdks)) and
+  a prebuilt Docker image.
 - Improve the default engine's accuracy on the public leaderboard, and add more public
   datasets.
 - Go client SDK, decision export (JSONL / CSV), OpenTelemetry trace export.
@@ -524,7 +551,7 @@ Suggestions are welcome as GitHub issues.
 
 ## Found this useful?
 
-If OpenJev saved you a prompt-and-parse hack, a star helps the next person
+If Umpirix saved you a prompt-and-parse hack, a star helps the next person
 wrestling with unreliable LLM output find it. If you know someone building
 agents or routing/triage logic who'd rather get a typed answer back than parse
 prose, a share or a mention helps more than the star — no worries if not, just

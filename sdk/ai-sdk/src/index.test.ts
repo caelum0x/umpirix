@@ -1,4 +1,4 @@
-import { OpenJevClient, type Questions, type SystemOneRequest, type SystemOneResult } from "@openjev/sdk";
+import { OpenJevClient, type Questions, type SystemOneRequest, type SystemOneResult } from "@umpirix/sdk";
 import { experimental_evaluate, generateText, isStepCount } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";

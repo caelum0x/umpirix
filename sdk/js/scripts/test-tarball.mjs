@@ -24,8 +24,8 @@ try {
   for (const type of ["commonjs", "module"]) {
     const load =
       type === "module"
-        ? 'import * as sdk from "@openjev/sdk";'
-        : 'const sdk = require("@openjev/sdk");';
+        ? 'import * as sdk from "@umpirix/sdk";'
+        : 'const sdk = require("@umpirix/sdk");';
     execFileSync(
       process.execPath,
       [

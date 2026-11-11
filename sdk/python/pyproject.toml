@@ -1,7 +1,7 @@
 [project]
-name = "openjev-client"
+name = "umpirix-client"
 version = "0.7.2"
-description = "OpenJev: an open, wire-compatible Python SDK for the TypeSafe System One /v1 API (api.typesafe.ai or a self-hosted OpenJev endpoint). Distributed as 'openjev-client' because the plain 'openjev' PyPI name belongs to an unrelated project; the importable module is still 'openjev'."
+description = "Umpirix (formerly OpenJev): an open, wire-compatible Python SDK for the TypeSafe System One /v1 API (api.typesafe.ai or a self-hosted Umpirix endpoint). Distributed as 'umpirix-client' for consistency with the project's other scoped package names; the importable module is still 'openjev' for compatibility."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
@@ -12,7 +12,7 @@ maintainers = [
     { name = "caelum0x" }
 ]
 requires-python = ">=3.10"
-keywords = ["openjev", "typesafe", "sdk", "api", "ai", "system-one"]
+keywords = ["umpirix", "openjev", "typesafe", "sdk", "api", "ai", "system-one"]
 classifiers = [
     "Typing :: Typed",
     "Development Status :: 5 - Production/Stable",
@@ -41,11 +41,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/caelum0x/openjev/tree/main/sdk/python"
-Documentation = "https://github.com/caelum0x/openjev/tree/main/sdk/python#readme"
-Changelog = "https://github.com/caelum0x/openjev/blob/main/sdk/python/docs/changelog.md"
-Repository = "https://github.com/caelum0x/openjev"
-Issues = "https://github.com/caelum0x/openjev/issues"
+Homepage = "https://github.com/caelum0x/umpirix/tree/main/sdk/python"
+Documentation = "https://github.com/caelum0x/umpirix/tree/main/sdk/python#readme"
+Changelog = "https://github.com/caelum0x/umpirix/blob/main/sdk/python/docs/changelog.md"
+Repository = "https://github.com/caelum0x/umpirix"
+Issues = "https://github.com/caelum0x/umpirix/issues"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13"]

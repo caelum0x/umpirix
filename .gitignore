@@ -75,3 +75,6 @@ pgdata/
 .DS_Store
 *.log
 .gstack/
+
+# local Bifrost gateway runtime state (recreated by running the gateway locally; not demo evidence)
+hackathons/geekroom-2026/media/bifrost-appdir/

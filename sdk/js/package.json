@@ -1,8 +1,9 @@
 {
-  "name": "@openjev/sdk",
+  "name": "@umpirix/sdk",
   "version": "0.6.1",
-  "description": "TypeScript SDK for the OpenJev ecosystem, wire-compatible with the TypeSafe API and self-hosted OpenJev deployments",
+  "description": "TypeScript SDK for the Umpirix ecosystem (formerly OpenJev), wire-compatible with the TypeSafe API and self-hosted Umpirix deployments",
   "keywords": [
+    "umpirix",
     "openjev",
     "otsone",
     "system-one",
@@ -83,11 +84,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caelum0x/openjev.git",
+    "url": "git+https://github.com/caelum0x/umpirix.git",
     "directory": "sdk/js"
   },
-  "homepage": "https://github.com/caelum0x/openjev/tree/main/sdk/js#readme",
+  "homepage": "https://github.com/caelum0x/umpirix/tree/main/sdk/js#readme",
   "bugs": {
-    "url": "https://github.com/caelum0x/openjev/issues"
+    "url": "https://github.com/caelum0x/umpirix/issues"
   }
 }

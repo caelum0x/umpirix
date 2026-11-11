@@ -1,0 +1,8 @@
+{"version":3,"term":{"cols":80,"rows":24},"timestamp":1794403702,"idle_time_limit":2.0,"command":"bash -c 'echo $ npx -y @maximhq/bifrost -port 8099; echo \"[already running — confirming with pgrep]\"; pgrep -fl bifrost-http; echo; echo $ curl -s http://localhost:8099/v1/models | head -c 300; curl -s http://localhost:8099/v1/models | head -c 300; echo; echo'","env":{"SHELL":"/bin/zsh"}}
+[0.030, "o", "$ npx -y @maximhq/bifrost -port 8099\r\n[already running — confirming with pgrep]\r\n"]
+[0.016, "o", "85270 /Users/arhansubasi/Library/Caches/bifrost/v2.5.1/bin/bifrost-http-0 -port 8099 -app-dir /Users/arhansubasi/products/ai-knowledges/openjev-public/hackathons/geekroom-2026/media/bifrost-appdir\r\n"]
+[0.001, "o", "\r\n"]
+[0.002, "o", "$ curl -s http://localhost:8099/v1/models\r\n"]
+[0.281, "o", "{\"data\":[{\"id\":\"anthropic/claude-fable-5\",\"name\":\"Claude Fable 5\",\"normalized_name\":\"Claude Fable 5\",\"created\":1780790400,\"context_length\":1000000,\"max_input_tokens\":1000000,\"max_output_tokens\":128000,\"pricing\":{\"prompt\":\"0.0000100000\",\"completion\":\"0.0000500000\",\"web_search\":\"0.0100000000\",\"input_c"]
+[0.002, "o", "\r\n\r\n"]
+[0.001, "x", "0"]

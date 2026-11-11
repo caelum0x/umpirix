@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <Mark className="size-5 shrink-0" />
           <div className={cn("min-w-0", collapsed && "md:hidden")}>
-            <p className="truncate text-sm font-medium tracking-tight">OpenJev</p>
+            <p className="truncate text-sm font-medium tracking-tight">Umpirix</p>
             <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
               System One
             </p>

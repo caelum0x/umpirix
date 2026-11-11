@@ -1,7 +1,7 @@
 [project]
-name = "openjev-adapters"
+name = "umpirix-adapters"
 version = "0.2.2"
-description = "Drop-in SystemOneAdapterClient for OpenJev; backed by LLM APIs and wire-compatible with the /v1/systemone contract"
+description = "Drop-in SystemOneAdapterClient for Umpirix (formerly OpenJev); backed by LLM APIs and wire-compatible with the /v1/systemone contract"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
@@ -9,7 +9,7 @@ authors = [
     { name = "caelum0x" }
 ]
 requires-python = ">=3.10"
-keywords = ["openjev", "typesafe", "llm", "openai", "anthropic", "gemini", "ai"]
+keywords = ["umpirix", "openjev", "typesafe", "llm", "openai", "anthropic", "gemini", "ai"]
 classifiers = [
     "Typing :: Typed",
     "Development Status :: 5 - Production/Stable",
@@ -32,14 +32,14 @@ dependencies = [
     "pydantic>=2.12.0",
     "pydantic-core>=2.41.1",
     "tenacity>=8.0.0",
-    "openjev-client>=0.7.0",
+    "umpirix-client>=0.7.0",
     "typing-extensions>=4.0.0",
 ]
 
 [project.urls]
-Repository = "https://github.com/caelum0x/openjev"
-Issues = "https://github.com/caelum0x/openjev/issues"
-Changelog = "https://github.com/caelum0x/openjev/blob/main/adapters/python/docs/changelog.md"
+Repository = "https://github.com/caelum0x/umpirix"
+Issues = "https://github.com/caelum0x/umpirix/issues"
+Changelog = "https://github.com/caelum0x/umpirix/blob/main/adapters/python/docs/changelog.md"
 
 [project.optional-dependencies]
 openai = [
@@ -67,7 +67,7 @@ dev = [
 module-name = ["openjev_adapters", "opentypesafe_adapter"]
 
 [tool.uv.sources]
-openjev = { path = "../../sdk/python", editable = true }
+umpirix-client = { path = "../../sdk/python", editable = true }
 
 [[tool.uv.index]]
 name = "testpypi"

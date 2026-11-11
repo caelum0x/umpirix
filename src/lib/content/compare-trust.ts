@@ -14,7 +14,7 @@ import { CALIBRATIONS_LINK, LEADERBOARD_LINK, SELF_HOST_LINK, SHADOW_LINK } from
 
 const otsSnippet = (
   modelLine: string,
-): string => `import { OpenJevClient, choice } from "@openjev/sdk";
+): string => `import { OpenJevClient, choice } from "@umpirix/sdk";
 
 const client = new OpenJevClient({ baseURL: process.env.OPENJEV_BASE_URL });
 

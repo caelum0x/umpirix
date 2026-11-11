@@ -55,7 +55,7 @@ export const SITE_URL_CONFIGURED: boolean = CONFIGURED_ORIGIN !== undefined;
 export const SITE_URL: string = String(CONFIGURED_ORIGIN ?? DEV_SITE_URL).replace(/\/+$/, "");
 
 /** Human brand name used in titles and JSON-LD. */
-export const SITE_NAME = "OpenJev";
+export const SITE_NAME = "Umpirix";
 
 /** Absolute URL for a site-relative path, e.g. absUrl("/guides") → origin + path. */
 export function absUrl(path: string): string {

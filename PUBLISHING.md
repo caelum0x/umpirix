@@ -1,14 +1,24 @@
 # Publishing
 
-How to ship a new release of each package in this repo. Current versions (2026-11-11):
+How to ship a new release of each package in this repo. Current versions (2026-11-11, the
+day this project renamed from **OpenJev** to **Umpirix** — see the README's
+[Renamed from OpenJev](./README.md#renamed-from-openjev) section; none of the rows below
+have ever actually been published, under either name):
 
 | Package | Registry | Current version | Automation |
 |---|---|---|---|
-| `@openjev/sdk` (`sdk/js`) | npm | 0.6.1 | tag-triggered CI (`sdk/js/.github/workflows/publish.yml`) |
-| `@openjev/lite` (`sdk/js-lite`) | npm | 0.2.1 | none — manual |
-| `openjev-client` (`sdk/python`, import `openjev`) | PyPI | 0.7.2 | tag-triggered CI (`sdk/python/.github/workflows/publish.yml`) |
-| `openjev-adapters` (`adapters/python`) | PyPI | 0.2.2 | tag-triggered CI (`adapters/python/.github/workflows/publish.yml`) |
+| `@umpirix/sdk` (`sdk/js`, formerly `@openjev/sdk`) | npm | 0.6.1 | tag-triggered CI (`sdk/js/.github/workflows/publish.yml`) |
+| `@umpirix/lite` (`sdk/js-lite`, formerly `@openjev/lite`) | npm | 0.2.1 | none — manual |
+| `umpirix-client` (`sdk/python`, formerly `openjev-client`; import `openjev`) | PyPI | 0.7.2 | tag-triggered CI (`sdk/python/.github/workflows/publish.yml`) |
+| `umpirix-adapters` (`adapters/python`, formerly `openjev-adapters`) | PyPI | 0.2.2 | tag-triggered CI (`adapters/python/.github/workflows/publish.yml`) |
 | `otsone` (`otsone/`) | PyPI | 0.3.0 | none — manual |
+
+Verified 2026-11-11: `uv build` + `uvx twine check dist/*` pass cleanly for both
+`umpirix-client` (`sdk/python`) and `umpirix-adapters` (`adapters/python`) under their new
+names, and `npm run build && npm pack --dry-run` succeeds for `@umpirix/sdk` and
+`@umpirix/lite`. No PyPI token (`~/.pypirc`, `UV_PUBLISH_TOKEN`) or npm token (`NPM_TOKEN`,
+`npm whoami`) exists on this machine, so none of the actual publish commands below have been
+run — they're left exact for whoever holds the real credentials.
 
 `sdk/js-lite` and `otsone` have no publish workflow by design — this repo does not add CI/CD
 automation (standing rule), so both ship via a direct local command instead of a GitHub Action.
@@ -38,23 +48,29 @@ configuration):**
   token" (its own comment: "remove after configuring npm OIDC trust"). Either add an npm
   automation-token as a repo secret named `NPM_TOKEN` (Settings → Secrets and variables → Actions,
   environment `npm`), or configure npm Trusted Publishing for this exact workflow
-  (`npmjs.com` → package settings → Trusted Publisher → GitHub Actions, repo `caelum0x/openjev`,
-  workflow `sdk/js/.github/workflows/publish.yml`) so no token is needed at all. `@openjev/sdk` is
-  not yet claimed on npm (confirmed 404 as of 2026-11-09), so the very first publish must use the
-  token path — Trusted Publishing can only be configured on a package that already exists.
+  (`npmjs.com` → package settings → Trusted Publisher → GitHub Actions, repo `caelum0x/umpirix`,
+  workflow `sdk/js/.github/workflows/publish.yml`) so no token is needed at all. The `@umpirix`
+  npm **org itself does not exist yet** — `@umpirix/sdk` and `@umpirix/lite` are confirmed 404 as
+  of 2026-11-11, but publishing a scoped package for the first time requires creating the
+  `@umpirix` org on npmjs.com first (owner step: browser login + 2FA), then the token/Trusted
+  Publishing path above. Trusted Publishing can only be configured on a package that already
+  exists, so the very first publish of each must use the token path.
 - **PyPI (`sdk/python`, `adapters/python`):** the workflow uses `pypa/gh-action-pypi-publish` with
   `id-token: write` and no token at all — pure OIDC Trusted Publishing. Before the first tag push,
   log into pypi.org, create the project (or use "pending publisher" for a project that doesn't
-  exist yet) and add a Trusted Publisher: repo `caelum0x/openjev`, workflow filename
+  exist yet) and add a Trusted Publisher: repo `caelum0x/umpirix`, workflow filename
   `publish.yml`, environment `pypi` (and separately `testpypi` for the `workflow_dispatch`
-  dry-run path against `test.pypi.org`). Both `openjev-adapters` and `openjev-client` are
+  dry-run path against `test.pypi.org`). Both `umpirix-adapters` and `umpirix-client` are
   **unclaimed on PyPI** (confirmed 404 on `pypi.org/pypi/<name>/json` as of 2026-11-11, and no
   git tag or GitHub Release has ever been pushed in this repo) — neither has ever actually been
   published; the version numbers in the table above only reflect what's set in each package's
   local `pyproject.toml`. Both need "pending publisher" bootstrap (the project doesn't exist yet,
   so Trusted Publishing must be configured via PyPI's pending-publisher flow before the first
-  real tag push) — same bootstrap order as npm above, not an easier path for `openjev-adapters`.
-- Both workflows also require `github.repository == 'caelum0x/openjev'` and (for a real, non-dry
+  real tag push) — same bootstrap order as npm above, not an easier path for `umpirix-adapters`.
+  **No PyPI API token exists on this machine** (no `~/.pypirc`, no `UV_PUBLISH_TOKEN` env var) —
+  it was removed per the owner's note, so this whole PyPI path is owner-gated until a token (or
+  the Trusted Publishing bootstrap above) is back in place.
+- Both workflows also require `github.repository == 'caelum0x/umpirix'` and (for a real, non-dry
   run) the repository to be public — already true.
 
 ## Packages without CI (`sdk/js-lite`, `otsone`) — manual one-liner
@@ -63,7 +79,7 @@ No workflow exists for these two; shipping them is one local command each, run b
 real registry credentials:
 
 ```sh
-# @openjev/lite — from sdk/js-lite/, after bumping package.json's version
+# @umpirix/lite — from sdk/js-lite/, after bumping package.json's version
 cd sdk/js-lite && npm run build && npm test && npm publish --access public
 
 # otsone — from otsone/, after bumping pyproject.toml's version (see docs/changelog.md for the format)

@@ -3,7 +3,7 @@
  *
  * Every /v1/systemone, /v1/batch, /v1/models and /v1/mcp response carries the
  * id under three header names: `x-typesafe-request-id` (what the official
- * TypeSafe SDKs and `@openjev/sdk` read into `request_id` / `requestId`),
+ * TypeSafe SDKs and `@umpirix/sdk` read into `request_id` / `requestId`),
  * `x-openjev-request-id` and `x-request-id`. A sane client-supplied
  * `X-Request-Id` is echoed so a caller can correlate its own id; otherwise a
  * fresh one is minted.

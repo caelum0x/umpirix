@@ -1,9 +1,10 @@
 {
-  "name": "@openjev/lite",
+  "name": "@umpirix/lite",
   "version": "0.2.1",
   "type": "module",
-  "description": "Zero-dependency OpenJev (System One / otsone) client SDK: typed judgments as programming primitives (Choice / Score / Noul) plus the decide doctrine, over POST /v1/systemone. Points at any self-hosted OpenJev instance (default: http://localhost:8080).",
+  "description": "Zero-dependency Umpirix (formerly OpenJev; System One / otsone) client SDK: typed judgments as programming primitives (Choice / Score / Noul) plus the decide doctrine, over POST /v1/systemone. Points at any self-hosted Umpirix instance (default: http://localhost:8080).",
   "keywords": [
+    "umpirix",
     "openjev",
     "otsone",
     "system-one",
@@ -14,14 +15,14 @@
   ],
   "license": "Apache-2.0",
   "author": "caelum0x",
-  "homepage": "https://github.com/caelum0x/openjev/tree/main/sdk/js-lite#readme",
+  "homepage": "https://github.com/caelum0x/umpirix/tree/main/sdk/js-lite#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caelum0x/openjev.git",
+    "url": "git+https://github.com/caelum0x/umpirix.git",
     "directory": "sdk/js-lite"
   },
   "bugs": {
-    "url": "https://github.com/caelum0x/openjev/issues"
+    "url": "https://github.com/caelum0x/umpirix/issues"
   },
   "engines": {
     "node": ">=20"

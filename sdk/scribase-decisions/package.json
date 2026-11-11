@@ -1,10 +1,11 @@
 {
   "name": "@scribase/decisions",
   "version": "0.1.0",
-  "description": "Scribase Decisions: typed AI judgments (yes/no probability, category choice, numeric score) as a backend primitive. A thin, Scribase-named re-export of @openjev/sdk, wire-compatible with the TypeSafe Jev / System One API.",
+  "description": "Scribase Decisions: typed AI judgments (yes/no probability, category choice, numeric score) as a backend primitive. A thin, Scribase-named re-export of @umpirix/sdk (formerly @openjev/sdk), wire-compatible with the TypeSafe Jev / System One API.",
   "keywords": [
     "scribase",
     "decisions",
+    "umpirix",
     "openjev",
     "jev",
     "jev-compatible",
@@ -49,7 +50,7 @@
     "pack:dry": "npm pack --dry-run"
   },
   "dependencies": {
-    "@openjev/sdk": "^0.6.1"
+    "@umpirix/sdk": "^0.6.1"
   },
   "devDependencies": {
     "tsdown": "^0.22.14",
@@ -60,11 +61,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caelum0x/openjev.git",
+    "url": "git+https://github.com/caelum0x/umpirix.git",
     "directory": "sdk/scribase-decisions"
   },
   "homepage": "https://scribase.com/decisions",
   "bugs": {
-    "url": "https://github.com/caelum0x/openjev/issues"
+    "url": "https://github.com/caelum0x/umpirix/issues"
   }
 }

@@ -2,14 +2,14 @@
  * Flatten OpenJev answers into JSON a model or a log can read, and grade them
  * against expectations. Pure: no I/O, no AI SDK imports.
  */
-import type { Questions, SystemOneResult } from "@openjev/sdk";
+import type { Questions, SystemOneResult } from "@umpirix/sdk";
 
 /** Reserved label an abstaining Choice returns. */
 export const NONE_LABEL = "__none__";
 
 export type AbstainReason = "out_of_scope" | "low_confidence";
 
-/** One answer as returned by `@openjev/sdk`. */
+/** One answer as returned by `@umpirix/sdk`. */
 export type AnyAnswer = SystemOneResult<Questions>["answers"][string];
 
 /** One answer, flattened to JSON a model (or a log) can read. */

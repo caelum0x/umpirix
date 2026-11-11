@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * `openjev` — the self-host CLI.
+ * `umpirix` — the self-host CLI (formerly `openjev`; `openjev` and
+ * `opentypesafe` still work as compatibility aliases, see LEGACY_ALIASES
+ * below).
  *
  * Subcommands:
  *   serve           Start the built Node server (Nitro `node-server` output at
@@ -12,31 +14,36 @@
  *                   env pass straight through.
  *   classify        Label text locally with the engine from src/ (no server,
  *                   no key): stdin lines, CSV or JSONL in; table, CSV or
- *                   JSONL out. See `openjev classify --help`.
+ *                   JSONL out. See `umpirix classify --help`.
  *   mcp             Model Context Protocol server on stdio: forwards each
  *                   JSON-RPC message to a running server's POST /v1/mcp
  *                   (OPENJEV_BASE_URL, default http://localhost:3000).
  *
- * This file is wired as the package `bin`, so `npx openjev <cmd>` and the
- * Docker `CMD ["openjev", "serve"]` both resolve here.
+ * This file is wired as the package `bin` under three names (`umpirix`,
+ * `openjev`, `opentypesafe`), so `npx umpirix <cmd>` and the Docker
+ * `CMD ["umpirix", "serve"]` both resolve here.
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 
-const HELP = `openjev — self-host CLI
+/** Older bin names kept for compatibility; invoking through one of these prints a one-line rename notice. */
+const LEGACY_ALIASES = new Set(["openjev", "opentypesafe"]);
+const invokedAs = basename(process.argv[1] ?? "umpirix");
+
+const HELP = `umpirix — self-host CLI
 
 Usage:
-  openjev serve                 Start the built Node server (.output/server/index.mjs)
-  openjev laya-download [args]  Download Laya weights (delegates to scripts/laya-download.sh)
-  openjev classify <labels>     Label text locally, no server: openjev classify bug,feature,praise < feedback.txt
-  openjev mcp                   MCP server on stdio, forwarding to a running server (OPENJEV_BASE_URL)
-  openjev help                  Show this help
-  openjev version               Show the package version
+  umpirix serve                 Start the built Node server (.output/server/index.mjs)
+  umpirix laya-download [args]  Download Laya weights (delegates to scripts/laya-download.sh)
+  umpirix classify <labels>     Label text locally, no server: umpirix classify bug,feature,praise < feedback.txt
+  umpirix mcp                   MCP server on stdio, forwarding to a running server (OPENJEV_BASE_URL)
+  umpirix help                  Show this help
+  umpirix version               Show the package version
 
 Environment (see .env.example for the complete list):
   PORT                 Node server port (default 3000)
@@ -61,7 +68,7 @@ function run(command, args, opts = {}) {
     else process.exit(code ?? 0);
   });
   child.on("error", (err) => {
-    console.error(`[openjev] failed to launch ${command}: ${err.message}`);
+    console.error(`[umpirix] failed to launch ${command}: ${err.message}`);
     process.exit(1);
   });
   return child;
@@ -71,7 +78,7 @@ function serve() {
   const entry = join(ROOT, ".output", "server", "index.mjs");
   if (!existsSync(entry)) {
     console.error(
-      "[openjev] No built server found at .output/server/index.mjs.\n" +
+      "[umpirix] No built server found at .output/server/index.mjs.\n" +
         "Build it first with the Node preset:\n" +
         "  NITRO_PRESET=node-server npm run build\n" +
         "(the Docker image does this for you).",
@@ -82,7 +89,7 @@ function serve() {
   const env = { ...process.env };
   env.PORT = env.PORT ?? "3000";
   env.HOST = env.HOST ?? "0.0.0.0";
-  console.log(`[openjev] serving on http://${env.HOST}:${env.PORT}`);
+  console.log(`[umpirix] serving on http://${env.HOST}:${env.PORT}`);
   run(process.execPath, [entry], { env });
 }
 
@@ -119,6 +126,13 @@ function version() {
     });
 }
 
+if (LEGACY_ALIASES.has(invokedAs)) {
+  console.error(
+    `[umpirix] note: OpenJev is renamed Umpirix. The "${invokedAs}" command still works ` +
+      `as a compatibility alias — switch to "umpirix" when convenient.`,
+  );
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
 switch (cmd) {
   case "serve":
@@ -147,7 +161,7 @@ switch (cmd) {
     console.log(HELP);
     break;
   default:
-    console.error(`[openjev] unknown command: ${cmd}\n`);
+    console.error(`[umpirix] unknown command: ${cmd}\n`);
     console.log(HELP);
     process.exit(1);
 }

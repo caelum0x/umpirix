@@ -1,5 +1,5 @@
 /**
- * @openjev/ai-sdk — OpenJev typed decisions for the Vercel AI SDK.
+ * @umpirix/ai-sdk — OpenJev typed decisions for the Vercel AI SDK.
  *
  * - Evaluation model: `openjev("auto")` (or `.evaluationModel(id)`) plugs into
  *   the AI SDK's `experimental_evaluate`, which has the same shape as System
@@ -16,7 +16,7 @@
  * Model `"auto"` is the local-first cascade: questions the local model is
  * unsure about are re-asked to the server's configured LLM. Abstention and
  * calibration maps are opt-in per provider or per call. All HTTP goes through
- * `@openjev/sdk`; nothing here generates text.
+ * `@umpirix/sdk`; nothing here generates text.
  */
 import {
   type ChoiceCriteria,
@@ -31,7 +31,7 @@ import {
   type SystemOneRequest,
   type SystemOneResult,
   score,
-} from "@openjev/sdk";
+} from "@umpirix/sdk";
 import { jsonSchema, type Tool, tool } from "ai";
 import { createEvaluationModel, type EvaluationModelV4, type RunOptions } from "./evaluation-model.js";
 import {

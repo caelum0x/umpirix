@@ -1,11 +1,12 @@
 {
-  "name": "openjev",
+  "name": "umpirix",
   "version": "0.1.0",
   "private": true,
   "sideEffects": false,
   "type": "module",
   "license": "Apache-2.0",
   "bin": {
+    "umpirix": "./scripts/cli.mjs",
     "openjev": "./scripts/cli.mjs",
     "opentypesafe": "./scripts/cli.mjs"
   },
