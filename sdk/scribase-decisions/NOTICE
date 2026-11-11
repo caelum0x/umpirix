@@ -1,0 +1,22 @@
+@scribase/decisions
+Copyright (c) 2026 caelum0x
+
+This package is a thin, Scribase-named re-export of `@openjev/sdk`
+(see sdk/js/NOTICE in this repository), which is itself based on
+@typesafe-ai/sdk (the official TypeSafe JavaScript SDK), licensed under the
+MIT License.
+
+  Wrapped package: @openjev/sdk (https://github.com/caelum0x/openjev/tree/main/sdk/js)
+  Original work:   @typesafe-ai/sdk (https://github.com/typesafe-ai/typesafe-sdk-js)
+  Original copyright: Copyright (c) 2026 TypeSafe
+  Original license: MIT
+
+@scribase/decisions adds no new wire behavior. It re-exports @openjev/sdk's
+client, question helpers (choice/score/noul) and error types under Scribase
+naming, so the wire contract stays identical and Jev-compatible: unchanged
+request/response shapes against either a self-hosted OpenJev deployment or
+the hosted TypeSafe API (https://api.typesafe.ai/v1).
+
+Scribase did not build Jev and is not affiliated with TypeSafe AI. The
+original MIT License is retained in the LICENSE file, as required by its
+terms.

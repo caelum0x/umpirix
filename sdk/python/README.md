@@ -1,5 +1,9 @@
 # OpenJev Python SDK
 
+**Now part of Scribase: [scribase.com/decisions](https://scribase.com/decisions).** This
+SDK itself is unchanged and still distributed as `openjev-client` — the link above is a
+Jev-compatible quickstart that uses this package, not a rename or a republish.
+
 `openjev` is an open Python client for OpenJev — a self-hostable decision engine
 that speaks the same **System One** `/v1` wire protocol as the upstream TypeSafe AI API, so a
 single client works unchanged against:

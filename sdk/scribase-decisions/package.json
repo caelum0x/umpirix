@@ -1,0 +1,70 @@
+{
+  "name": "@scribase/decisions",
+  "version": "0.1.0",
+  "description": "Scribase Decisions: typed AI judgments (yes/no probability, category choice, numeric score) as a backend primitive. A thin, Scribase-named re-export of @openjev/sdk, wire-compatible with the TypeSafe Jev / System One API.",
+  "keywords": [
+    "scribase",
+    "decisions",
+    "openjev",
+    "jev",
+    "jev-compatible",
+    "typed-decisions",
+    "llm",
+    "ai",
+    "classification",
+    "calibration"
+  ],
+  "license": "MIT",
+  "author": "caelum0x",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "dependencies": {
+    "@openjev/sdk": "^0.6.1"
+  },
+  "devDependencies": {
+    "tsdown": "^0.22.14",
+    "typescript": "^5.6.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caelum0x/openjev.git",
+    "directory": "sdk/scribase-decisions"
+  },
+  "homepage": "https://scribase.com/decisions",
+  "bugs": {
+    "url": "https://github.com/caelum0x/openjev/issues"
+  }
+}
