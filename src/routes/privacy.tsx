@@ -152,7 +152,7 @@ function PrivacyPage() {
           <Link to="/pricing" className="hover:text-fg">Pricing</Link>
           <Link to="/docs" className="hover:text-fg">Documentation</Link>
           <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
-            OpenJev · Apache-2.0
+            Umpirix · Apache-2.0 · scribase.com
           </span>
         </footer>
       </article>

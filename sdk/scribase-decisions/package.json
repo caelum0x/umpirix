@@ -1,7 +1,7 @@
 {
   "name": "@scribase/decisions",
   "version": "0.1.0",
-  "description": "Scribase Decisions: typed AI judgments (yes/no probability, category choice, numeric score) as a backend primitive. A thin, Scribase-named re-export of @umpirix/sdk (formerly @openjev/sdk), wire-compatible with the TypeSafe Jev / System One API.",
+  "description": "Scribase Decisions (scribase.com) — Umpirix is an open-source project by Scribase. Typed AI judgments (yes/no probability, category choice, numeric score) as a backend primitive. A thin, Scribase-named re-export of @umpirix/sdk (formerly @openjev/sdk), wire-compatible with the TypeSafe Jev / System One API.",
   "keywords": [
     "scribase",
     "decisions",

@@ -1,9 +1,14 @@
-# Self-hosting OpenJev
+# Self-hosting Umpirix
 
-**OpenJev** self-hosts as two containers: the **Node service** (the typed-decision
-API + playground/docs UI) and a **laya-onnx sidecar** (the CPU neural backend). The Node
-service runs the pure-TS decision engine out of the box, so it works even before any model
-weights or provider keys are configured.
+**Umpirix** (formerly OpenJev) self-hosts as two containers: the **Node service** (the
+typed-decision API + playground/docs UI) and a **laya-onnx sidecar** (the CPU neural
+backend). The Node service runs the pure-TS decision engine out of the box, so it works
+even before any model weights or provider keys are configured.
+
+Everything below is fully supported and nothing is gated behind a hosted plan. If you'd
+rather not run the containers yourself, [Scribase](https://scribase.com) — the team
+behind this project — hosts the same engine as **Scribase Decisions**:
+[scribase.com/decisions](https://scribase.com/decisions).
 
 ---
 

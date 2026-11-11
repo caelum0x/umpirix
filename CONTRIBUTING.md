@@ -57,5 +57,9 @@ reproducible run, never estimates.
 
 Unless you state otherwise, contributions to Apache-2.0 parts of the repository are
 licensed under Apache-2.0, and contributions to the MIT-licensed directories (`sdk/js`,
-`sdk/python`, `adapters/python`, `skills`) under MIT, as described in section 5 of the
-Apache License. See [NOTICE](./NOTICE).
+`sdk/python`, `adapters/python`, `skills`, `sdk/scribase-decisions`) under MIT, as
+described in section 5 of the Apache License. See [NOTICE](./NOTICE).
+
+## Governance
+
+Decisions about this project are made as described in [GOVERNANCE.md](./GOVERNANCE.md).

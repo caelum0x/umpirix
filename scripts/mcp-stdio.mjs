@@ -22,7 +22,7 @@ export function mcpEndpoint(baseUrl) {
 }
 
 function log(message) {
-  process.stderr.write(`[openjev mcp] ${message}\n`);
+  process.stderr.write(`[umpirix mcp] ${message}\n`);
 }
 
 /** The id of a JSON-RPC request, or undefined for a notification or unparseable input. */

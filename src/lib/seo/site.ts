@@ -165,7 +165,7 @@ export function itemListLd(
 }
 
 /**
- * Minimal per-page head: a distinct browser-tab title ("<title> · OpenJev")
+ * Minimal per-page head: a distinct browser-tab title ("<title> · Umpirix")
  * plus an optional meta description. Used by console and hub pages that do
  * not need the full OpenGraph / JSON-LD treatment of the SEO routes.
  */

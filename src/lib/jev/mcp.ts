@@ -20,7 +20,7 @@
 import { JevValidationError } from "./validate.ts";
 import type { Answer, Question, SystemOneRequest, SystemOneResponse } from "./types.ts";
 
-export const MCP_SERVER_NAME = "openjev";
+export const MCP_SERVER_NAME = "umpirix";
 export const MCP_SERVER_VERSION = "0.1.0";
 
 /** Protocol revisions this server answers, newest first. */
@@ -327,7 +327,7 @@ function initializeResult(params: unknown) {
   return {
     protocolVersion,
     capabilities: { tools: { listChanged: false } },
-    serverInfo: { name: MCP_SERVER_NAME, title: "OpenJev typed decisions", version: MCP_SERVER_VERSION },
+    serverInfo: { name: MCP_SERVER_NAME, title: "Umpirix typed decisions", version: MCP_SERVER_VERSION },
     instructions:
       "Typed decisions with probabilities. Use choice to pick one option, score to rate on a scale, noul for yes/no, and decide to ask several typed questions about the same text in one call. Branch on the returned probabilities in your own logic.",
   };

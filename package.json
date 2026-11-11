@@ -1,6 +1,7 @@
 {
   "name": "umpirix",
   "version": "0.1.0",
+  "description": "Umpirix — an open-source project by Scribase (scribase.com). Typed decisions instead of prompt-and-parse: a self-hostable service that turns text plus typed questions into calibrated choice/score/noul answers.",
   "private": true,
   "sideEffects": false,
   "type": "module",

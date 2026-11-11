@@ -2,6 +2,11 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/caelum0x/umpirix?style=social)](https://github.com/caelum0x/umpirix/stargazers)
 
+**Umpirix — an open-source project by [Scribase](https://scribase.com).** Self-hosting is
+fully supported and nothing here is gated; if you'd rather not run it yourself, Scribase
+also hosts it — see [scribase.com/decisions](https://scribase.com/decisions) and
+["Run it on Scribase"](#run-it-on-scribase) below.
+
 **Typed decisions instead of prompt-and-parse: an open-source, self-hostable service that
 turns text plus typed questions into calibrated `choice` / `score` / `noul` answers.**
 
@@ -439,6 +444,14 @@ docker compose up --build        # → http://localhost:3000
 
 See [SELF-HOSTING.md](./SELF-HOSTING.md) for the non-Docker Node server, Postgres, LLM
 escalation and every environment variable ([.env.example](./.env.example)).
+
+### Run it on Scribase
+
+Don't want to run `docker compose up` yourself? [Scribase](https://scribase.com), the
+team behind Umpirix, hosts the same engine as **Scribase Decisions**, next to Postgres,
+Auth, Storage and Email: [scribase.com/decisions](https://scribase.com/decisions). It is
+the same open-source code above, with no gated features — point an API key at it instead
+of running your own server, or keep self-hosting; both paths stay fully supported.
 
 ### Serving otsone-1 locally
 

@@ -1,7 +1,7 @@
 [project]
 name = "umpirix-adapters"
 version = "0.2.2"
-description = "Drop-in SystemOneAdapterClient for Umpirix (formerly OpenJev); backed by LLM APIs and wire-compatible with the /v1/systemone contract"
+description = "Umpirix — an open-source project by Scribase (scribase.com). Drop-in SystemOneAdapterClient for Umpirix (formerly OpenJev); backed by LLM APIs and wire-compatible with the /v1/systemone contract"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]

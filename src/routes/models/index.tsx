@@ -676,7 +676,7 @@ function ModelsPage() {
             Playground
           </Link>
           <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
-            OpenJev · Apache-2.0
+            Umpirix · Apache-2.0 · scribase.com
           </span>
         </footer>
       </div>

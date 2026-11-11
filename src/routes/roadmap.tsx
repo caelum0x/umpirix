@@ -71,7 +71,7 @@ function RoadmapPage() {
             What is built and what is next.
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            OpenJev is Apache-2.0. Items listed as shipped are in the
+            Umpirix is Apache-2.0. Items listed as shipped are in the
             current release. In-progress items are actively being built.
             Planned and considering items carry no delivery guarantee.
           </p>

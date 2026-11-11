@@ -1,7 +1,7 @@
 [project]
 name = "umpirix-client"
 version = "0.7.2"
-description = "Umpirix (formerly OpenJev): an open, wire-compatible Python SDK for the TypeSafe System One /v1 API (api.typesafe.ai or a self-hosted Umpirix endpoint). Distributed as 'umpirix-client' for consistency with the project's other scoped package names; the importable module is still 'openjev' for compatibility."
+description = "Umpirix — an open-source project by Scribase (scribase.com). Umpirix (formerly OpenJev): an open, wire-compatible Python SDK for the TypeSafe System One /v1 API (api.typesafe.ai or a self-hosted Umpirix endpoint). Distributed as 'umpirix-client' for consistency with the project's other scoped package names; the importable module is still 'openjev' for compatibility."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]

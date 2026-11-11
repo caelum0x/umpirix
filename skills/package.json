@@ -2,7 +2,7 @@
   "name": "openjev-skills",
   "version": "0.5.7",
   "private": true,
-  "description": "Agent skills for building with the OpenJev System One API (wire-compatible with TypeSafe System One v1).",
+  "description": "Umpirix — an open-source project by Scribase (scribase.com). Agent skills for building with the Umpirix System One API (wire-compatible with TypeSafe System One v1).",
   "license": "MIT",
   "homepage": "https://github.com/caelum0x/openjev/tree/main/skills",
   "repository": {
