@@ -93,6 +93,25 @@ Every response says which engine answered (`engine.kind` is `embedding` or `lexi
 Nothing is required to boot: no API key, no database (an in-memory PGlite is used unless
 you set `DATABASE_URL`), no model download.
 
+## MCP server
+
+Agents that speak the Model Context Protocol can call typed decisions as tools. The running
+server exposes `POST /v1/mcp` (stateless Streamable HTTP) with four tools: `choice`, `score`,
+`noul` and `decide` (several typed questions in one call). No API key is needed for a
+self-hosted server.
+
+```bash
+# Claude Code, HTTP
+claude mcp add --transport http openjev http://localhost:8080/v1/mcp
+
+# Claude Code, stdio (forwards to the server at OPENJEV_BASE_URL)
+claude mcp add openjev --env OPENJEV_BASE_URL=http://localhost:8080 -- node /path/to/openjev/scripts/cli.mjs mcp
+```
+
+For Cursor, add `{ "mcpServers": { "openjev": { "url": "http://localhost:8080/v1/mcp" } } }` to
+`.cursor/mcp.json`. Tool reference and a curl check: `/integrations/mcp` in the console
+(source: [`src/lib/content/integrations.ts`](./src/lib/content/integrations.ts)).
+
 ---
 
 ## The three model families
@@ -217,7 +236,7 @@ src/                 API server + web console (TanStack Start / Vite)
   lib/jev/           the typed-decision engine (TS), backends, validation, cookbooks
 engine/              native engine: C++ kernel, Rust HTTP server, Python binding, gold suite
 migrations/          SQL migrations (PGlite in-memory by default, Postgres optional)
-scripts/             CLI (`openjev serve`), Laya sidecar/download/distill helpers
+scripts/             CLI (`openjev serve`, `openjev mcp`), Laya sidecar/download/distill helpers
 otsone/              otsone model toolkit (Python): train / calibrate / export / serve
                      otsone-1 and run Laya on MLX or ONNX (formerly laya-mlx)
 sdk/js/              `@openjev/sdk` — full TypeScript SDK
@@ -363,8 +382,7 @@ The live roadmap is rendered at `/roadmap` (source:
   taken on PyPI) and a prebuilt Docker image.
 - Improve the default engine's accuracy on the public leaderboard, and add more public
   datasets.
-- Go client SDK, decision export (JSONL / CSV), OpenTelemetry trace export, MCP server
-  mode.
+- Go client SDK, decision export (JSONL / CSV), OpenTelemetry trace export.
 
 Suggestions are welcome as GitHub issues.
 

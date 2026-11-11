@@ -10,6 +10,9 @@
  *                   delegating to `scripts/laya-download.sh` (respects
  *                   LAYA_BACKEND / LAYA_MODEL / LAYA_DEST). All extra args and
  *                   env pass straight through.
+ *   mcp             Model Context Protocol server on stdio: forwards each
+ *                   JSON-RPC message to a running server's POST /v1/mcp
+ *                   (OPENJEV_BASE_URL, default http://localhost:3000).
  *
  * This file is wired as the package `bin`, so `npx openjev <cmd>` and the
  * Docker `CMD ["openjev", "serve"]` both resolve here.
@@ -27,6 +30,7 @@ const HELP = `openjev — self-host CLI
 Usage:
   openjev serve                 Start the built Node server (.output/server/index.mjs)
   openjev laya-download [args]  Download Laya weights (delegates to scripts/laya-download.sh)
+  openjev mcp                   MCP server on stdio, forwarding to a running server (OPENJEV_BASE_URL)
   openjev help                  Show this help
   openjev version               Show the package version
 
@@ -36,6 +40,8 @@ Environment (see .env.example for the complete list):
   LAYA_ENGINE_URL      URL of the laya-onnx / laya-mlx sidecar
   OPENJEV_ENGINE_URL  URL of the native C++/Rust decision engine
   DATABASE_URL         Postgres connection string (PGLite fallback if unset)
+  OPENJEV_BASE_URL     Server the mcp command forwards to (default http://localhost:3000)
+  OPENJEV_API_KEY      Optional key the mcp command sends as a Bearer token
 `;
 
 /** Run a child process, inheriting stdio, and mirror its exit code. */
@@ -99,6 +105,11 @@ switch (cmd) {
   case "laya-download":
     layaDownload(rest);
     break;
+  case "mcp": {
+    const { runMcpStdio } = await import("./mcp-stdio.mjs");
+    await runMcpStdio();
+    break;
+  }
   case "version":
   case "--version":
   case "-v":

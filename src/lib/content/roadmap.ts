@@ -46,6 +46,13 @@ export const ROADMAP_GROUPS: readonly RoadmapGroup[] = [
         tags: ["engine", "primitives"],
       },
       {
+        id: "mcp-server",
+        title: "MCP server mode",
+        description:
+          "Typed decisions over the Model Context Protocol: POST /v1/mcp (stateless Streamable HTTP) and `openjev mcp` (stdio) expose choice, score, noul and decide as tools, so an MCP-aware agent can call them without a custom skill file.",
+        tags: ["agents", "api"],
+      },
+      {
         id: "systemone-endpoint",
         title: "POST /api/v1/systemone",
         description:
@@ -225,13 +232,6 @@ export const ROADMAP_GROUPS: readonly RoadmapGroup[] = [
         description:
           "Emit spans for each decision call, including backend selection, question count, latency, and confidence. Lets you trace decision paths through a distributed system alongside your existing observability stack.",
         tags: ["platform"],
-      },
-      {
-        id: "mcp-server",
-        title: "MCP server mode",
-        description:
-          "Serve typed decisions over the Model Context Protocol so any MCP-aware agent can call choice(), score(), and noul() as native tools without a custom skill file.",
-        tags: ["agents", "api"],
       },
       {
         id: "hosted-jev",

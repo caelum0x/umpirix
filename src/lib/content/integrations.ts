@@ -1394,6 +1394,132 @@ serve(async (req: Request): Promise<Response> => {
     ],
     updated: UPDATED,
   },
+  // ── Agents ────────────────────────────────────────────────────────────────
+  {
+    slug: "mcp",
+    title: "OpenJev MCP server: typed decisions as tools for Claude Code and Cursor",
+    navLabel: "MCP",
+    kind: "js-ts",
+    category: "Model Context Protocol",
+    description:
+      "Give an MCP-aware agent four typed-decision tools (choice, score, noul, decide) from your own OpenJev server, over HTTP or stdio, with no API key.",
+    keywords: [
+      "mcp classification server",
+      "mcp typed decision tools",
+      "claude code mcp classifier",
+      "cursor mcp classification",
+      "openjev mcp",
+    ],
+    intro:
+      "An agent that needs to route, label or gate something usually asks its own model and parses the reply. With the OpenJev MCP server it calls a tool instead and gets a typed answer with a probability for every option. The server is part of OpenJev: POST /v1/mcp speaks the Model Context Protocol over stateless Streamable HTTP, and `openjev mcp` is a stdio bridge to the same endpoint for clients that launch a local command.",
+    takeaways: [
+      "Four tools: choice (pick one option), score (rate on a scale), noul (yes/no with a probability), decide (several typed questions in one call).",
+      "Tool calls run through the same path as POST /v1/systemone, so answers, validation and limits are identical.",
+      "A self-hosted server needs no API key. Set OPENJEV_API_KEY only if your server issues keys.",
+      "Bad arguments come back as a tool error the agent can read and correct, not a transport failure.",
+    ],
+    sections: [
+      {
+        heading: "Start the server",
+        body: "The MCP endpoint is served by the normal OpenJev server. Start it any way you like; the examples below use the dev server on port 8080.",
+        code: {
+          lang: "bash",
+          code: `git clone https://github.com/caelum0x/openjev && cd openjev
+npm install
+npm run dev            # http://localhost:8080, MCP at /v1/mcp`,
+        },
+      },
+      {
+        heading: "Claude Code",
+        body: "Add the HTTP endpoint directly, or use the stdio command if you prefer a local process. Run one of these from your project.",
+        code: {
+          lang: "bash",
+          code: `# HTTP
+claude mcp add --transport http openjev http://localhost:8080/v1/mcp
+
+# stdio (path to your OpenJev clone)
+claude mcp add openjev --env OPENJEV_BASE_URL=http://localhost:8080 -- node /path/to/openjev/scripts/cli.mjs mcp`,
+        },
+      },
+      {
+        heading: "Cursor",
+        body: "Put one of these in `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json` for every project).",
+        code: {
+          lang: "json",
+          code: `{
+  "mcpServers": {
+    "openjev": { "url": "http://localhost:8080/v1/mcp" }
+  }
+}
+
+{
+  "mcpServers": {
+    "openjev": {
+      "command": "node",
+      "args": ["/path/to/openjev/scripts/cli.mjs", "mcp"],
+      "env": { "OPENJEV_BASE_URL": "http://localhost:8080" }
+    }
+  }
+}`,
+        },
+      },
+      {
+        heading: "The four tools",
+        bullets: [
+          "choice: `text`, `question`, `options` (an array of names, or an object of name to description). Returns `choice`, `confidence`, `probabilities`.",
+          "score: `text`, `question`, `levels` (labels from lowest to highest). Returns `score` (0 is the first level), the closest `level`, `confidence`, `probabilities`.",
+          "noul: `text`, `question`. Returns `probability` (that the answer is yes) and `answer` (yes or no at 0.5).",
+          "decide: `text`, `questions` (name to `{ type, instructions, criteria }`). Returns one typed answer per name.",
+          "Every tool accepts an optional `model`, and every result says which `model` and `engine` answered and carries an `out_of_scope` score.",
+        ],
+      },
+      {
+        heading: "Try it with curl",
+        body: "The endpoint is plain JSON-RPC over POST, so you can check it without an MCP client.",
+        code: {
+          lang: "bash",
+          code: `curl -s localhost:8080/v1/mcp -H 'content-type: application/json' -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": { "name": "choice", "arguments": {
+    "text": "The app crashes every time I open the camera screen",
+    "question": "Which team should handle this?",
+    "options": { "billing": "payments, refunds", "technical": "bugs, crashes", "sales": "pricing" }
+  } }
+}'`,
+        },
+      },
+      {
+        heading: "Gotchas",
+        bullets: [
+          "The HTTP transport is stateless: no session id, no server-initiated stream. GET /v1/mcp answers 405.",
+          "`openjev mcp` does not run the engine itself. It forwards to OPENJEV_BASE_URL (default http://localhost:3000), so the server must be running.",
+          "Without the gte-small model (`npm run embed-download`) the lexical engine answers. The `engine` field in each result tells you which one ran.",
+          "On a hosted deployment, callers without a key share the public rate limits, one unit per tool call.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does the MCP server need an API key?",
+        a: "No. A self-hosted OpenJev server answers without one. If your server issues `ots_live_` keys, send one as a Bearer token: an Authorization header on the HTTP transport, or OPENJEV_API_KEY for `openjev mcp`.",
+      },
+      {
+        q: "Which MCP protocol versions does it answer?",
+        a: "2025-06-18, 2025-03-26 and 2024-11-05. The server replies with the version the client asked for when it is one of these, otherwise with 2025-06-18.",
+      },
+      {
+        q: "Is a tool call the same as calling the HTTP API?",
+        a: "Yes. Each tool builds a System One request and runs it through the same code path as POST /v1/systemone, including validation, out-of-scope scoring and usage attribution.",
+      },
+    ],
+    related: [
+      { kind: "doc", slug: "api-reference", label: "API reference" },
+      { kind: "doc", slug: "skill", label: "The agent skill" },
+      { kind: "doc", slug: "self-hosting", label: "Self-hosting the engine" },
+      { kind: "guide", slug: "typed-llm-decisions", label: "What a typed decision is" },
+    ],
+    updated: "2026-11-11",
+  },
   ...PACKAGE_INTEGRATIONS,
 ];
 

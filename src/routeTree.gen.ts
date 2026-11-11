@@ -90,6 +90,7 @@ import { Route as ApiV1HealthRouteImport } from './routes/api/v1/health'
 import { Route as ApiV1KeysRouteImport } from './routes/api/v1/keys'
 import { Route as ApiV1LogsRouteImport } from './routes/api/v1/logs'
 import { Route as ApiV1LoopRouteImport } from './routes/api/v1/loop'
+import { Route as ApiV1McpRouteImport } from './routes/api/v1/mcp'
 import { Route as ApiV1ModelsRouteImport } from './routes/api/v1/models'
 import { Route as ApiV1ProjectsRouteImport } from './routes/api/v1/projects'
 import { Route as ApiV1ShadowRouteImport } from './routes/api/v1/shadow'
@@ -514,6 +515,11 @@ const ApiV1LoopRoute = ApiV1LoopRouteImport.update({
   path: '/api/v1/loop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1McpRoute = ApiV1McpRouteImport.update({
+  id: '/api/v1/mcp',
+  path: '/api/v1/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1ModelsRoute = ApiV1ModelsRouteImport.update({
   id: '/api/v1/models',
   path: '/api/v1/models',
@@ -685,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/keys': typeof ApiV1KeysRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/loop': typeof ApiV1LoopRoute
+  '/api/v1/mcp': typeof ApiV1McpRoute
   '/api/v1/models': typeof ApiV1ModelsRoute
   '/api/v1/projects': typeof ApiV1ProjectsRoute
   '/api/v1/shadow': typeof ApiV1ShadowRoute
@@ -784,6 +791,7 @@ export interface FileRoutesByTo {
   '/api/v1/keys': typeof ApiV1KeysRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/loop': typeof ApiV1LoopRoute
+  '/api/v1/mcp': typeof ApiV1McpRoute
   '/api/v1/models': typeof ApiV1ModelsRoute
   '/api/v1/projects': typeof ApiV1ProjectsRoute
   '/api/v1/shadow': typeof ApiV1ShadowRoute
@@ -885,6 +893,7 @@ export interface FileRoutesById {
   '/api/v1/keys': typeof ApiV1KeysRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/loop': typeof ApiV1LoopRoute
+  '/api/v1/mcp': typeof ApiV1McpRoute
   '/api/v1/models': typeof ApiV1ModelsRoute
   '/api/v1/projects': typeof ApiV1ProjectsRoute
   '/api/v1/shadow': typeof ApiV1ShadowRoute
@@ -987,6 +996,7 @@ export interface FileRouteTypes {
     | '/api/v1/keys'
     | '/api/v1/logs'
     | '/api/v1/loop'
+    | '/api/v1/mcp'
     | '/api/v1/models'
     | '/api/v1/projects'
     | '/api/v1/shadow'
@@ -1086,6 +1096,7 @@ export interface FileRouteTypes {
     | '/api/v1/keys'
     | '/api/v1/logs'
     | '/api/v1/loop'
+    | '/api/v1/mcp'
     | '/api/v1/models'
     | '/api/v1/projects'
     | '/api/v1/shadow'
@@ -1186,6 +1197,7 @@ export interface FileRouteTypes {
     | '/api/v1/keys'
     | '/api/v1/logs'
     | '/api/v1/loop'
+    | '/api/v1/mcp'
     | '/api/v1/models'
     | '/api/v1/projects'
     | '/api/v1/shadow'
@@ -1285,6 +1297,7 @@ export interface RootRouteChildren {
   ApiV1KeysRoute: typeof ApiV1KeysRoute
   ApiV1LogsRoute: typeof ApiV1LogsRoute
   ApiV1LoopRoute: typeof ApiV1LoopRoute
+  ApiV1McpRoute: typeof ApiV1McpRoute
   ApiV1ModelsRoute: typeof ApiV1ModelsRoute
   ApiV1ProjectsRoute: typeof ApiV1ProjectsRoute
   ApiV1ShadowRoute: typeof ApiV1ShadowRoute
@@ -1873,6 +1886,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1LoopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/mcp': {
+      id: '/api/v1/mcp'
+      path: '/api/v1/mcp'
+      fullPath: '/api/v1/mcp'
+      preLoaderRoute: typeof ApiV1McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/models': {
       id: '/api/v1/models'
       path: '/api/v1/models'
@@ -2101,6 +2121,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1KeysRoute: ApiV1KeysRoute,
   ApiV1LogsRoute: ApiV1LogsRoute,
   ApiV1LoopRoute: ApiV1LoopRoute,
+  ApiV1McpRoute: ApiV1McpRoute,
   ApiV1ModelsRoute: ApiV1ModelsRoute,
   ApiV1ProjectsRoute: ApiV1ProjectsRoute,
   ApiV1ShadowRoute: ApiV1ShadowRoute,
