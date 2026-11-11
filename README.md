@@ -106,6 +106,10 @@ small in-repo gold suite, which the lexical engine was tuned on, the lexical eng
 ahead (85.6% vs 82.5% accuracy; 94.7% vs 61.3% of off-topic probe pairs flagged); treat
 the gold suite as a regression check, not a benchmark.
 
+See [`docs/COMPARISON.md`](./docs/COMPARISON.md) for how these numbers, and our otsone
+checkpoints, stack up against TypeSafe Jev, the open-source Kev model and the OpenAI
+Decisions API — with sources, and the gaps honestly flagged.
+
 ---
 
 ## The trust layer
@@ -189,7 +193,7 @@ sdk/js-lite/         `@openjev/lite` — zero-dependency client + decision modul
 sdk/python/          Python SDK (import `openjev`)
 adapters/python/     `openjev-adapters` (import `openjev_adapters`) — run the same API on top of OpenAI/Anthropic/...
 skills/              agent skills (Claude Code, Codex, ...) for building with typed decisions
-examples/            runnable examples
+examples/            runnable examples (see examples/README.md)
 docs/                weights provenance, screenshots
 ```
 
@@ -215,6 +219,15 @@ pending owner npm/PyPI account auth, so install from a clone until then:
 Do not `pip install openjev` from PyPI: that name belongs to an unrelated project. Once
 published, install the Python SDK with `pip install openjev-client` (the importable module
 stays `openjev`).
+
+---
+
+## Examples
+
+Two runnable, zero-dependency scripts in [`examples/`](./examples) — rank ad-copy hooks
+(Node.js) or triage support tickets (Python) by batching Choice + Score + Noul per item
+and applying a policy in code over the returned probabilities. See
+[`examples/README.md`](./examples/README.md).
 
 ---
 
