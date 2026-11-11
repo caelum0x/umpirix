@@ -74,15 +74,13 @@ def route(ticket_id: str, result) -> Routed:
 
 def main() -> None:
     base_url = os.environ.get("OPENJEV_BASE_URL", "http://localhost:8080")
-    # The SDK always requires a non-empty api_key argument, even though a
-    # self-hosted server with no OPENJEV_API_KEYS configured accepts any
-    # value (unknown keys pass through, see src/routes/api/v1/systemone.ts).
-    # Set OPENJEV_API_KEY for a server that does enforce keys.
-    api_key = os.environ.get("OPENJEV_API_KEY", "local-dev")
+    # No api_key argument: the SDK reads OPENJEV_API_KEY when it is set and
+    # sends no Authorization header when it is not (openjev-client 0.7.2+),
+    # which is what a self-hosted server without keys expects.
     questions = questions_for()
     rows: list[Routed] = []
 
-    with TypeSafeClient(base_url=base_url, api_key=api_key) as client:
+    with TypeSafeClient(base_url=base_url) as client:
         for ticket in TICKETS:
             result = client.system_one(ticket["text"], questions, model="system-one")
             rows.append(route(ticket["id"], result))

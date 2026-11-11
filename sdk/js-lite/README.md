@@ -1,4 +1,4 @@
-# @caelum/typesafe
+# @openjev/lite
 
 A reusable [TypeSafe](https://docs.typesafe.ai) (System One / **Jev**) intelligence
 layer. Typed judgments as programming primitives: your code owns the workflow and
@@ -29,11 +29,10 @@ cd openjev/sdk/js-lite && npm install && npm run build
 npm install /path/to/openjev/sdk/js-lite
 ```
 
-The package name is `@openjev/lite`; `@caelum/typesafe` below is its legacy import name,
-kept for compatibility.
+Import it by its package name, `@openjev/lite`:
 
 ```ts
-import { TypeSafeClient, noul, choice, score, decideNoul } from '@caelum/typesafe';
+import { TypeSafeClient, noul, choice, score, decideNoul } from '@openjev/lite';
 ```
 
 ---
@@ -41,7 +40,7 @@ import { TypeSafeClient, noul, choice, score, decideNoul } from '@caelum/typesaf
 ## Quickstart
 
 ```ts
-import { TypeSafeClient, noul, choice, score, decide } from '@caelum/typesafe';
+import { TypeSafeClient, noul, choice, score, decide } from '@openjev/lite';
 
 // No key needed for a self-hosted server on http://localhost:8080 (the default).
 // Set OPENJEV_API_KEY (or TYPESAFE_API_KEY) only if your server issues keys.
@@ -116,7 +115,7 @@ Ask one narrow, coherent judgment per question. The meaning must live entirely i
 the model. Always include a no-match option when nothing may fit.
 
 ```ts
-import { noul, choice, score } from '@caelum/typesafe';
+import { noul, choice, score } from '@openjev/lite';
 
 // noul — probability of "yes" (0..1). ~0.5 means genuinely uncertain, not "medium".
 noul('Is this message spam?');
@@ -136,7 +135,7 @@ Builders validate eagerly and throw `PrimitiveError` on structural mistakes (a
 **Reading answers.** Every answer carries its `type`; use the guards and helpers:
 
 ```ts
-import { isChoice, isScore, noulConf, isHighConfidence, choiceOrElse } from '@caelum/typesafe';
+import { isChoice, isScore, noulConf, isHighConfidence, choiceOrElse } from '@openjev/lite';
 
 if (isScore(a)) a.score;              // probability-weighted position
 if (isChoice(a)) a.confidence;        // distribution concentration (NOT correctness)
@@ -158,7 +157,7 @@ question and apply them in code so a weight change never re-runs inference.
 - Require high confidence **before** anything irreversible.
 
 ```ts
-import { decideNoul, decideChoice, decideScore } from '@caelum/typesafe';
+import { decideNoul, decideChoice, decideScore } from '@openjev/lite';
 
 decideNoul(a, { yes: 0.9, no: 0.1 }); // -> { outcome: 'yes' | 'no' | 'escalate', decided, strength, reason }
 decideChoice(a, { minConfidence: 0.85 });
@@ -176,7 +175,7 @@ weights.
 extract the questions and resolve the answers from the same object:
 
 ```ts
-import { buildQuestions, decideWithSpec, validateSpec, type DecisionSpec } from '@caelum/typesafe';
+import { buildQuestions, decideWithSpec, validateSpec, type DecisionSpec } from '@openjev/lite';
 
 type Moderation = { isSpam: boolean; severity: 'low' | 'high' };
 const spec: DecisionSpec<Moderation> = {
@@ -252,7 +251,7 @@ parsed `body`. Transport failures become `TimeoutError`, `ConnectionError`
 | `AbortError`          | caller cancelled via an `AbortSignal`            |
 
 ```ts
-import { TypeSafeClient, RateLimitError, ValidationError, TypeSafeError } from '@caelum/typesafe';
+import { TypeSafeClient, RateLimitError, ValidationError, TypeSafeError } from '@openjev/lite';
 
 try {
   await client.systemOne({ state, questions });
@@ -286,18 +285,18 @@ so you import only what you use.
 
 | Subpath                          | Focus                                                                 |
 | -------------------------------- | --------------------------------------------------------------------- |
-| `@caelum/typesafe/flowblast`     | Anti-cheat triage: which scores need a sim replay, seed retraction    |
-| `@caelum/typesafe/aegis`         | RLS policy safety, migration risk, agent-action gate, schema exposure |
-| `@caelum/typesafe/meta-ads`      | Score & rank ad creatives, content ideas, competitor audits (`/ads`)  |
-| `@caelum/typesafe/support-triage`| Urgency / category / sentiment / routing for support tickets          |
-| `@caelum/typesafe/content-moderation` | UGC moderation: allow / flag / remove / escalate                 |
-| `@caelum/typesafe/rag-answer-grader`  | Grade RAG answers for faithfulness, relevance, completeness      |
+| `@openjev/lite/flowblast`     | Anti-cheat triage: which scores need a sim replay, seed retraction    |
+| `@openjev/lite/aegis`         | RLS policy safety, migration risk, agent-action gate, schema exposure |
+| `@openjev/lite/meta-ads`      | Score & rank ad creatives, content ideas, competitor audits (`/ads`)  |
+| `@openjev/lite/support-triage`| Urgency / category / sentiment / routing for support tickets          |
+| `@openjev/lite/content-moderation` | UGC moderation: allow / flag / remove / escalate                 |
+| `@openjev/lite/rag-answer-grader`  | Grade RAG answers for faithfulness, relevance, completeness      |
 
 ```ts
-import { triageDailyScore } from '@caelum/typesafe/flowblast';
-import { judgePolicy } from '@caelum/typesafe/aegis';
-import { scoreAdCreative, rankAds } from '@caelum/typesafe/meta-ads';
-import { triageTicket } from '@caelum/typesafe/support-triage';
+import { triageDailyScore } from '@openjev/lite/flowblast';
+import { judgePolicy } from '@openjev/lite/aegis';
+import { scoreAdCreative, rankAds } from '@openjev/lite/meta-ads';
+import { triageTicket } from '@openjev/lite/support-triage';
 
 const verdict = await judgePolicy(client, {
   table: 'profiles', schema: 'public', command: 'select',

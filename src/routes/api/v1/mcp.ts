@@ -11,6 +11,7 @@ import {
   isToolCall,
   MCP_SERVER_NAME,
   MCP_TOOLS,
+  mcpParseError,
   type JsonRpcResponse,
   type McpExecute,
 } from "@/lib/jev/mcp";
@@ -38,7 +39,18 @@ async function handleMcp(request: Request): Promise<Response> {
     maxBodyBytes: DEFAULT_PUBLIC_MAX_BODY_BYTES,
     costOf: (body) => (Array.isArray(body) ? body : [body]).filter(isToolCall).length,
   });
-  if (!guard.ok) return guard.response;
+  if (!guard.ok) {
+    // A body that is not JSON is a JSON-RPC parse error; other refusals
+    // (rate limit, body cap, unsupported encoding) keep their own response.
+    if (guard.response.status !== 400) return guard.response;
+    const refused = (await guard.response.json().catch(() => null)) as {
+      error?: { message?: string };
+    } | null;
+    return Response.json(
+      mcpParseError(`Parse error: ${refused?.error?.message ?? "request body must be JSON."}`),
+      { status: 400 },
+    );
+  }
 
   const batch = Array.isArray(guard.body);
   const messages: unknown[] = batch ? (guard.body as unknown[]) : [guard.body];
