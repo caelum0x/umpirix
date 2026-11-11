@@ -8,12 +8,12 @@ abstained ("I don't know") or was escalated to an LLM by the `auto` cascade.
 Nothing here generates text. Decisions are answered by an OpenJev server, either your own
 (Apache-2.0, self-hosted) or the hosted endpoint.
 
-> Not published to npm yet: build `sdk/js` and `sdk/ai-sdk` from a clone of this
-> repository and install them by path (`npm install /path/to/openjev/sdk/ai-sdk`).
-> The published form will be:
+> Not published to npm yet (neither `@umpirix/ai-sdk` nor the older `@openjev/ai-sdk`
+> resolve): build `sdk/js` and `sdk/ai-sdk` from a clone of this repository and install
+> them by path (`npm install /path/to/umpirix/sdk/ai-sdk`). The published form will be:
 
 ```bash
-npm install @openjev/ai-sdk @openjev/sdk ai
+npm install @umpirix/ai-sdk @umpirix/sdk ai
 export OPENJEV_BASE_URL=http://localhost:8080   # your OpenJev server
 export OPENJEV_API_KEY=...                      # a key from its /keys page
 ```

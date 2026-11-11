@@ -10,11 +10,12 @@ This toolkit **also runs the Laya models** (Convai Innovations, Apache-2.0) nati
 
 ## Quick start
 
-`otsone` is not published to PyPI yet; install it from a clone of this repository:
+`otsone` is live on PyPI (`pip install otsone`, 0.3.0); to work from source instead,
+install from a clone of this repository:
 
 ```bash
-git clone https://github.com/caelum0x/openjev
-pip install ./openjev/otsone      # or, inside otsone/: uv sync
+git clone https://github.com/caelum0x/umpirix
+pip install ./umpirix/otsone      # or, inside otsone/: uv sync
 ```
 
 The primary command-line tools are `otsone` and `otsone-serve`. `laya-mlx` and `laya-serve` remain as backward-compatible aliases.

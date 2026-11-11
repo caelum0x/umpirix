@@ -20,16 +20,19 @@ kept identical so existing TypeSafe code is drop-in compatible.
 
 Install the SDK:
 
-> Not yet published to PyPI (pending owner account auth). The plain PyPI name `openjev`
-> belongs to an unrelated project — verified `openjev-sdk` and `pyjev` are taken too — so
-> this package is distributed as **`openjev-client`** (the importable module stays
-> `openjev`). Once published: `pip install openjev-client`. Until then, install from a
-> clone:
+```
+pip install openjev-client
+# or: uv add openjev-client
+```
+
+> Live on PyPI as **`openjev-client`** (the importable module is `openjev`). The project
+> was renamed to Umpirix; the `umpirix-client` package name is publishing soon and
+> `openjev-client` will keep installing. The plain PyPI name `openjev` belongs to an
+> unrelated project — do not install it. To work from source instead:
 
 ```
-git clone https://github.com/caelum0x/openjev
-pip install ./openjev/sdk/python
-# or: uv add ./openjev/sdk/python
+git clone https://github.com/caelum0x/umpirix
+pip install ./umpirix/sdk/python
 ```
 
 No API key is needed for a self-hosted server: the client talks to `http://localhost:8080`

@@ -20,8 +20,10 @@ System One decisions entirely against your own models.
 
 The provider SDKs are optional extras — install the one(s) you use:
 
-> Not published to PyPI yet. Install from a clone of this repository, e.g.
-> `pip install './openjev/adapters/python[openai]'`. The published form will be:
+> Live on PyPI as `openjev-adapters` (importable module `openjev_adapters`). The project
+> was renamed to Umpirix; the `umpirix-adapters` package name is publishing soon and
+> `openjev-adapters` will keep installing. To work from source instead:
+> `pip install './umpirix/adapters/python[openai]'`.
 
 ```bash
 pip install 'openjev-adapters[openai]'      # OpenAI-compatible providers

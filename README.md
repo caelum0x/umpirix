@@ -23,11 +23,13 @@ subdirectories derived from TypeSafe AI's MIT SDKs keep their MIT licenses; see
 [Licensing](#licensing)).
 
 > **Status.** Umpirix (formerly OpenJev — see [Renamed from OpenJev](#renamed-from-openjev))
-> is self-host only. There is no official hosted Umpirix service, and the SDK packages are
-> not yet published to npm or PyPI: install them from this repository (see [SDKs](#sdks)).
-> The `openjev.com` domain and the plain `openjev` PyPI name belong to unrelated projects;
-> the plain `umpirix` PyPI/npm names were unclaimed as of 2026-11-11, so packages publish
-> as `umpirix-client` / `@umpirix/sdk` etc. for consistency with the existing names.
+> is self-host only; there is no official hosted Umpirix service. The Python packages are
+> live on PyPI under their **OpenJev-era names** — `pip install openjev-client otsone openjev-adapters`
+> works today (the project was renamed to Umpirix; the `umpirix-*` package names are
+> publishing soon and the `openjev-*` names will keep installing). The JavaScript SDKs
+> are not on npm yet (neither `@umpirix/*` nor `@openjev/*` resolve): install them from
+> this repository (see [SDKs](#sdks)). The `openjev.com` domain and the plain `openjev`
+> PyPI name belong to unrelated projects — do not `pip install openjev`.
 
 ## Already use the TypeSafe SDK? Change one line
 
@@ -387,11 +389,11 @@ migrations/          SQL migrations (PGlite in-memory by default, Postgres optio
 scripts/             CLI (`umpirix serve`, `umpirix mcp`, `umpirix classify`; `openjev`/`opentypesafe` still work), Laya sidecar/download/distill helpers
 otsone/              otsone model toolkit (Python): train / calibrate / export / serve
                      otsone-1 and run Laya on MLX or ONNX (formerly laya-mlx)
-sdk/js/              `@umpirix/sdk` (formerly `@openjev/sdk`) — full TypeScript SDK
-sdk/ai-sdk/          `@umpirix/ai-sdk` (formerly `@openjev/ai-sdk`) — Vercel AI SDK integration
-sdk/js-lite/         `@umpirix/lite` (formerly `@openjev/lite`) — zero-dependency client + decision modules
-sdk/python/          Python SDK (import `openjev`; distributed as `umpirix-client`)
-adapters/python/     `umpirix-adapters` (formerly `openjev-adapters`; import `openjev_adapters`) — run the same API on top of OpenAI/Anthropic/...
+sdk/js/              `@umpirix/sdk` (formerly `@openjev/sdk`; not on npm yet) — full TypeScript SDK
+sdk/ai-sdk/          `@umpirix/ai-sdk` (formerly `@openjev/ai-sdk`; not on npm yet) — Vercel AI SDK integration
+sdk/js-lite/         `@umpirix/lite` (formerly `@openjev/lite`; not on npm yet) — zero-dependency client + decision modules
+sdk/python/          Python SDK (import `openjev`; on PyPI as `openjev-client`, `umpirix-client` coming)
+adapters/python/     Python provider adapters (import `openjev_adapters`; on PyPI as `openjev-adapters`, `umpirix-adapters` coming) — run the same API on top of OpenAI/Anthropic/...
 skills/              agent skills (Claude Code, Codex, ...) for building with typed decisions
 examples/            runnable examples (see examples/README.md)
 docs/                weights provenance, screenshots
@@ -402,25 +404,34 @@ docs/                weights provenance, screenshots
 ## SDKs
 
 The HTTP API is the primary interface; any language can call it. The SDKs below live in
-this repository and are named for **Umpirix** (renamed from OpenJev on 2026-11-11 — see
-[Renamed from OpenJev](#renamed-from-openjev)). Registry names were verified free as of
-2026-11-11 (`@umpirix/sdk`, `@umpirix/lite` and `@umpirix/ai-sdk` are unclaimed on npm; the
-plain `umpirix` PyPI name is also unclaimed, but packages still publish under the
-`umpirix-*` form below for consistency with the project's existing naming) — publish to the
-real registries is pending owner npm/PyPI account auth, so install from a clone until then:
+this repository. The project was renamed from OpenJev to Umpirix on 2026-11-11 (see
+[Renamed from OpenJev](#renamed-from-openjev)); the new `umpirix-*` / `@umpirix/*` package
+names are publishing soon. **What resolves today (verified against pypi.org and
+registry.npmjs.org on 2026-11-12):**
 
-| SDK | Directory | Install from source | Registry name (pending publish) |
-|-----|-----------|---------------------|----------------------------------|
-| TypeScript (full) | [`sdk/js`](./sdk/js) | `cd sdk/js && npm install && npm run build`, then `npm install /path/to/umpirix/sdk/js` | `@umpirix/sdk` |
-| TypeScript (zero-dependency) | [`sdk/js-lite`](./sdk/js-lite) | `cd sdk/js-lite && npm install && npm run build`, then install by path | `@umpirix/lite` |
-| Vercel AI SDK integration | [`sdk/ai-sdk`](./sdk/ai-sdk) | build `sdk/js` first, then as above | (bundled with `@umpirix/sdk`) |
-| Python | [`sdk/python`](./sdk/python) | `pip install ./sdk/python` | `umpirix-client` |
-| Python provider adapters | [`adapters/python`](./adapters/python) | `pip install './adapters/python[openai]'` | (bundled with `umpirix-client`) |
+```bash
+# Python — live on PyPI under the OpenJev-era names
+pip install openjev-client otsone openjev-adapters
+python -c "import openjev, openjev_adapters; print(openjev.__name__)"
 
-Do not `pip install openjev` or `pip install umpirix` from PyPI: `openjev` belongs to an
-unrelated project, and the plain `umpirix` name is unclaimed but unused — this project
-publishes under `umpirix-client`. Once published, install the Python SDK with
-`pip install umpirix-client` (the importable module stays `openjev` for compatibility).
+# JavaScript — not on npm yet; install from source
+git clone https://github.com/caelum0x/umpirix
+cd umpirix/sdk/js && npm install && npm run build
+npm install /path/to/umpirix/sdk/js       # from your own project
+```
+
+| SDK | Directory | Install today | Registry name |
+|-----|-----------|---------------|---------------|
+| Python client | [`sdk/python`](./sdk/python) | `pip install openjev-client` | PyPI `openjev-client` (live, 0.7.1) → `umpirix-client` (soon) |
+| Python provider adapters | [`adapters/python`](./adapters/python) | `pip install 'openjev-adapters[openai]'` | PyPI `openjev-adapters` (live, 0.2.2) → `umpirix-adapters` (soon) |
+| otsone model toolkit | [`otsone`](./otsone) | `pip install otsone` | PyPI `otsone` (live, 0.3.0) |
+| TypeScript (full) | [`sdk/js`](./sdk/js) | `cd sdk/js && npm install && npm run build`, then `npm install /path/to/umpirix/sdk/js` | `@umpirix/sdk` (not on npm yet) |
+| TypeScript (zero-dependency) | [`sdk/js-lite`](./sdk/js-lite) | `cd sdk/js-lite && npm install && npm run build`, then install by path | `@umpirix/lite` (not on npm yet) |
+| Vercel AI SDK integration | [`sdk/ai-sdk`](./sdk/ai-sdk) | build `sdk/js` first, then as above | `@umpirix/ai-sdk` (not on npm yet) |
+
+The importable Python modules stay `openjev` and `openjev_adapters` across the rename, so
+code written against the `openjev-*` packages keeps working when `umpirix-*` ships. Do not
+`pip install openjev`: the plain `openjev` PyPI name belongs to an unrelated project.
 
 ---
 
@@ -495,11 +506,12 @@ TypeSafe System One API (see [Origins & licenses](#origins--licenses)).
 
 | Old | New | Compatibility |
 |-----|-----|---------------|
-| npm `@openjev/sdk` | `@umpirix/sdk` | same exports, same `OpenJevClient` / `TypeSafeClient` classes |
-| npm `@openjev/lite` | `@umpirix/lite` | same exports |
-| npm `@openjev/ai-sdk` | `@umpirix/ai-sdk` | same exports |
-| Python `openjev-client` (PyPI) | `umpirix-client` | importable module stays `openjev` |
-| Python `openjev-adapters` (PyPI) | `umpirix-adapters` | importable module stays `openjev_adapters` |
+| npm `@openjev/sdk` (never published) | `@umpirix/sdk` (not on npm yet) | same exports, same `OpenJevClient` / `TypeSafeClient` classes |
+| npm `@openjev/lite` (never published) | `@umpirix/lite` (not on npm yet) | same exports |
+| npm `@openjev/ai-sdk` (never published) | `@umpirix/ai-sdk` (not on npm yet) | same exports |
+| Python `openjev-client` (PyPI, **live** — install this today) | `umpirix-client` (soon) | importable module stays `openjev` |
+| Python `openjev-adapters` (PyPI, **live** — install this today) | `umpirix-adapters` (soon) | importable module stays `openjev_adapters` |
+| Python `otsone` (PyPI, **live**) | `otsone` (unchanged) | same package |
 | CLI `openjev` | `umpirix` | `openjev` and `opentypesafe` both still work and print a rename notice |
 | GitHub repo `caelum0x/openjev` | `caelum0x/umpirix` | old URL redirects |
 
@@ -562,9 +574,9 @@ See [NOTICE](./NOTICE) for attributions.
 The live roadmap is rendered at `/roadmap` (source:
 [`src/lib/content/roadmap.ts`](./src/lib/content/roadmap.ts)). Near-term priorities:
 
-- Publish the SDKs to npm (`@umpirix/*`) and PyPI (`umpirix-client`, `umpirix-adapters`;
-  the plain `openjev`/`umpirix` names are either taken or reserved, see [SDKs](#sdks)) and
-  a prebuilt Docker image.
+- Publish the JavaScript SDKs to npm (`@umpirix/*`) and the renamed Python packages to PyPI
+  (`umpirix-client`, `umpirix-adapters`; the `openjev-client` / `openjev-adapters` / `otsone`
+  packages are already live, see [SDKs](#sdks)), and a prebuilt Docker image.
 - Improve the default engine's accuracy on the public leaderboard, and add more public
   datasets.
 - Go client SDK, decision export (JSONL / CSV), OpenTelemetry trace export.
