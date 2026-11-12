@@ -3,11 +3,11 @@ import { AppShell } from "@/components/app-shell";
 import { CopyButton } from "@/components/copy-button";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { pageHead } from "@/lib/seo/site";
+import { DEV_SITE_URL, pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/self-hosting")({
   head: () =>
-    pageHead("Self-hosting", "Run OpenJev on your own infrastructure with Docker Compose."),
+    pageHead("Self-hosting", "Run Umpirix on your own infrastructure with Docker Compose."),
   component: SelfHostingPage,
 });
 
@@ -47,7 +47,10 @@ const DB = `DATABASE_URL=postgresql://openjev:openjev@db:5432/openjev`;
 const LLM = `LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...`;
 
-const NODE = `# 1. Install deps and build the standalone Node server
+const NODE = `# 0. Just trying it? The dev server is the fastest path (console + API on ${DEV_SITE_URL})
+npm install && npm run embed-download && npm run dev
+
+# 1. Production: install deps and build the standalone Node server
 npm ci
 NITRO_PRESET=node-server npm run build     # or: npm run build:node
 
@@ -148,10 +151,10 @@ function SelfHostingPage() {
             Self-hosting
           </p>
           <h1 className="text-3xl font-medium tracking-tight">
-            Run OpenJev yourself
+            Run Umpirix yourself
           </h1>
           <p className="text-sm leading-relaxed text-muted">
-            OpenJev self-hosts as two containers: the{" "}
+            Umpirix self-hosts as two containers: the{" "}
             <span className="font-mono text-fg">Node service</span> (the
             typed-decision API plus this console) and a{" "}
             <span className="font-mono text-fg">laya-onnx</span> sidecar (the CPU
@@ -186,10 +189,11 @@ function SelfHostingPage() {
           <CodeBlock code={QUICKSTART} label="shell" />
           <p className="text-sm leading-relaxed text-muted">
             Then open{" "}
-            <span className="font-mono text-fg">http://localhost:3000</span>. The
-            API is at{" "}
+            <span className="font-mono text-fg">http://localhost:3000</span> (the
+            Docker image listens on 3000; <span className="font-mono text-fg">npm run dev</span>{" "}
+            uses <span className="font-mono text-fg">{DEV_SITE_URL}</span>). The API is at{" "}
             <span className="font-mono text-fg">
-              POST http://localhost:3000/v1/systemone
+              POST http://localhost:3000/api/v1/systemone
             </span>{" "}
             and the playground / docs / keys / usage UI is at the same origin. Stop
             with <span className="font-mono text-fg">Ctrl-C</span>; tear down with{" "}
@@ -247,7 +251,7 @@ function SelfHostingPage() {
           </h2>
           <p className="text-sm leading-relaxed text-muted">
             The package ships an{" "}
-            <span className="font-mono text-fg">OpenJev</span> CLI with two
+            <span className="font-mono text-fg">Umpirix</span> CLI with two
             subcommands.{" "}
             <span className="font-mono text-fg">openjev serve</span> starts the
             built Node server on{" "}

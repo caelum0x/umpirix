@@ -111,7 +111,7 @@ function DashboardPage() {
           </p>
           <h1 className="text-2xl font-medium tracking-tight">Dashboard</h1>
           <p className="text-sm text-muted">
-            Live overview of your OpenJev API usage, keys, and decision activity.
+            Live overview of your Umpirix API usage, keys, and decision activity.
           </p>
         </header>
 

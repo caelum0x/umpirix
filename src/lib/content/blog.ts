@@ -49,9 +49,9 @@ export const POSTS: readonly BlogPost[] = [
   // ── 1 ────────────────────────────────────────────────────────────────────
   {
     slug: "introducing-openjev",
-    title: "Introducing OpenJev: typed decisions for LLMs",
+    title: "Introducing Umpirix: typed decisions for LLMs",
     excerpt:
-      "OpenJev is an open-source engine that returns Choice, Score, and Noul — calibrated typed decisions — instead of prose you have to parse. Here is why we built it and what the API looks like.",
+      "Umpirix is an open-source engine that returns Choice, Score, and Noul — calibrated typed decisions — instead of prose you have to parse. Here is why we built it and what the API looks like.",
     keywords: [
       "openjev",
       "typed llm decisions",
@@ -62,7 +62,7 @@ export const POSTS: readonly BlogPost[] = [
     date: "2026-01-14",
     readingMinutes: 7,
     intro:
-      "Every AI feature eventually needs a decision: is this spam, how severe is this incident, should we route this to a human? The default answer is a prose LLM call you parse with a regex and hope for the best. OpenJev replaces that pattern with three typed primitives — Choice, Score, and Noul — and a single HTTP endpoint that returns calibrated values your code can branch on without parsing.",
+      "Every AI feature eventually needs a decision: is this spam, how severe is this incident, should we route this to a human? The default answer is a prose LLM call you parse with a regex and hope for the best. Umpirix replaces that pattern with three typed primitives — Choice, Score, and Noul — and a single HTTP endpoint that returns calibrated values your code can branch on without parsing.",
     sections: [
       {
         heading: "The problem we are solving",
@@ -76,7 +76,7 @@ export const POSTS: readonly BlogPost[] = [
       },
       {
         heading: "The three primitives",
-        body: "OpenJev has exactly three answer types. Choice picks one label from a closed set you enumerate. Score returns one level on an ordered rubric. Noul returns a calibrated P(yes) for a single proposition. Every answer carries a full probability distribution and a calibrated confidence you can threshold. Nothing is generated: the engine ranks the closed set and returns the winner.",
+        body: "Umpirix has exactly three answer types. Choice picks one label from a closed set you enumerate. Score returns one level on an ordered rubric. Noul returns a calibrated P(yes) for a single proposition. Every answer carries a full probability distribution and a calibrated confidence you can threshold. Nothing is generated: the engine ranks the closed set and returns the winner.",
         code: {
           lang: "ts",
           code: `import { createClient, choice, score, noul } from "@caelum/typesafe";
@@ -108,7 +108,7 @@ if (answers.is_angry.noul > 0.7) softenTone();`,
       },
       {
         heading: "Open-source and wire-compatible",
-        body: "OpenJev is Apache 2.0 and wire-compatible with the upstream System One v1 API. If you outgrow self-hosting or want zero infrastructure, swap the base URL to the OpenJev Cloud endpoint. If you need data sovereignty, run the Docker image on your own hardware. The @caelum/typesafe SDK handles the protocol; your application code only sees typed answers.",
+        body: "Umpirix is Apache 2.0 and wire-compatible with the upstream System One v1 API. If you outgrow self-hosting or want zero infrastructure, swap the base URL to the Umpirix Cloud endpoint. If you need data sovereignty, run the Docker image on your own hardware. The @caelum/typesafe SDK handles the protocol; your application code only sees typed answers.",
         code: {
           lang: "bash",
           code: `# Self-host in one command:
@@ -121,8 +121,8 @@ export OPENJEV_BASE_URL=http://localhost:3000`,
     ],
     faq: [
       {
-        q: "Is OpenJev a drop-in replacement for JSON mode?",
-        a: "For decision fields — enums, ratings, booleans — yes. For extraction fields that pull open values from a document, keep your existing structured-output call. The two compose cleanly: extract with JSON mode, decide with OpenJev.",
+        q: "Is Umpirix a drop-in replacement for JSON mode?",
+        a: "For decision fields — enums, ratings, booleans — yes. For extraction fields that pull open values from a document, keep your existing structured-output call. The two compose cleanly: extract with JSON mode, decide with Umpirix.",
       },
       {
         q: "What does it cost to run self-hosted?",
@@ -191,7 +191,7 @@ const { category } = JSON.parse(res.choices[0].message.content!);
       },
       {
         heading: "A typed decision returns the full distribution",
-        body: "OpenJev returns not just the winning label but the full probability distribution over every option and a calibrated confidence. The runner-up and its mass are where ambiguity lives: a 0.52/0.48 split between refund and rebooking is a genuinely ambiguous ticket, not a confident refund. Surfacing both to a reviewer turns a hard classification into a fast confirmation — and that only works when you have the distribution.",
+        body: "Umpirix returns not just the winning label but the full probability distribution over every option and a calibrated confidence. The runner-up and its mass are where ambiguity lives: a 0.52/0.48 split between refund and rebooking is a genuinely ambiguous ticket, not a confident refund. Surfacing both to a reviewer turns a hard classification into a fast confirmation — and that only works when you have the distribution.",
         code: {
           lang: "ts",
           code: `import { choice } from "@caelum/typesafe";
@@ -337,7 +337,7 @@ async function classifyAndAct(ticket: string) {
     title:
       "Benchmarks: typed decisions vs JSON mode — latency, cost, and accuracy",
     excerpt:
-      "A worked example comparing OpenJev typed decisions against JSON-mode classification for a 10,000-item support ticket backfill: measured engine latency, token-cost arithmetic, and a pointer to our measured public-dataset leaderboard.",
+      "A worked example comparing Umpirix typed decisions against JSON-mode classification for a 10,000-item support ticket backfill: measured engine latency, token-cost arithmetic, and a pointer to our measured public-dataset leaderboard.",
     keywords: [
       "llm classification benchmark",
       "typed decisions vs json mode benchmark",
@@ -348,16 +348,16 @@ async function classifyAndAct(ticket: string) {
     date: "2026-03-10",
     readingMinutes: 10,
     intro:
-      "Benchmarking AI classification is tricky because the right comparison is not 'same model, different output format' but 'the actual production alternative' — which for most teams is a generative API call. This post walks through a hypothetical 10,000-item support ticket backfill. The OpenJev latency figures are measured with the benchmark script in the repository (npm run bench:latency); the cost figures are arithmetic from published pricing. We have not measured a hosted LLM with the same harness, so no LLM latency is quoted. For measured accuracy and calibration, see the public-dataset leaderboard at /leaderboard (Banking77, CLINC150 + out-of-scope, AG News).",
+      "Benchmarking AI classification is tricky because the right comparison is not 'same model, different output format' but 'the actual production alternative' — which for most teams is a generative API call. This post walks through a hypothetical 10,000-item support ticket backfill. The Umpirix latency figures are measured with the benchmark script in the repository (npm run bench:latency); the cost figures are arithmetic from published pricing. We have not measured a hosted LLM with the same harness, so no LLM latency is quoted. For measured accuracy and calibration, see the public-dataset leaderboard at /leaderboard (Banking77, CLINC150 + out-of-scope, AG News).",
     sections: [
       {
         heading: "Setup and methodology",
-        body: "Imagine 10,000 support tickets with human-labeled categories (refund / rebooking / info / other) and two ways to classify them: a GPT-4o-mini JSON-mode call per item, or one OpenJev System One call per item with a single Choice question. For OpenJev we measured engine time per request, in-process, for the default embedding engine and the lexical fallback engine, one request at a time with a distinct ticket text on every request.",
+        body: "Imagine 10,000 support tickets with human-labeled categories (refund / rebooking / info / other) and two ways to classify them: a GPT-4o-mini JSON-mode call per item, or one Umpirix System One call per item with a single Choice question. For Umpirix we measured engine time per request, in-process, for the default embedding engine and the lexical fallback engine, one request at a time with a distinct ticket text on every request.",
         bullets: [
           "Dataset: 10,000 labeled support tickets, 4 categories.",
           "GPT-4o-mini JSON mode: 1 API call per item, JSON schema with enum.",
-          "OpenJev embedding engine (default when its model is installed), " + ML.machine + ".",
-          "OpenJev lexical engine (fallback, no model download), same machine.",
+          "Umpirix embedding engine (default when its model is installed), " + ML.machine + ".",
+          "Umpirix lexical engine (fallback, no model download), same machine.",
         ],
       },
       {
@@ -425,7 +425,7 @@ else autoAct(c.choice);`,
     slug: "the-noul-primitive-explained",
     title: "The Noul primitive explained: calibrated P(yes) for gates and checks",
     excerpt:
-      "Noul is the yes/no primitive in OpenJev — not a boolean, but a calibrated probability in [0,1]. Here is the full API, the design rationale, and the patterns where Noul outperforms a two-option Choice.",
+      "Noul is the yes/no primitive in Umpirix — not a boolean, but a calibrated probability in [0,1]. Here is the full API, the design rationale, and the patterns where Noul outperforms a two-option Choice.",
     keywords: [
       "noul primitive",
       "llm boolean check",
@@ -515,9 +515,9 @@ const passed = Object.fromEntries(
   // ── 6 ────────────────────────────────────────────────────────────────────
   {
     slug: "self-hosting-the-laya-backend",
-    title: "Self-hosting OpenJev with the laya backend",
+    title: "Self-hosting Umpirix with the laya backend",
     excerpt:
-      "A complete guide to running OpenJev on your own infrastructure — Docker setup, the laya-onnx and laya-mlx backends, environment variables, and the production checklist.",
+      "A complete guide to running Umpirix on your own infrastructure — Docker setup, the laya-onnx and laya-mlx backends, environment variables, and the production checklist.",
     keywords: [
       "self host openjev",
       "laya onnx backend",
@@ -528,7 +528,7 @@ const passed = Object.fromEntries(
     date: "2026-04-28",
     readingMinutes: 11,
     intro:
-      "Self-hosting OpenJev is the path to data sovereignty, predictable latency, and zero per-call cost. The engine ships as a single Docker image; you choose the backend — laya-onnx for CPU/Linux, laya-mlx for Apple Silicon — and point the @caelum/typesafe SDK at your URL. This guide walks through the full setup, environment variables, and the production checklist.",
+      "Self-hosting Umpirix is the path to data sovereignty, predictable latency, and zero per-call cost. The engine ships as a single Docker image; you choose the backend — laya-onnx for CPU/Linux, laya-mlx for Apple Silicon — and point the @caelum/typesafe SDK at your URL. This guide walks through the full setup, environment variables, and the production checklist.",
     sections: [
       {
         heading: "Which backend to choose",
@@ -618,9 +618,9 @@ curl -X POST http://localhost:3000/api/v1/systemone \\
   // ── 7 ────────────────────────────────────────────────────────────────────
   {
     slug: "migrating-from-jev-to-openjev",
-    title: "Migrating from the hosted cloud to OpenJev: a field guide",
+    title: "Migrating from the hosted cloud to Umpirix: a field guide",
     excerpt:
-      "OpenJev is the open-source, wire-compatible implementation of the System One v1 API. Here is exactly what changes and what does not when you move your self-hosted deployment.",
+      "Umpirix is the open-source, wire-compatible implementation of the System One v1 API. Here is exactly what changes and what does not when you move your self-hosted deployment.",
     keywords: [
       "migrate jev to openjev",
       "typesafe jev alternative",
@@ -631,17 +631,17 @@ curl -X POST http://localhost:3000/api/v1/systemone \\
     date: "2026-05-19",
     readingMinutes: 8,
     intro:
-      "If you are running the upstream hosted service and want to move to a self-hosted, open-source setup, OpenJev is wire-compatible — the same @caelum/typesafe SDK, the same POST /api/v1/systemone payload, the same response shape. This guide covers what changes, what does not, and how to validate the migration.",
+      "If you are running the upstream hosted service and want to move to a self-hosted, open-source setup, Umpirix is wire-compatible — the same @caelum/typesafe SDK, the same POST /api/v1/systemone payload, the same response shape. This guide covers what changes, what does not, and how to validate the migration.",
     sections: [
       {
         heading: "What wire-compatible means in practice",
-        body: "The System One v1 protocol specifies the request shape (state, questions with type/instructions/options), the response shape (answers keyed by question name, each carrying the typed value and confidence), and the five question types. OpenJev implements this protocol completely, so the @caelum/typesafe SDK sends the same bytes whether it is pointed at the upstream endpoint or your self-hosted engine. The migration is a URL change.",
+        body: "The System One v1 protocol specifies the request shape (state, questions with type/instructions/options), the response shape (answers keyed by question name, each carrying the typed value and confidence), and the five question types. Umpirix implements this protocol completely, so the @caelum/typesafe SDK sends the same bytes whether it is pointed at the upstream endpoint or your self-hosted engine. The migration is a URL change.",
         code: {
           lang: "ts",
           code: `// Before: upstream hosted endpoint.
 const client = createClient({ baseUrl: "http://localhost:3000" });
 
-// After: self-hosted OpenJev engine.
+// After: self-hosted Umpirix engine.
 const client = createClient({ baseUrl: process.env.OPENJEV_BASE_URL });
 // OPENJEV_BASE_URL=http://your-engine:3000
 
@@ -651,11 +651,11 @@ const { answers } = await client.systemOne({ state, questions });`,
       },
       {
         heading: "Authentication differences",
-        body: "The upstream hosted service uses API keys in the Authorization header — and so does self-hosted OpenJev when you set the API_KEY environment variable. If you are running in a private network where the engine is not internet-accessible, you can omit the key and rely on network-level security. The SDK's apiKey option maps directly to the Authorization header, so the migration is a key rotation, not a code change.",
+        body: "The upstream hosted service uses API keys in the Authorization header — and so does self-hosted Umpirix when you set the API_KEY environment variable. If you are running in a private network where the engine is not internet-accessible, you can omit the key and rely on network-level security. The SDK's apiKey option maps directly to the Authorization header, so the migration is a key rotation, not a code change.",
       },
       {
         heading: "Model and accuracy differences",
-        body: "The hosted service uses a larger, more accurate model than the default shipped with OpenJev's Docker image. If your workflow depends on the hosted model's accuracy, download the extended model from the model registry and set MODEL_PATH. Alternatively, configure the any-llm backend to route through a hosted model on your existing LLM provider — you get OpenJev's typed-decision protocol with the model of your choice.",
+        body: "The hosted service uses a larger, more accurate model than the default shipped with Umpirix's Docker image. If your workflow depends on the hosted model's accuracy, download the extended model from the model registry and set MODEL_PATH. Alternatively, configure the any-llm backend to route through a hosted model on your existing LLM provider — you get Umpirix's typed-decision protocol with the model of your choice.",
         bullets: [
           "Default image: compact model, fastest, slightly lower accuracy.",
           "Extended model: download separately, matches hosted accuracy.",
@@ -695,7 +695,7 @@ console.log(\`Smoke test: \${pass}/\${KNOWN.length} correct\`);
     ],
     faq: [
       {
-        q: "Does OpenJev support all five question types from the wire spec?",
+        q: "Does Umpirix support all five question types from the wire spec?",
         a: "Yes: choice, score, noul, and the two lower-level types (scalar and distribution) are all implemented. The three high-level primitives (choice, score, noul) are the idiomatic API; the lower-level types exist for custom integrations.",
       },
       {
@@ -712,7 +712,7 @@ console.log(\`Smoke test: \${pass}/\${KNOWN.length} correct\`);
   // ── 8 ────────────────────────────────────────────────────────────────────
   {
     slug: "how-to-choose-a-backend",
-    title: "How to choose an OpenJev backend for your use case",
+    title: "How to choose an Umpirix backend for your use case",
     excerpt:
       "Five backends, one API. This decision guide maps each backend to the production scenarios where it wins — local latency, cost, data sovereignty, accuracy, and ease of setup.",
     keywords: [
@@ -725,7 +725,7 @@ console.log(\`Smoke test: \${pass}/\${KNOWN.length} correct\`);
     date: "2026-06-09",
     readingMinutes: 9,
     intro:
-      "OpenJev has five interchangeable backends behind the same POST /api/v1/systemone API. They differ on model size, hardware requirements, cost, and accuracy. This guide is a decision tree: answer four questions about your deployment and the right backend falls out.",
+      "Umpirix has five interchangeable backends behind the same POST /api/v1/systemone API. They differ on model size, hardware requirements, cost, and accuracy. This guide is a decision tree: answer four questions about your deployment and the right backend falls out.",
     sections: [
       {
         heading: "The five backends at a glance",

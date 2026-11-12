@@ -2,7 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "OpenJev";
+const APP_NAME = "Umpirix";
 
 export const Route = createRootRoute({
   head: () => ({

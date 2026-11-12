@@ -121,12 +121,12 @@ const EXTENDED_META: Record<string, ExtendedMeta> = {
       "Escalation only. Hand the same typed questions to a frontier LLM when local confidence is thin. Slower and metered — gate it behind a confidence check.",
   },
   "system-one-cloud": {
-    platform: "OpenJev Cloud (your configured cloud endpoint)",
+    platform: "Umpirix Cloud (your configured cloud endpoint)",
     latency: ML.notMeasured,
     outputTokens: "0",
     aliases: ["jev-cloud"],
     whenToUse:
-      "Proxies typed questions to the hosted OpenJev cloud API. Requires OPENJEV_API_KEY (back-compat: TYPESAFE_API_KEY); degrades to the local engine when unset.",
+      "Proxies typed questions to the hosted Umpirix cloud API. Requires OPENJEV_API_KEY (back-compat: TYPESAFE_API_KEY); degrades to the local engine when unset.",
   },
 };
 
@@ -201,7 +201,7 @@ export const Route = createFileRoute("/models/$id")({
       { name: "description", content: description },
       {
         name: "keywords",
-        content: `${id}, OpenJev model, typed decision model, ${card.family}, model card`,
+        content: `${id}, Umpirix model, typed decision model, ${card.family}, model card`,
       },
       { property: "og:type", content: "article" },
       { property: "og:title", content: title },

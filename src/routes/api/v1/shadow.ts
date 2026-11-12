@@ -5,7 +5,7 @@ import { JevValidationError } from "@/lib/jev/validate";
 import { badRequest, errorResponse, readJson } from "@/lib/jev/route-error";
 
 /**
- * Shadow mode: run OpenJev next to your production LLM and log agreement.
+ * Shadow mode: run Umpirix next to your production LLM and log agreement.
  *
  *   POST /api/v1/shadow  { model?, state, questions, calibration_id?,
  *                          incumbent?: { name?, kind?: "llm"|"label", answers?: { <qid>: <value> },

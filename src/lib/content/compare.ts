@@ -1,10 +1,10 @@
 /**
- * COMPARISONS — honest, factual comparisons between OpenJev (System One,
+ * COMPARISONS — honest, factual comparisons between Umpirix (System One,
  * typed Choice / Score / Noul) and the common alternatives people reach for when
  * they need structured judgments out of natural language.
  *
  * These are not marketing hit-pieces. Each entry names where the alternative is
- * the right tool, because for a lot of jobs it is. OpenJev wins on
+ * the right tool, because for a lot of jobs it is. Umpirix wins on
  * calibrated confidence, closed answer sets, and full probability distributions;
  * it loses whenever you actually need generated prose, open-ended extraction, or
  * hard structural guarantees on arbitrary JSON.
@@ -46,10 +46,10 @@ export interface Comparison {
   rows: CompareRow[];
   /** When the alternative is the correct pick. */
   whenOther: string[];
-  /** When OpenJev is the correct pick. */
+  /** When Umpirix is the correct pick. */
   whenOts: string[];
   code?: CodePair;
-  /** In-app pages that back the OpenJev side of the claims (leaderboard, calibrations, shadow). */
+  /** In-app pages that back the Umpirix side of the claims (leaderboard, calibrations, shadow). */
   proof?: readonly ProofLink[];
 }
 
@@ -61,9 +61,9 @@ export const COMPARISONS: ReadonlyArray<Comparison> = [
     otherLabel: "Raw LLM prompt-and-parse",
     otherBlurb:
       "Send a prompt, read back prose (or ask for JSON in the prose), then regex or JSON.parse the answer in your code.",
-    tagline: "The baseline everyone starts with — and the one OpenJev replaces for decisions.",
+    tagline: "The baseline everyone starts with — and the one Umpirix replaces for decisions.",
     summary:
-      "A raw LLM call is the most flexible thing you can do: it writes, reasons, and explains. But when all you wanted was a decision — is this a refund request, which of these five buckets, how severe on a 0–5 scale — you pay for generated tokens, parse free-form output, and get a point answer with no calibrated confidence. OpenJev keeps the language understanding and drops the writing: you declare the answer space up front and get back a typed judgment plus a probability distribution your code can gate on.",
+      "A raw LLM call is the most flexible thing you can do: it writes, reasons, and explains. But when all you wanted was a decision — is this a refund request, which of these five buckets, how severe on a 0–5 scale — you pay for generated tokens, parse free-form output, and get a point answer with no calibrated confidence. Umpirix keeps the language understanding and drops the writing: you declare the answer space up front and get back a typed judgment plus a probability distribution your code can gate on.",
     rows: [
       {
         dimension: "Output shape",
@@ -151,7 +151,7 @@ if (answers.refund.noul >= 0.7) startRefund();`,
       "Provider JSON mode or a JSON schema constrains the model to emit syntactically valid JSON matching a shape you supply.",
     tagline: "JSON mode guarantees the brackets parse. It does not guarantee the judgment is calibrated.",
     summary:
-      "JSON mode and schema-constrained decoding solve a real problem: the output parses and matches your fields. That is genuinely useful for extraction and tool arguments. But a schema constrains structure, not meaning — an enum field is still filled by ungrounded next-token sampling, with no probability behind the choice and no calibrated confidence. OpenJev is narrower on purpose: for the decision fields (which bucket, how severe, yes/no) it returns a distribution over the closed set and a confidence you can threshold, instead of a single value that merely happens to be valid.",
+      "JSON mode and schema-constrained decoding solve a real problem: the output parses and matches your fields. That is genuinely useful for extraction and tool arguments. But a schema constrains structure, not meaning — an enum field is still filled by ungrounded next-token sampling, with no probability behind the choice and no calibrated confidence. Umpirix is narrower on purpose: for the decision fields (which bucket, how severe, yes/no) it returns a distribution over the closed set and a confidence you can threshold, instead of a single value that merely happens to be valid.",
     rows: [
       {
         dimension: "Valid structure",
@@ -243,7 +243,7 @@ if (c.confidence < 0.5) escalate(); else route(c.choice);`,
       "Libraries like Instructor, Outlines, or Zod-based helpers wrap an LLM: you declare a model/schema, they coerce the response into it and retry on validation failure.",
     tagline: "A great typed wrapper around generation — still generation underneath.",
     summary:
-      "Instructor-style libraries are excellent developer ergonomics: define a class, get a validated object, automatic retries when the model drifts. If your job is turning prose into a typed record, reach for one. What they do not add is calibration — a validated field is still the model's single sampled answer, and retries fix shape, not correctness. OpenJev overlaps only on the decision-shaped fields: instead of validating one guessed enum, it returns the distribution over the enum and a confidence you can branch on. Many teams use both — Instructor to extract the record, OpenJev to judge and route it.",
+      "Instructor-style libraries are excellent developer ergonomics: define a class, get a validated object, automatic retries when the model drifts. If your job is turning prose into a typed record, reach for one. What they do not add is calibration — a validated field is still the model's single sampled answer, and retries fix shape, not correctness. Umpirix overlaps only on the decision-shaped fields: instead of validating one guessed enum, it returns the distribution over the enum and a confidence you can branch on. Many teams use both — Instructor to extract the record, Umpirix to judge and route it.",
     rows: [
       {
         dimension: "Typed result",
@@ -331,9 +331,9 @@ if c["confidence"] < 0.5: escalate()`,
     otherLabel: "Guardrails / output-validation frameworks",
     otherBlurb:
       "Frameworks like Guardrails AI or NeMo Guardrails wrap an LLM with validators and correction: they check outputs against rules (formats, toxicity, PII, policy) and re-ask or fix when a check fails.",
-    tagline: "Guardrails police an LLM's output. OpenJev is a different primitive you can use inside one.",
+    tagline: "Guardrails police an LLM's output. Umpirix is a different primitive you can use inside one.",
     summary:
-      "Guardrails frameworks sit around a generative model and enforce rules on what it produces — reject, rewrite, or retry until the output passes. That is orthogonal to what OpenJev does: it is not a policy wrapper, it is the decision primitive. In fact a common pattern is to use OpenJev as the validator inside a guardrail — 'does this reply leak PII', 'is this on-policy', scored as calibrated nouls your code thresholds — instead of another prose LLM grading prose. Guardrails give you a control loop; OpenJev gives you a cheap, calibrated, deterministic judgment to drive it.",
+      "Guardrails frameworks sit around a generative model and enforce rules on what it produces — reject, rewrite, or retry until the output passes. That is orthogonal to what Umpirix does: it is not a policy wrapper, it is the decision primitive. In fact a common pattern is to use Umpirix as the validator inside a guardrail — 'does this reply leak PII', 'is this on-policy', scored as calibrated nouls your code thresholds — instead of another prose LLM grading prose. Guardrails give you a control loop; Umpirix gives you a cheap, calibrated, deterministic judgment to drive it.",
     rows: [
       {
         dimension: "Primary role",
@@ -412,7 +412,7 @@ if (answers.pii.noul > 0.3 || answers.on_policy.noul < 0.7) block();`,
     tagline:
       "Structured Outputs guarantees your JSON Schema is obeyed. It does not put a probability behind the enum it filled.",
     summary:
-      "Structured Outputs is a genuine step up from raw JSON mode: with strict schema enforcement you are guaranteed valid structure and a value from the enum you declared, which is excellent for tool arguments and extraction. What it still does not give you is calibration. A strict enum field is filled by constrained decoding — the value is guaranteed to be one of your options, but there is no probability over those options and no confidence to gate on. OpenJev is the complement for the decision fields: it returns the distribution across the same closed set and a calibrated confidence, so instead of trusting the one value the schema allowed, you can act on the sure ones and escalate the rest. Many teams keep Structured Outputs for the extraction fields and route the enums through openjev.",
+      "Structured Outputs is a genuine step up from raw JSON mode: with strict schema enforcement you are guaranteed valid structure and a value from the enum you declared, which is excellent for tool arguments and extraction. What it still does not give you is calibration. A strict enum field is filled by constrained decoding — the value is guaranteed to be one of your options, but there is no probability over those options and no confidence to gate on. Umpirix is the complement for the decision fields: it returns the distribution across the same closed set and a calibrated confidence, so instead of trusting the one value the schema allowed, you can act on the sure ones and escalate the rest. Many teams keep Structured Outputs for the extraction fields and route the enums through openjev.",
     rows: [
       {
         dimension: "Schema conformance",
@@ -501,9 +501,9 @@ if (c.confidence < 0.6) escalate(); else route(c.choice);`,
     otherBlurb:
       "Outlines steers open-weight model generation with a grammar, regex, or JSON schema so tokens are sampled only where they satisfy the constraint — structured generation at the decoding layer.",
     tagline:
-      "Outlines guarantees the shape by construction at decode time. OpenJev adds the probability the shape was hiding.",
+      "Outlines guarantees the shape by construction at decode time. Umpirix adds the probability the shape was hiding.",
     summary:
-      "Outlines is a strong library for structured generation on open-weight models: by masking the token distribution to a grammar or schema it makes malformed output impossible, which is great for JSON, regex-shaped fields, and multiple-choice tokens. It operates one layer below OpenJev — it constrains how a model generates, whereas OpenJev is the decision primitive itself. For a closed-choice field Outlines will happily emit a valid label, but the emitted token is the argmax of a constrained sample; it is not handed back to you as a calibrated confidence with the full distribution over the choices. OpenJev is narrower and higher-level: for the decision it returns the distribution and a confidence you threshold, and it runs the same request across five backends without you wiring a decoding grammar. If you are building your own inference stack, Outlines is a fine building block; if you want a typed decision as a service, that is openjev.",
+      "Outlines is a strong library for structured generation on open-weight models: by masking the token distribution to a grammar or schema it makes malformed output impossible, which is great for JSON, regex-shaped fields, and multiple-choice tokens. It operates one layer below Umpirix — it constrains how a model generates, whereas Umpirix is the decision primitive itself. For a closed-choice field Outlines will happily emit a valid label, but the emitted token is the argmax of a constrained sample; it is not handed back to you as a calibrated confidence with the full distribution over the choices. Umpirix is narrower and higher-level: for the decision it returns the distribution and a confidence you threshold, and it runs the same request across five backends without you wiring a decoding grammar. If you are building your own inference stack, Outlines is a fine building block; if you want a typed decision as a service, that is openjev.",
     rows: [
       {
         dimension: "Guaranteed shape",
@@ -591,9 +591,9 @@ if c["confidence"] < 0.6: escalate()`,
     otherBlurb:
       "Pydantic-AI is an agent framework that returns validated Pydantic models from LLM calls, with typed dependencies, tools, and structured results across providers.",
     tagline:
-      "Pydantic-AI is a great typed agent framework. OpenJev is the calibrated decision you can use inside it.",
+      "Pydantic-AI is a great typed agent framework. Umpirix is the calibrated decision you can use inside it.",
     summary:
-      "Pydantic-AI brings Pydantic's validation ergonomics to agents: typed results, tool calling, dependency injection, and provider-agnostic runs. If you want a validated object out of an agent, it is an excellent choice. It overlaps with OpenJev only on the decision-shaped fields, and there the difference is the same one that separates validation from calibration — a validated result_type field is the model's single answer coerced into your schema, with no probability behind it. OpenJev is not an agent framework and does not compete with the orchestration; it is the primitive you call for the judgment. A natural pairing is Pydantic-AI running the agent and OpenJev making the routing, verification, and gating decisions inside it, so those decisions come with a confidence instead of a coerced value.",
+      "Pydantic-AI brings Pydantic's validation ergonomics to agents: typed results, tool calling, dependency injection, and provider-agnostic runs. If you want a validated object out of an agent, it is an excellent choice. It overlaps with Umpirix only on the decision-shaped fields, and there the difference is the same one that separates validation from calibration — a validated result_type field is the model's single answer coerced into your schema, with no probability behind it. Umpirix is not an agent framework and does not compete with the orchestration; it is the primitive you call for the judgment. A natural pairing is Pydantic-AI running the agent and Umpirix making the routing, verification, and gating decisions inside it, so those decisions come with a confidence instead of a coerced value.",
     rows: [
       {
         dimension: "Typed result",
@@ -680,9 +680,9 @@ if c["confidence"] < 0.6: escalate()`,
     otherBlurb:
       "LangChain's with_structured_output binds a schema (Pydantic/TypedDict/JSON Schema) to a chat model so chains return a typed object instead of raw text.",
     tagline:
-      "LangChain structures the output of a chain. OpenJev is the calibrated decision that chain can call.",
+      "LangChain structures the output of a chain. Umpirix is the calibrated decision that chain can call.",
     summary:
-      "with_structured_output is the ergonomic way to get a typed object out of a LangChain model — bind a schema and the chain returns it, using the provider's function-calling or JSON mode under the hood. It is convenient and provider-portable, and for extraction and tool arguments it is the right tool. On the decision fields it inherits the same limitation as everything built on schema-constrained generation: a bound enum is one sampled value with no probability behind it. OpenJev is not a chain framework; it is the decision primitive you invoke from a chain. Keep LangChain for orchestration and extraction, and route the enums, ratings, and gates through OpenJev so those steps come back with a distribution and a confidence you can branch on — the same primitive works for routing, ranking, and verification steps in the chain.",
+      "with_structured_output is the ergonomic way to get a typed object out of a LangChain model — bind a schema and the chain returns it, using the provider's function-calling or JSON mode under the hood. It is convenient and provider-portable, and for extraction and tool arguments it is the right tool. On the decision fields it inherits the same limitation as everything built on schema-constrained generation: a bound enum is one sampled value with no probability behind it. Umpirix is not a chain framework; it is the decision primitive you invoke from a chain. Keep LangChain for orchestration and extraction, and route the enums, ratings, and gates through Umpirix so those steps come back with a distribution and a confidence you can branch on — the same primitive works for routing, ranking, and verification steps in the chain.",
     rows: [
       {
         dimension: "Typed object",
@@ -767,11 +767,11 @@ if c["confidence"] < 0.6: escalate()`,
     navLabel: "vs hosted cloud",
     otherLabel: "Hosted cloud (closed-source)",
     otherBlurb:
-      "The upstream managed cloud service that introduced the Choice / Score / Noul primitives and the /v1/systemone wire format. OpenJev is the open-source, self-hostable implementation that is wire-compatible with it.",
+      "The upstream managed cloud service that introduced the Choice / Score / Noul primitives and the /v1/systemone wire format. Umpirix is the open-source, self-hostable implementation that is wire-compatible with it.",
     tagline:
       "Same primitives, same wire format — open-source with full backend control vs a managed SaaS.",
     summary:
-      "openjev and the upstream cloud share the same decision model: Choice, Score, Noul, and the POST /v1/systemone envelope. The @caelum/typesafe SDK targets both without code changes. The fork point is hosting and backend. The cloud service runs a proprietary backend and owns the model weights, which means zero infra work and a vendor SLA, but your data crosses the wire and you pay per call. OpenJev lets you run the same request on a local engine with zero marginal cost, swap to the C++/Rust kernel for high-throughput batch, or fall back to any hosted LLM via the any-LLM backend. If you are evaluating which to start with: prototype on the cloud tier (no setup), migrate to OpenJev when volume, data-residency, or cost makes the switch worth it — the API is the same.",
+      "openjev and the upstream cloud share the same decision model: Choice, Score, Noul, and the POST /v1/systemone envelope. The @caelum/typesafe SDK targets both without code changes. The fork point is hosting and backend. The cloud service runs a proprietary backend and owns the model weights, which means zero infra work and a vendor SLA, but your data crosses the wire and you pay per call. Umpirix lets you run the same request on a local engine with zero marginal cost, swap to the C++/Rust kernel for high-throughput batch, or fall back to any hosted LLM via the any-LLM backend. If you are evaluating which to start with: prototype on the cloud tier (no setup), migrate to Umpirix when volume, data-residency, or cost makes the switch worth it — the API is the same.",
     rows: [
       {
         dimension: "API / wire format",
@@ -870,7 +870,7 @@ const { answers } = await client.systemOne({
 
 // Same SDK, different baseUrl — that is the entire migration
 const client = new SystemOneClient({
-  baseUrl: "http://localhost:8080",  // your own OpenJev instance
+  baseUrl: "http://localhost:8080",  // your own Umpirix instance
   // no apiKey needed for local deployment
 });
 
@@ -889,15 +889,15 @@ const { answers } = await client.systemOne({
   },
   {
     slug: "vs-typesafe-cloud",
-    title: "openjev self-hosted vs OpenJev Cloud (managed API)",
-    navLabel: "vs OpenJev Cloud",
-    otherLabel: "OpenJev Cloud (managed API)",
+    title: "openjev self-hosted vs Umpirix Cloud (managed API)",
+    navLabel: "vs Umpirix Cloud",
+    otherLabel: "Umpirix Cloud (managed API)",
     otherBlurb:
-      "OpenJev Cloud is the hosted, managed deployment of openjev: same open-source codebase, operated as a cloud API so you get the primitives without running infrastructure.",
+      "Umpirix Cloud is the hosted, managed deployment of openjev: same open-source codebase, operated as a cloud API so you get the primitives without running infrastructure.",
     tagline:
-      "Managed convenience vs total control — both run the identical OpenJev engine.",
+      "Managed convenience vs total control — both run the identical Umpirix engine.",
     summary:
-      "OpenJev Cloud and a self-hosted OpenJev instance are the same software: the Decision API (POST /v1/systemone), the same Choice / Score / Noul primitives, and the same @caelum/typesafe SDK wire format. The split is operational. The cloud tier handles capacity, updates, and availability so you ship without an ops story; self-hosting puts model selection, data residency, and latency under your control. The right answer depends almost entirely on your current scale and compliance constraints — start on the managed tier and move the flag when you need to.",
+      "Umpirix Cloud and a self-hosted Umpirix instance are the same software: the Decision API (POST /v1/systemone), the same Choice / Score / Noul primitives, and the same @caelum/typesafe SDK wire format. The split is operational. The cloud tier handles capacity, updates, and availability so you ship without an ops story; self-hosting puts model selection, data residency, and latency under your control. The right answer depends almost entirely on your current scale and compliance constraints — start on the managed tier and move the flag when you need to.",
     rows: [
       {
         dimension: "API / wire format",
@@ -907,8 +907,8 @@ const { answers } = await client.systemOne({
       },
       {
         dimension: "Codebase",
-        openjev: "The OpenJev OSS repository",
-        other: "The same OpenJev OSS repository, managed",
+        openjev: "The Umpirix OSS repository",
+        other: "The same Umpirix OSS repository, managed",
         edge: "even",
       },
       {
@@ -966,7 +966,7 @@ const { answers } = await client.systemOne({
       "You want to choose or tune the backend model yourself.",
     ],
     code: {
-      otherLabel: "OpenJev Cloud",
+      otherLabel: "Umpirix Cloud",
       other: `import { SystemOneClient } from "@caelum/typesafe";
 
 const client = new SystemOneClient({
@@ -1016,9 +1016,9 @@ const { answers } = await client.systemOne({
     otherBlurb:
       "DSPy is a framework for programming, not prompting, language models. You declare a pipeline as composable modules (Predict, ChainOfThought, ReAct, etc.) and an optimizer (BootstrapFewShot, MIPROv2) tunes prompts and few-shot examples automatically to maximise a metric.",
     tagline:
-      "DSPy optimises the whole LM pipeline. OpenJev is the calibrated decision node you can put inside one.",
+      "DSPy optimises the whole LM pipeline. Umpirix is the calibrated decision node you can put inside one.",
     summary:
-      "DSPy is a fundamentally different abstraction: instead of writing prompts you write programs — typed signatures, modules, and an optimizer that searches for the best instructions and examples to hit a metric. That is powerful for chains, agents, and pipelines where prompt quality is a bottleneck. It does not change the calibration problem: a Predict module's output is still a sampled value, and even a TypedPredictor with a Pydantic output type gives you one value with no probability behind it. OpenJev is not a pipeline framework — it is the calibrated decision primitive you can call from a DSPy module when the step is a classification, rating, or boolean gate and you need the confidence and distribution, not just the answer. The two are composable: DSPy to compose and optimise the reasoning, OpenJev for the typed judgments inside it.",
+      "DSPy is a fundamentally different abstraction: instead of writing prompts you write programs — typed signatures, modules, and an optimizer that searches for the best instructions and examples to hit a metric. That is powerful for chains, agents, and pipelines where prompt quality is a bottleneck. It does not change the calibration problem: a Predict module's output is still a sampled value, and even a TypedPredictor with a Pydantic output type gives you one value with no probability behind it. Umpirix is not a pipeline framework — it is the calibrated decision primitive you can call from a DSPy module when the step is a classification, rating, or boolean gate and you need the confidence and distribution, not just the answer. The two are composable: DSPy to compose and optimise the reasoning, Umpirix for the typed judgments inside it.",
     rows: [
       {
         dimension: "Primary role",
@@ -1121,9 +1121,9 @@ else:
     otherBlurb:
       "BAML is a domain-specific language for defining LLM functions. You write .baml files that describe the function's input, output type, prompt, and retry/fallback logic; a code generator emits type-safe clients in TypeScript, Python, and Ruby from them.",
     tagline:
-      "BAML generates typed LLM function clients from a DSL. OpenJev is the wire-ready decision API you call directly.",
+      "BAML generates typed LLM function clients from a DSL. Umpirix is the wire-ready decision API you call directly.",
     summary:
-      "BAML has a different model: you author a .baml file, run baml-cli generate, and receive strongly-typed client code that handles retries, fallbacks, and streaming. The generated client is excellent for complex LLM functions with rich outputs and tight prompt control, and its test tooling makes iterating on prompts fast. The limitation for decision-shaped calls is the same as everywhere else on schema-constrained generation: a BAML enum field is one sampled value with no calibrated probability behind it. OpenJev has no generation step and no DSL — you call /v1/systemone directly, get back the distribution and confidence, and run on local backends with no generation cost. They are not really in competition: BAML for LLM functions with complex prompts and types, OpenJev for the classification, routing, and gating decisions that need a calibrated answer rather than a generated one.",
+      "BAML has a different model: you author a .baml file, run baml-cli generate, and receive strongly-typed client code that handles retries, fallbacks, and streaming. The generated client is excellent for complex LLM functions with rich outputs and tight prompt control, and its test tooling makes iterating on prompts fast. The limitation for decision-shaped calls is the same as everywhere else on schema-constrained generation: a BAML enum field is one sampled value with no calibrated probability behind it. Umpirix has no generation step and no DSL — you call /v1/systemone directly, get back the distribution and confidence, and run on local backends with no generation cost. They are not really in competition: BAML for LLM functions with complex prompts and types, Umpirix for the classification, routing, and gating decisions that need a calibrated answer rather than a generated one.",
     rows: [
       {
         dimension: "Typed result",
@@ -1228,9 +1228,9 @@ const { answers } = await client.systemOne({
     otherBlurb:
       "Marvin is a Python library that turns functions and types into AI-powered operations using decorators: @marvin.fn, @marvin.classify, marvin.cast, marvin.extract — wrapping an LLM call behind a Pythonic interface.",
     tagline:
-      "Marvin makes AI functions feel like Python functions. OpenJev makes the decision calibrated.",
+      "Marvin makes AI functions feel like Python functions. Umpirix makes the decision calibrated.",
     summary:
-      "Marvin is excellent developer ergonomics: decorate a function, describe it in a docstring, and it becomes an AI-powered call that returns a typed Python value. The @marvin.classify decorator is the closest analogue to openjev's Choice — you give it a list of options and it returns one. For a lot of tasks that is enough. The gap is calibration: @marvin.classify returns the winning label; it does not hand you back the probability mass over the set or a confidence you can threshold. If you need to route 'high confidence yes' differently from 'low confidence yes' or surface the runner-up option, you need the distribution. OpenJev is also runtime-backend-agnostic — the same classification call runs on a local laya-onnx kernel or any hosted LLM without changing the code. Marvin always calls a generative LLM behind the decorator. Use Marvin for rich AI-powered functions; use OpenJev for the decision fields where you need the probability, not just the label.",
+      "Marvin is excellent developer ergonomics: decorate a function, describe it in a docstring, and it becomes an AI-powered call that returns a typed Python value. The @marvin.classify decorator is the closest analogue to openjev's Choice — you give it a list of options and it returns one. For a lot of tasks that is enough. The gap is calibration: @marvin.classify returns the winning label; it does not hand you back the probability mass over the set or a confidence you can threshold. If you need to route 'high confidence yes' differently from 'low confidence yes' or surface the runner-up option, you need the distribution. Umpirix is also runtime-backend-agnostic — the same classification call runs on a local laya-onnx kernel or any hosted LLM without changing the code. Marvin always calls a generative LLM behind the decorator. Use Marvin for rich AI-powered functions; use Umpirix for the decision fields where you need the probability, not just the label.",
     rows: [
       {
         dimension: "Classify / choice",
@@ -1337,7 +1337,7 @@ if c["confidence"] < 0.6:
     tagline:
       "Zod validates that the answer parsed. It does not tell you how confident the model was.",
     summary:
-      "The Zod-plus-LLM pattern is entirely reasonable and widely used in TypeScript projects: write a schema, call the LLM, parse with Zod, catch and retry on ZodError. For extraction tasks with many fields it is often the lightest-weight option. For decision-shaped fields — classifications, ratings, yes/no gates — it shares the same fundamental gap as every schema-constrained generation approach: Zod validates structure, not certainty. A z.enum(['refund','rebooking','info']) field that passes parse() is structurally valid; it is still one sampled token with no probability behind it, and you will write retry logic, error handling, and confidence heuristics yourself. OpenJev replaces the decision fields specifically: the answers are valid by construction (no ZodError loop), they come with a calibrated confidence, and they run on local backends with no generation cost. You can keep Zod everywhere else in your codebase and call OpenJev only for the classification and gating steps.",
+      "The Zod-plus-LLM pattern is entirely reasonable and widely used in TypeScript projects: write a schema, call the LLM, parse with Zod, catch and retry on ZodError. For extraction tasks with many fields it is often the lightest-weight option. For decision-shaped fields — classifications, ratings, yes/no gates — it shares the same fundamental gap as every schema-constrained generation approach: Zod validates structure, not certainty. A z.enum(['refund','rebooking','info']) field that passes parse() is structurally valid; it is still one sampled token with no probability behind it, and you will write retry logic, error handling, and confidence heuristics yourself. Umpirix replaces the decision fields specifically: the answers are valid by construction (no ZodError loop), they come with a calibrated confidence, and they run on local backends with no generation cost. You can keep Zod everywhere else in your codebase and call Umpirix only for the classification and gating steps.",
     rows: [
       {
         dimension: "Typed result",
@@ -1371,7 +1371,7 @@ if c["confidence"] < 0.6:
       },
       {
         dimension: "Existing dependency",
-        openjev: "Adds OpenJev and its backend",
+        openjev: "Adds Umpirix and its backend",
         other: "Zod already in almost every TypeScript project",
         edge: "other",
       },
@@ -1383,7 +1383,7 @@ if c["confidence"] < 0.6:
       },
       {
         dimension: "Ops requirement",
-        openjev: "Run an OpenJev instance (or use the cloud API)",
+        openjev: "Run an Umpirix instance (or use the cloud API)",
         other: "None beyond an LLM API key",
         edge: "other",
       },

@@ -617,7 +617,7 @@ const selfHosting: DocPage = {
   title: "Self-hosting with Docker",
   nav: "Self-hosting",
   summary:
-    "Run OpenJev as two containers — the Node service plus a laya-onnx sidecar — or plain Node with the CLI.",
+    "Run Umpirix as two containers — the Node service plus a laya-onnx sidecar — or plain Node with the CLI.",
   blocks: [
     {
       kind: "p",
@@ -739,7 +739,7 @@ const skill: DocPage = {
     {
       kind: "code",
       lang: "bash",
-      code: `# Install the OpenJev agent skill
+      code: `# Install the Umpirix agent skill
 npx skills add openjev/skill
 
 # ...or fetch SKILL.md directly
@@ -772,7 +772,7 @@ curl http://localhost:3000/api/v1/skill -o SKILL.md`,
     },
     {
       kind: "note",
-      text: "The skill is wire-compatible with the System One v1 API, so an agent taught against OpenJev also works against any compatible endpoint — just change the base URL.",
+      text: "The skill is wire-compatible with the System One v1 API, so an agent taught against Umpirix also works against any compatible endpoint — just change the base URL.",
     },
   ],
 };
@@ -784,7 +784,7 @@ const errors: DocPage = {
   title: "Error codes and error shapes",
   nav: "Errors",
   summary:
-    "Every error type OpenJev returns, the JSON body shape, HTTP status codes, and how to handle each in client code.",
+    "Every error type Umpirix returns, the JSON body shape, HTTP status codes, and how to handle each in client code.",
   blocks: [
     {
       kind: "p",
@@ -940,7 +940,7 @@ const authentication: DocPage = {
   blocks: [
     {
       kind: "p",
-      text: "All external calls to OpenJev authenticate with a bearer token. Keys are prefixed `ots_live_` and created in the console at `/keys` or over the keys API. The same-origin playground is unauthenticated — it is the only surface that does not require a key.",
+      text: "All external calls to Umpirix authenticate with a bearer token. Keys are prefixed `ots_live_` and created in the console at `/keys` or over the keys API. The same-origin playground is unauthenticated — it is the only surface that does not require a key.",
     },
     {
       kind: "h2",
@@ -1071,7 +1071,7 @@ const rateLimits: DocPage = {
   blocks: [
     {
       kind: "p",
-      text: "OpenJev has two independent limiters. Calls with a live `ots_live_` API key are held to that key's plan limits (requests per minute and a monthly decision quota). Keyless calls to the public demo routes are held to per-IP and global windows. Every window is a fixed 60-second window. Over a limit the API answers `HTTP 429` with a `Retry-After` header in seconds.",
+      text: "Umpirix has two independent limiters. Calls with a live `ots_live_` API key are held to that key's plan limits (requests per minute and a monthly decision quota). Keyless calls to the public demo routes are held to per-IP and global windows. Every window is a fixed 60-second window. Over a limit the API answers `HTTP 429` with a `Retry-After` header in seconds.",
     },
     {
       kind: "h2",
@@ -1220,7 +1220,7 @@ const webhooks: DocPage = {
   title: "Webhooks: event delivery and signature verification",
   nav: "Webhooks",
   summary:
-    "How OpenJev delivers events to your endpoint, the event payload shape, and how to verify the HMAC-SHA256 signature.",
+    "How Umpirix delivers events to your endpoint, the event payload shape, and how to verify the HMAC-SHA256 signature.",
   blocks: [
     {
       kind: "p",
@@ -1706,11 +1706,11 @@ const determinism: DocPage = {
   title: "Determinism: reproducible typed decisions",
   nav: "Determinism",
   summary:
-    "Why OpenJev decisions are deterministic, what that means for testing and caching, and how to reason about changes across model versions.",
+    "Why Umpirix decisions are deterministic, what that means for testing and caching, and how to reason about changes across model versions.",
   blocks: [
     {
       kind: "p",
-      text: "A typed decision in OpenJev is deterministic: the same state and the same questions produce the same answer every time, on the same backend. There is no sampling temperature, no random seed, no generation. The scoring kernel is a pure function of its inputs. This single property changes the engineering contract — you can write golden tests, cache by input hash, replay production traffic, and upgrade with a diff.",
+      text: "A typed decision in Umpirix is deterministic: the same state and the same questions produce the same answer every time, on the same backend. There is no sampling temperature, no random seed, no generation. The scoring kernel is a pure function of its inputs. This single property changes the engineering contract — you can write golden tests, cache by input hash, replay production traffic, and upgrade with a diff.",
     },
     {
       kind: "h2",
@@ -1718,7 +1718,7 @@ const determinism: DocPage = {
     },
     {
       kind: "p",
-      text: "Temperature controls the randomness of token sampling in a generative model. OpenJev does not generate tokens. The backends (laya, native scorer, and the local engine) compute a probability distribution over a fixed answer set — a scoring step, not a sampling step. There is nothing to add temperature to. The distribution is deterministic for a given input and model profile.",
+      text: "Temperature controls the randomness of token sampling in a generative model. Umpirix does not generate tokens. The backends (laya, native scorer, and the local engine) compute a probability distribution over a fixed answer set — a scoring step, not a sampling step. There is nothing to add temperature to. The distribution is deterministic for a given input and model profile.",
     },
     {
       kind: "h2",
@@ -1850,11 +1850,11 @@ const modelVersioning: DocPage = {
   title: "Model versioning: IDs, pinning, and deprecation",
   nav: "Model versioning",
   summary:
-    "How OpenJev model IDs work, how to pin to a specific version, the alias system, and what to do when a profile is deprecated.",
+    "How Umpirix model IDs work, how to pin to a specific version, the alias system, and what to do when a profile is deprecated.",
   blocks: [
     {
       kind: "p",
-      text: "Model IDs in OpenJev identify the scoring profile that evaluates your questions. Every response carries the model ID that answered it, so you always know which profile produced a given distribution. There are stable version IDs, mutable aliases, and a deprecation lifecycle — this page explains all three.",
+      text: "Model IDs in Umpirix identify the scoring profile that evaluates your questions. Every response carries the model ID that answered it, so you always know which profile produced a given distribution. There are stable version IDs, mutable aliases, and a deprecation lifecycle — this page explains all three.",
     },
     {
       kind: "h2",
@@ -2009,7 +2009,7 @@ const typesafeSdk: DocPage = {
   blocks: [
     {
       kind: "p",
-      text: "The official TypeSafe SDKs work against an OpenJev server without code changes. Set the base URL to your server and keep the rest. The SDKs require an API key value; a self-hosted server that does not issue keys ignores it, so any placeholder works.",
+      text: "The official TypeSafe SDKs work against an Umpirix server without code changes. Set the base URL to your server and keep the rest. The SDKs require an API key value; a self-hosted server that does not issue keys ignores it, so any placeholder works.",
     },
     {
       kind: "code",
@@ -2096,7 +2096,7 @@ console.log(data.answers.department.choice, data.answers.urgency.score, data.ans
     },
     {
       kind: "note",
-      text: "OpenJev is an independent project and is not affiliated with TypeSafe AI. The SDK names are used only to describe wire compatibility.",
+      text: "Umpirix is an independent project and is not affiliated with TypeSafe AI. The SDK names are used only to describe wire compatibility.",
     },
   ],
 };

@@ -2,7 +2,7 @@
  * TUTORIALS — the content behind /tutorials and /tutorials/$slug.
  *
  * Six end-to-end, numbered step-by-step build tutorials, each showing a real
- * mini-application that uses Choice, Score, and/or Noul via the OpenJev
+ * mini-application that uses Choice, Score, and/or Noul via the Umpirix
  * API (POST /v1/systemone) and the @caelum/typesafe SDK.
  *
  * Every tutorial has: goal, prerequisites, numbered steps with real runnable
@@ -96,7 +96,7 @@ export const TUTORIALS: readonly Tutorial[] = [
       "A working HTTP handler that accepts a support ticket and returns a routing decision (queue, urgency, confidence) with an escalation path for uncertain or high-urgency tickets.",
     prerequisites: [
       "Node.js 18+ and npm or pnpm",
-      "An OpenJev API key (or a self-hosted engine on localhost:3000)",
+      "An Umpirix API key (or a self-hosted engine on localhost:3000)",
       "Basic familiarity with TypeScript async/await",
     ],
     readingTime: 8,
@@ -117,9 +117,9 @@ export const TUTORIALS: readonly Tutorial[] = [
         code: {
           lang: "ts",
           code: `// src/client.ts
-import { OpenJev } from "@caelum/typesafe";
+import { Umpirix } from "@caelum/typesafe";
 
-export const client = new OpenJev({
+export const client = new Umpirix({
   baseUrl: process.env.OPENJEV_BASE_URL ?? "http://localhost:3000",
   apiKey: process.env.OPENJEV_API_KEY,
 });`,
@@ -302,7 +302,7 @@ for (const ticket of cases) {
       "A moderation function that accepts a content string and returns { verdict: 'allow' | 'block', violations: string[], primaryReason?: string } with per-policy probability scores.",
     prerequisites: [
       "Node.js 18+ and npm or pnpm",
-      "An OpenJev API key (or self-hosted engine)",
+      "An Umpirix API key (or self-hosted engine)",
       "@caelum/typesafe installed (from Tutorial 1 or fresh install)",
     ],
     readingTime: 8,
@@ -523,7 +523,7 @@ export default app;
       "An adjudicateClaim function that accepts a claim record and returns { tier, fraudScore, answers } where tier determines the handling path and each answer carries a calibrated confidence.",
     prerequisites: [
       "Node.js 18+ and npm or pnpm",
-      "An OpenJev API key (or self-hosted engine)",
+      "An Umpirix API key (or self-hosted engine)",
       "@caelum/typesafe installed",
     ],
     readingTime: 10,
@@ -717,7 +717,7 @@ export async function adjudicateClaim(claim: Claim) {
       "A routePrompt function that accepts a user message and returns { model: string, reason: string } with the cheapest backend capable of answering that prompt correctly.",
     prerequisites: [
       "Node.js 18+ and npm or pnpm",
-      "An OpenJev API key (or self-hosted engine)",
+      "An Umpirix API key (or self-hosted engine)",
       "@caelum/typesafe installed",
       "API keys for at least two LLM backends (e.g. Anthropic Haiku and Sonnet)",
     ],
@@ -918,7 +918,7 @@ export default app;
       "A gradeAnswer function that accepts { question, context, answer } and returns { pass: boolean, grade: { relevance, faithfulness, hallucination, incomplete }, action: 'use' | 're_retrieve' | 're_generate' }.",
     prerequisites: [
       "Node.js 18+ and npm or pnpm",
-      "An OpenJev API key (or self-hosted engine)",
+      "An Umpirix API key (or self-hosted engine)",
       "@caelum/typesafe installed",
       "A RAG pipeline producing (question, context, answer) triples",
     ],
@@ -1098,7 +1098,7 @@ export async function gradeAnswer(state: RagState) {
       "A runAgent function that takes a user goal and a tool roster, selects the next tool with a typed Choice, verifies output with a Noul, tracks progress with a Score, and terminates cleanly when done.",
     prerequisites: [
       "Node.js 18+ and npm or pnpm",
-      "An OpenJev API key (or self-hosted engine)",
+      "An Umpirix API key (or self-hosted engine)",
       "@caelum/typesafe installed",
       "A basic understanding of agent loops (goal + steps + stop condition)",
     ],

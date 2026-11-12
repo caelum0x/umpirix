@@ -23,7 +23,7 @@ import { badRequest, errorResponse, notFound, readJson } from "@/lib/jev/route-e
  *   DELETE /api/v1/drift?id=drm_…
  *
  * Alerts are POSTed to the webhook as `calibration.drift` (and
- * `calibration.drift_resolved`), signed like every OpenJev webhook:
+ * `calibration.drift_resolved`), signed like every Umpirix webhook:
  * `X-OTS-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
  */
 function validationResponse(err: unknown): Response {

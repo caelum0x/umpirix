@@ -4,7 +4,7 @@
  *
  * Kept apart from guides.ts so that file stays readable; GUIDES spreads these in.
  * Claims about Jev are limited to what independent tests and Jev's own public
- * material say, and every OpenJev claim links to a page you can check
+ * material say, and every Umpirix claim links to a page you can check
  * (/leaderboard, /calibrations, /shadow).
  */
 import type { Guide } from "./guides";
@@ -34,7 +34,7 @@ export const TRUST_GUIDES: readonly Guide[] = [
       "A calibration score from someone else's benchmark does not carry over to your label set or your inputs.",
       "Two numbers summarise it: expected calibration error (ECE, lower is better) and the Brier score (lower is better).",
       "If a model is miscalibrated on your data, a per-question temperature or isotonic map fitted on a few hundred labels usually fixes most of it.",
-      "OpenJev publishes ECE and Brier for every backend it can run on /leaderboard, and fits maps on your labels at /calibrations.",
+      "Umpirix publishes ECE and Brier for every backend it can run on /leaderboard, and fits maps on your labels at /calibrations.",
     ],
     sections: [
       {
@@ -47,7 +47,7 @@ export const TRUST_GUIDES: readonly Guide[] = [
       },
       {
         heading: "Measure it in an afternoon",
-        body: "Collect a few hundred inputs with the label a person would give. Run them through the model, keep the confidence, and compute ECE and Brier. OpenJev's evals do this for you and draw the reliability chart; any backend it serves can be scored the same way, so you can compare Jev-compatible models on identical data.",
+        body: "Collect a few hundred inputs with the label a person would give. Run them through the model, keep the confidence, and compute ECE and Brier. Umpirix's evals do this for you and draw the reliability chart; any backend it serves can be scored the same way, so you can compare Jev-compatible models on identical data.",
         code: {
           lang: "bash",
           code: `# Create an eval run from labelled cases; the run reports accuracy, ECE and Brier
@@ -59,7 +59,7 @@ curl -X POST "$OPENJEV_BASE_URL/api/v1/evals" \\
       },
       {
         heading: "Fix it with your labels instead of a new model",
-        body: 'When the reliability curve bends away from the diagonal, you do not need to retrain. Fit a calibration map per question: a single temperature when the curve is uniformly over- or under-confident, isotonic regression when it bends. OpenJev picks the method with method: "auto", stores the map, and applies it when you send calibration_id. The answer then carries calibrated: true so downstream code knows which numbers were remapped.',
+        body: 'When the reliability curve bends away from the diagonal, you do not need to retrain. Fit a calibration map per question: a single temperature when the curve is uniformly over- or under-confident, isotonic regression when it bends. Umpirix picks the method with method: "auto", stores the map, and applies it when you send calibration_id. The answer then carries calibrated: true so downstream code knows which numbers were remapped.',
         code: {
           lang: "ts",
           code: `const { answers } = await client.systemOne({
@@ -73,7 +73,7 @@ answers.intent.calibrated; // true when the map rewrote the confidence`,
       },
       {
         heading: "Keep it calibrated",
-        body: "Calibration decays when traffic changes: a new product line, a new language, a seasonal spike. OpenJev keeps the calibration history and a drift monitor for each map, and shadow mode keeps comparing the model with labels or with your current LLM, so a slipping number shows up before a wrong automated decision does.",
+        body: "Calibration decays when traffic changes: a new product line, a new language, a seasonal spike. Umpirix keeps the calibration history and a drift monitor for each map, and shadow mode keeps comparing the model with labels or with your current LLM, so a slipping number shows up before a wrong automated decision does.",
       },
     ],
     table: {
@@ -106,7 +106,7 @@ answers.intent.calibrated; // true when the map rewrote the confidence`,
       },
       {
         q: "Can I calibrate a model I do not host?",
-        a: "Yes. Calibration is applied to the returned probabilities, so a map can be fitted for any backend OpenJev serves. The map is tied to the model it was fitted on and is skipped, with a reason, if you send it with a different model.",
+        a: "Yes. Calibration is applied to the returned probabilities, so a map can be fitted for any backend Umpirix serves. The map is tied to the model it was fitted on and is skipped, with a reason, if you send it with a different model.",
       },
     ],
     related: [
@@ -133,11 +133,11 @@ answers.intent.calibrated; // true when the map rewrote the confidence`,
       "none of the above classification",
     ],
     intro:
-      'A typed decision always returns one of your options. That is the feature: no parsing and no invented labels. It is also the trap. Ask a support-intent question about a pizza recipe and a Jev-style model still picks an intent, often with high confidence, because "none of these" was never on the menu. Independent testing of Jev-style models found out-of-scope inputs almost never flagged. OpenJev scores every answer for scope and lets any question say "I don\'t know".',
+      'A typed decision always returns one of your options. That is the feature: no parsing and no invented labels. It is also the trap. Ask a support-intent question about a pizza recipe and a Jev-style model still picks an intent, often with high confidence, because "none of these" was never on the menu. Independent testing of Jev-style models found out-of-scope inputs almost never flagged. Umpirix scores every answer for scope and lets any question say "I don\'t know".',
     takeaways: [
       'A closed answer set has no "none of the above" unless you add one, so off-topic input is forced into a real label.',
       "High confidence on an off-topic input is the dangerous case: it passes any confidence threshold you set.",
-      "OpenJev attaches an ood score from 0 to 1 to every answer, on every backend, and damps confidence on out-of-scope input.",
+      "Umpirix attaches an ood score from 0 to 1 to every answer, on every backend, and damps confidence on out-of-scope input.",
       "Send abstain: true (or abstain_below) and the answer comes back with abstained: true and the reserved __none__ label instead of a guess.",
       "The leaderboard reports each backend's flag rate and confidently-wrong rate, including on CLINC150's public out-of-scope queries.",
       "Near-domain out-of-scope queries are harder than off-topic ones; pair abstain with calibration and the auto cascade.",
@@ -149,7 +149,7 @@ answers.intent.calibrated; // true when the map rewrote the confidence`,
       },
       {
         heading: "Two signals that catch it",
-        body: "OpenJev combines distance and entropy. Distance measures how far the input is from the question's own vocabulary: the instructions and every option description. Entropy measures how flat the distribution is. Distance dominates, because a peaked distribution on a distant input is exactly the confident mistake you want to catch. Both are backend-agnostic, so a Laya answer, a native-engine answer and an otsone-1 answer all get the same check.",
+        body: "Umpirix combines distance and entropy. Distance measures how far the input is from the question's own vocabulary: the instructions and every option description. Entropy measures how flat the distribution is. Distance dominates, because a peaked distribution on a distant input is exactly the confident mistake you want to catch. Both are backend-agnostic, so a Laya answer, a native-engine answer and an otsone-1 answer all get the same check.",
       },
       {
         heading: "Opt into abstain",
@@ -181,13 +181,13 @@ if (answers.intent.abstained) {
       },
       {
         heading: "Measure it on public data",
-        body: "The OpenJev leaderboard runs every backend it can reach over an in-repo out-of-scope probe set and over CLINC150's public out-of-scope test queries. It reports how often each backend flags the input (higher is better), how often it answers at 0.9 confidence or more anyway (lower is better), and on CLINC150 the flag rate at a 5% false-alarm rate on in-scope queries. The harness is in the repo, so you can re-run it on your own hardware and add your own backends.",
+        body: "The Umpirix leaderboard runs every backend it can reach over an in-repo out-of-scope probe set and over CLINC150's public out-of-scope test queries. It reports how often each backend flags the input (higher is better), how often it answers at 0.9 confidence or more anyway (lower is better), and on CLINC150 the flag rate at a 5% false-alarm rate on in-scope queries. The harness is in the repo, so you can re-run it on your own hardware and add your own backends.",
       },
     ],
     faqs: [
       {
         q: "Does Jev abstain on out-of-scope inputs?",
-        a: "The Jev wire format has no abstain field, so a Jev answer always names one of your options. You can detect some cases by thresholding confidence, but confident out-of-scope answers slip through. OpenJev adds the ood score and abstain on top of any backend it serves.",
+        a: "The Jev wire format has no abstain field, so a Jev answer always names one of your options. You can detect some cases by thresholding confidence, but confident out-of-scope answers slip through. Umpirix adds the ood score and abstain on top of any backend it serves.",
       },
       {
         q: "Will abstain lower my accuracy on normal inputs?",
@@ -222,7 +222,7 @@ if (answers.intent.abstained) {
       "air-gapped llm classification",
     ],
     intro:
-      "Hosted decision APIs send every input to a third party. For support tickets, health notes or anything with personal data, that makes the vendor a processor under GDPR and turns every new use case into a data-protection review. OpenJev is Apache-2.0 and speaks the same /v1/systemone wire format as Jev, so you can run it inside your own network and keep the inputs there.",
+      "Hosted decision APIs send every input to a third party. For support tickets, health notes or anything with personal data, that makes the vendor a processor under GDPR and turns every new use case into a data-protection review. Umpirix is Apache-2.0 and speaks the same /v1/systemone wire format as Jev, so you can run it inside your own network and keep the inputs there.",
     takeaways: [
       "Same request and response shape as Jev: existing clients change their base URL, not their code.",
       "Local backends (native engine, laya-onnx on CPU, laya-mlx on Apple Silicon, otsone-1) answer without any outbound call.",
@@ -233,7 +233,7 @@ if (answers.intent.abstained) {
     sections: [
       {
         heading: "What leaves the box, and what does not",
-        body: "On a local backend, a decision is computed in-process or in a local sidecar. The state you send, the questions and the answers stay in your network. Request logs and decision history are written to your own Postgres (or the embedded PGlite for a single node). Nothing is sent to OpenJev's authors. If you set an LLM provider for the auto cascade, only the questions that escalate are sent to that provider, and the response tells you which ones did.",
+        body: "On a local backend, a decision is computed in-process or in a local sidecar. The state you send, the questions and the answers stay in your network. Request logs and decision history are written to your own Postgres (or the embedded PGlite for a single node). Nothing is sent to Umpirix's authors. If you set an LLM provider for the auto cascade, only the questions that escalate are sent to that provider, and the response tells you which ones did.",
         bullets: [
           "Local only: native, laya-onnx, laya-mlx, otsone-1.",
           "Outbound, opt-in: auto escalation and the any-LLM backend, to the provider you configure.",
@@ -261,9 +261,9 @@ npm run serve                # POST /api/v1/systemone on your own host`,
       },
     ],
     table: {
-      caption: "Hosted decision API vs self-hosted OpenJev",
+      caption: "Hosted decision API vs self-hosted Umpirix",
       colA: "Hosted API",
-      colB: "Self-hosted OpenJev",
+      colB: "Self-hosted Umpirix",
       rows: [
         { label: "Where inputs are processed", a: "Vendor cloud", b: "Your servers" },
         { label: "Processor agreement", a: "Needed with the vendor", b: "Not for local backends" },
@@ -273,8 +273,8 @@ npm run serve                # POST /api/v1/systemone on your own host`,
     },
     faqs: [
       {
-        q: "Is OpenJev GDPR compliant?",
-        a: "Software is not compliant on its own; deployments are. What OpenJev gives you is the ability to process decisions without sending personal data to a third party, and to control where logs live and how long they are kept.",
+        q: "Is Umpirix GDPR compliant?",
+        a: "Software is not compliant on its own; deployments are. What Umpirix gives you is the ability to process decisions without sending personal data to a third party, and to control where logs live and how long they are kept.",
       },
       {
         q: "Can it run fully air-gapped?",
@@ -309,7 +309,7 @@ npm run serve                # POST /api/v1/systemone on your own host`,
       "llm classification confidence python",
     ],
     intro:
-      "Instructor made response_model the habit: describe the output as a Pydantic model and get a validated instance back. For decision fields (Literal labels, yes/no flags, 0 to 4 ratings) it cannot tell you how sure the model was. The openjev-adapters Instructor bridge takes the same Pydantic model, answers it through OpenJev, and returns the instance plus the confidence behind every field.",
+      "Instructor made response_model the habit: describe the output as a Pydantic model and get a validated instance back. For decision fields (Literal labels, yes/no flags, 0 to 4 ratings) it cannot tell you how sure the model was. The openjev-adapters Instructor bridge takes the same Pydantic model, answers it through Umpirix, and returns the instance plus the confidence behind every field.",
     takeaways: [
       "Same response_model, same messages: the call shape mirrors client.chat.completions.create.",
       "Literal and Enum fields become Choice questions, bool becomes Noul, bounded int becomes Score.",
@@ -320,7 +320,7 @@ npm run serve                # POST /api/v1/systemone on your own host`,
     sections: [
       {
         heading: "The three lines",
-        body: "Install openjev-adapters, point it at an OpenJev server with OPENJEV_BASE_URL (self-hosted or hosted), and swap the Instructor client for the bridge on your decision models.",
+        body: "Install openjev-adapters, point it at an Umpirix server with OPENJEV_BASE_URL (self-hosted or hosted), and swap the Instructor client for the bridge on your decision models.",
         code: {
           lang: "python",
           code: `from openjev_adapters.instructor import from_openjev

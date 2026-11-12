@@ -17,7 +17,7 @@ import {
 /**
  * Benchmark Submissions: a third party points their own typed-decision model
  * at the shipped 93-case gold calibration suite and gets scored by the same
- * engine OpenJev's own models are scored by (see benchmark-submissions.server.ts
+ * engine Umpirix's own models are scored by (see benchmark-submissions.server.ts
  * for the full design note). Auth matches every other console-scoped /api/v1/*
  * route: an `ots_live_…` API key bearer, or the console session.
  *

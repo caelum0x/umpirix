@@ -106,7 +106,7 @@ function fmtDate(ms: number): string {
 }
 
 const EXAMPLE_ENDPOINT_CONTRACT = `POST <your endpoint>
-{ "state": <same state every OpenJev model gets>, "questions": {...} }
+{ "state": <same state every Umpirix model gets>, "questions": {...} }
 
 -> 200 { "answers": { "<question id>": { "type": "choice", "choice": "...", "probabilities": {...}, "confidence": 0.0..1.0 }, ... } }`;
 
@@ -192,7 +192,7 @@ function SubmitPage() {
           </p>
           <h1 className="text-3xl font-medium tracking-tight">Submit your model</h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            Run the same 93-case gold calibration suite every OpenJev model is scored on (
+            Run the same 93-case gold calibration suite every Umpirix model is scored on (
             <code className="font-mono">src/lib/jev/gold/</code>) against your own typed-decision
             model, and show up on the{" "}
             <Link to="/leaderboard" className="underline decoration-border underline-offset-2">
@@ -209,7 +209,7 @@ function SubmitPage() {
         {!hasKey ? (
           <section className="space-y-2 rounded-md bg-inset p-6">
             <p className="text-sm text-fg">
-              Submitting requires an OpenJev API key (free). This runs through the same auth, rate
+              Submitting requires an Umpirix API key (free). This runs through the same auth, rate
               limit, and quota system as every other API call.
             </p>
             <Link to="/keys" className={cn(buttonVariants({ variant: "secondary" }))}>

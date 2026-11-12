@@ -1,7 +1,7 @@
 /**
  * INTEGRATIONS — the content behind /integrations and /integrations/$slug.
  *
- * Ten real integration guides showing how to wire a typed OpenJev decision
+ * Ten real integration guides showing how to wire a typed Umpirix decision
  * into a specific framework or runtime: install, client init, a full working
  * example, and gotchas. Every guide uses the real API shape:
  *
@@ -65,7 +65,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     kind: "js-ts",
     category: "Next.js",
     description:
-      "Wire typed OpenJev decisions into Next.js App Router route handlers and Server Actions — classify tickets, gate content, and route requests without text parsing.",
+      "Wire typed Umpirix decisions into Next.js App Router route handlers and Server Actions — classify tickets, gate content, and route requests without text parsing.",
     keywords: [
       "nextjs typed decision",
       "nextjs llm classification",
@@ -183,7 +183,7 @@ export async function POST(req: Request) {
     kind: "js-ts",
     category: "Node.js",
     description:
-      "Add typed OpenJev decisions to an Express.js API as a middleware layer — classify inbound requests, gate routes by intent, and enrich payloads before they reach your handlers.",
+      "Add typed Umpirix decisions to an Express.js API as a middleware layer — classify inbound requests, gate routes by intent, and enrich payloads before they reach your handlers.",
     keywords: [
       "express llm middleware",
       "node typed decision",
@@ -192,7 +192,7 @@ export async function POST(req: Request) {
       "node llm classification",
     ],
     intro:
-      "Express middleware is the natural place to classify inbound payloads: parse the body, decide its intent or safety, annotate the request, and pass control to the handler. OpenJev fits this slot directly — one systemOne call per request, typed answers attached to req.body, no text-parsing glue required.",
+      "Express middleware is the natural place to classify inbound payloads: parse the body, decide its intent or safety, annotate the request, and pass control to the handler. Umpirix fits this slot directly — one systemOne call per request, typed answers attached to req.body, no text-parsing glue required.",
     takeaways: [
       "Build a reusable classifyMiddleware that calls systemOne and annotates req with typed answers.",
       "Gate dangerous or off-topic requests before they reach your business logic.",
@@ -315,7 +315,7 @@ app.listen(3000);`,
     kind: "python",
     category: "Python",
     description:
-      "Call the OpenJev HTTP API from a FastAPI endpoint using httpx — classify payloads, gate actions, and return typed decisions alongside your existing Pydantic models.",
+      "Call the Umpirix HTTP API from a FastAPI endpoint using httpx — classify payloads, gate actions, and return typed decisions alongside your existing Pydantic models.",
     keywords: [
       "fastapi llm classification",
       "openjev fastapi",
@@ -453,7 +453,7 @@ async def classify_ticket(ticket: TicketIn):
     kind: "python",
     category: "Python",
     description:
-      "Call the OpenJev decision API from Django views using httpx — add typed sentiment scoring, spam detection, and content classification to Django REST Framework endpoints.",
+      "Call the Umpirix decision API from Django views using httpx — add typed sentiment scoring, spam detection, and content classification to Django REST Framework endpoints.",
     keywords: [
       "django llm classification",
       "django ai view",
@@ -462,7 +462,7 @@ async def classify_ticket(ticket: TicketIn):
       "django rest framework llm",
     ],
     intro:
-      "Django views process a request and return a response — inserting an OpenJev decision is one extra HTTP call with httpx, placed before (or after) your database work. You get a typed label and a confidence back; your view branches on it and returns whatever Django already returns. No new framework concepts, no ORM changes.",
+      "Django views process a request and return a response — inserting an Umpirix decision is one extra HTTP call with httpx, placed before (or after) your database work. You get a typed label and a confidence back; your view branches on it and returns whatever Django already returns. No new framework concepts, no ORM changes.",
     takeaways: [
       "Use a module-scope httpx.Client (sync) or httpx.AsyncClient (async Django) so connections are pooled.",
       "Read credentials from Django settings, which read from environment variables.",
@@ -567,7 +567,7 @@ class ClassifyReviewView(View):
         a: "Yes, but run the httpx call in a background task (Celery, Django-Q) rather than in the signal handler itself to avoid blocking the request thread.",
       },
       {
-        q: "How do I test without a live OpenJev endpoint?",
+        q: "How do I test without a live Umpirix endpoint?",
         a: "Mock httpx.Client.post in your test with unittest.mock.patch, returning a Response with a canned answers JSON. Decisions are deterministic so golden outputs are stable across test runs.",
       },
     ],
@@ -587,7 +587,7 @@ class ClassifyReviewView(View):
     kind: "js-ts",
     category: "LangChain",
     description:
-      "Replace brittle StringOutputParser routing nodes in a LangChain.js graph with typed OpenJev decisions — get a Choice for the next tool and a Noul for step verification.",
+      "Replace brittle StringOutputParser routing nodes in a LangChain.js graph with typed Umpirix decisions — get a Choice for the next tool and a Noul for step verification.",
     keywords: [
       "langchain typed decision",
       "langchainjs routing",
@@ -596,7 +596,7 @@ class ClassifyReviewView(View):
       "langchain structured output alternative",
     ],
     intro:
-      "LangChain.js graphs break down at the routing and verification nodes: you ask the LLM which tool to call next and parse the reply — a fragile pattern that fails on edge cases and makes runs unreproducible. Replacing those nodes with typed OpenJev decisions gives you a distribution over your actual tool set, a confidence to threshold, and deterministic behavior for the same agent state.",
+      "LangChain.js graphs break down at the routing and verification nodes: you ask the LLM which tool to call next and parse the reply — a fragile pattern that fails on edge cases and makes runs unreproducible. Replacing those nodes with typed Umpirix decisions gives you a distribution over your actual tool set, a confidence to threshold, and deterministic behavior for the same agent state.",
     takeaways: [
       "Create a route node as a RunnableLambda that calls systemOne and returns the next step as a typed value.",
       "Use a Noul for step verification: did the tool output satisfy the current step?",
@@ -715,7 +715,7 @@ const graph = new StateGraph({ channels: {} })
     kind: "python",
     category: "LangChain",
     description:
-      "Replace LangChain Python routing chains with typed OpenJev decisions — a plain httpx call returns a Choice for next action and a Noul for step completion, deterministic every run.",
+      "Replace LangChain Python routing chains with typed Umpirix decisions — a plain httpx call returns a Choice for next action and a Noul for step completion, deterministic every run.",
     keywords: [
       "langchain python typed decision",
       "langgraph python routing",
@@ -724,7 +724,7 @@ const graph = new StateGraph({ channels: {} })
       "langchain structured output python",
     ],
     intro:
-      "LangChain Python agent graphs share the same routing problem as their JS counterpart: a chain that returns plain text needs parsing, breaks across model versions, and makes runs unreproducible. A typed decision node calls OpenJev over httpx, returns a Python dict with typed answers, and routes on values — not parsed strings.",
+      "LangChain Python agent graphs share the same routing problem as their JS counterpart: a chain that returns plain text needs parsing, breaks across model versions, and makes runs unreproducible. A typed decision node calls Umpirix over httpx, returns a Python dict with typed answers, and routes on values — not parsed strings.",
     takeaways: [
       "Write the routing node as a plain Python function that calls systemOne over httpx and returns augmented state.",
       "Use a shared httpx.Client at module scope — pass it into the node via a closure to avoid re-creating it.",
@@ -862,7 +862,7 @@ app = graph.compile()`,
     kind: "js-ts",
     category: "Vercel AI SDK",
     description:
-      "Use typed OpenJev decisions as a pre-generation gate in Vercel AI SDK route handlers — classify intent, block off-topic requests, and stream only when the typed check passes.",
+      "Use typed Umpirix decisions as a pre-generation gate in Vercel AI SDK route handlers — classify intent, block off-topic requests, and stream only when the typed check passes.",
     keywords: [
       "vercel ai sdk typed decision",
       "ai sdk llm gate",
@@ -871,7 +871,7 @@ app = graph.compile()`,
       "ai sdk classification",
     ],
     intro:
-      "The Vercel AI SDK handles generative streaming well; it handles gating and routing poorly — those steps are not generation and should not be treated as such. A typed OpenJev decision before the streamText call classifies the message, checks policy, and decides whether to stream at all — all without producing a single generated token for the non-generative steps.",
+      "The Vercel AI SDK handles generative streaming well; it handles gating and routing poorly — those steps are not generation and should not be treated as such. A typed Umpirix decision before the streamText call classifies the message, checks policy, and decides whether to stream at all — all without producing a single generated token for the non-generative steps.",
     takeaways: [
       "Run the typed gate decision before calling streamText — only pay for generation on requests that pass.",
       "Gate on choice (topic, intent) and noul (safety, policy) in one systemOne call.",
@@ -954,7 +954,7 @@ export async function POST(req: Request) {
     faqs: [
       {
         q: "Can I use this with other AI SDK providers like Anthropic or Mistral?",
-        a: "Yes. The OpenJev gate is independent of the AI SDK model provider. Swap openai('gpt-4o') for anthropic('claude-3-5-sonnet') or any other provider — the gate runs first and the provider is only invoked if it passes.",
+        a: "Yes. The Umpirix gate is independent of the AI SDK model provider. Swap openai('gpt-4o') for anthropic('claude-3-5-sonnet') or any other provider — the gate runs first and the provider is only invoked if it passes.",
       },
       {
         q: "What if the gate itself is slow and adds latency to the stream start?",
@@ -981,7 +981,7 @@ export async function POST(req: Request) {
     kind: "edge",
     category: "Edge",
     description:
-      "Call the OpenJev HTTP API from a Cloudflare Worker using the native fetch API — classify traffic, gate requests, and route at the edge with typed decisions and no Node.js dependency.",
+      "Call the Umpirix HTTP API from a Cloudflare Worker using the native fetch API — classify traffic, gate requests, and route at the edge with typed decisions and no Node.js dependency.",
     keywords: [
       "cloudflare workers llm",
       "edge classification",
@@ -990,7 +990,7 @@ export async function POST(req: Request) {
       "cloudflare ai classification",
     ],
     intro:
-      "Cloudflare Workers run V8 isolates at the edge with no Node.js runtime — but they have the global fetch API, which is all OpenJev needs. A typed decision in a Worker is a fetch POST to the decision engine, two JSON manipulations, and a gate: no SDK, no npm install, no Node.js shims.",
+      "Cloudflare Workers run V8 isolates at the edge with no Node.js runtime — but they have the global fetch API, which is all Umpirix needs. A typed decision in a Worker is a fetch POST to the decision engine, two JSON manipulations, and a gate: no SDK, no npm install, no Node.js shims.",
     takeaways: [
       "Use the native fetch API — no npm install or Node.js shims required in a Worker.",
       "Store OPENJEV_BASE_URL and OPENJEV_API_KEY as Wrangler secrets, not plain text in wrangler.toml.",
@@ -1096,7 +1096,7 @@ export default {
       },
       {
         q: "Where should I run the decision engine for lowest latency?",
-        a: "Deploy the OpenJev engine on Cloudflare Workers (via the Docker-to-Workers migration path) or on a Cloudflare-connected server in the same region as your Worker. Cross-region calls add a full inter-region round-trip on every decision.",
+        a: "Deploy the Umpirix engine on Cloudflare Workers (via the Docker-to-Workers migration path) or on a Cloudflare-connected server in the same region as your Worker. Cross-region calls add a full inter-region round-trip on every decision.",
       },
       {
         q: "Does this work in Cloudflare Pages Functions too?",
@@ -1118,7 +1118,7 @@ export default {
     kind: "edge",
     category: "Edge",
     description:
-      "Use the OpenJev decision API from a Deno Deploy server — classify documents, detect PII, and score quality using the native Deno fetch API with typed JSON responses.",
+      "Use the Umpirix decision API from a Deno Deploy server — classify documents, detect PII, and score quality using the native Deno fetch API with typed JSON responses.",
     keywords: [
       "deno deploy llm",
       "deno typed decision",
@@ -1127,10 +1127,10 @@ export default {
       "deno fetch llm api",
     ],
     intro:
-      "Deno Deploy servers use the native fetch API and read secrets from Deno.env — the same shape as any edge runtime. An OpenJev decision is one fetch call with a JSON body, no npm install, and no Node.js compatibility layer. You get typed answers back as plain JSON and branch on them with TypeScript's narrowing.",
+      "Deno Deploy servers use the native fetch API and read secrets from Deno.env — the same shape as any edge runtime. An Umpirix decision is one fetch call with a JSON body, no npm install, and no Node.js compatibility layer. You get typed answers back as plain JSON and branch on them with TypeScript's narrowing.",
     takeaways: [
       "Read OPENJEV_BASE_URL and OPENJEV_API_KEY from Deno.env — add them in the Deno Deploy dashboard.",
-      "No npm install: the OpenJev API is plain JSON over fetch, compatible with any Deno runtime.",
+      "No npm install: the Umpirix API is plain JSON over fetch, compatible with any Deno runtime.",
       "Deno.serve handles async handlers natively — await the fetch call inline.",
       "Deploy with deployctl; decisions work identically on local Deno and Deno Deploy.",
     ],
@@ -1257,7 +1257,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     kind: "edge",
     category: "Edge",
     description:
-      "Call the OpenJev API from a Supabase Edge Function to classify user-generated content, then write the typed verdict back to Postgres in the same function invocation.",
+      "Call the Umpirix API from a Supabase Edge Function to classify user-generated content, then write the typed verdict back to Postgres in the same function invocation.",
     keywords: [
       "supabase edge function llm",
       "supabase ai classification",
@@ -1266,7 +1266,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       "supabase postgres classification",
     ],
     intro:
-      "Supabase Edge Functions run Deno at the edge with direct access to your Postgres database via the Supabase client. Pairing them with OpenJev lets you classify inbound content — a post, a review, a support ticket — and write the typed decision (category, moderation flag, quality score) back to a Postgres column in the same invocation: one network hop per event.",
+      "Supabase Edge Functions run Deno at the edge with direct access to your Postgres database via the Supabase client. Pairing them with Umpirix lets you classify inbound content — a post, a review, a support ticket — and write the typed decision (category, moderation flag, quality score) back to a Postgres column in the same invocation: one network hop per event.",
     takeaways: [
       "The Edge Function calls systemOne over fetch, reads typed answers, and upserts them to a Postgres classification table.",
       "Store OPENJEV_BASE_URL and OPENJEV_API_KEY via supabase secrets set — never inline them.",
@@ -1397,12 +1397,12 @@ serve(async (req: Request): Promise<Response> => {
   // ── Agents ────────────────────────────────────────────────────────────────
   {
     slug: "mcp",
-    title: "OpenJev MCP server: typed decisions as tools for Claude Code and Cursor",
+    title: "Umpirix MCP server: typed decisions as tools for Claude Code and Cursor",
     navLabel: "MCP",
     kind: "js-ts",
     category: "Model Context Protocol",
     description:
-      "Give an MCP-aware agent four typed-decision tools (choice, score, noul, decide) from your own OpenJev server, over HTTP or stdio, with no API key.",
+      "Give an MCP-aware agent four typed-decision tools (choice, score, noul, decide) from your own Umpirix server, over HTTP or stdio, with no API key.",
     keywords: [
       "mcp classification server",
       "mcp typed decision tools",
@@ -1411,7 +1411,7 @@ serve(async (req: Request): Promise<Response> => {
       "openjev mcp",
     ],
     intro:
-      "An agent that needs to route, label or gate something usually asks its own model and parses the reply. With the OpenJev MCP server it calls a tool instead and gets a typed answer with a probability for every option. The server is part of OpenJev: POST /v1/mcp speaks the Model Context Protocol over stateless Streamable HTTP, and `openjev mcp` is a stdio bridge to the same endpoint for clients that launch a local command.",
+      "An agent that needs to route, label or gate something usually asks its own model and parses the reply. With the Umpirix MCP server it calls a tool instead and gets a typed answer with a probability for every option. The server is part of Umpirix: POST /v1/mcp speaks the Model Context Protocol over stateless Streamable HTTP, and `openjev mcp` is a stdio bridge to the same endpoint for clients that launch a local command.",
     takeaways: [
       "Four tools: choice (pick one option), score (rate on a scale), noul (yes/no with a probability), decide (several typed questions in one call).",
       "Tool calls run through the same path as POST /v1/systemone, so answers, validation and limits are identical.",
@@ -1421,7 +1421,7 @@ serve(async (req: Request): Promise<Response> => {
     sections: [
       {
         heading: "Start the server",
-        body: "The MCP endpoint is served by the normal OpenJev server. Start it any way you like; the examples below use the dev server on port 8080.",
+        body: "The MCP endpoint is served by the normal Umpirix server. Start it any way you like; the examples below use the dev server on port 8080.",
         code: {
           lang: "bash",
           code: `git clone https://github.com/caelum0x/openjev && cd openjev
@@ -1437,7 +1437,7 @@ npm run dev            # http://localhost:8080, MCP at /v1/mcp`,
           code: `# HTTP
 claude mcp add --transport http openjev http://localhost:8080/v1/mcp
 
-# stdio (path to your OpenJev clone)
+# stdio (path to your Umpirix clone)
 claude mcp add openjev --env OPENJEV_BASE_URL=http://localhost:8080 -- node /path/to/openjev/scripts/cli.mjs mcp`,
         },
       },
@@ -1501,7 +1501,7 @@ claude mcp add openjev --env OPENJEV_BASE_URL=http://localhost:8080 -- node /pat
     faqs: [
       {
         q: "Does the MCP server need an API key?",
-        a: "No. A self-hosted OpenJev server answers without one. If your server issues `ots_live_` keys, send one as a Bearer token: an Authorization header on the HTTP transport, or OPENJEV_API_KEY for `openjev mcp`.",
+        a: "No. A self-hosted Umpirix server answers without one. If your server issues `ots_live_` keys, send one as a Bearer token: an Authorization header on the HTTP transport, or OPENJEV_API_KEY for `openjev mcp`.",
       },
       {
         q: "Which MCP protocol versions does it answer?",

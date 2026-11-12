@@ -27,7 +27,7 @@ export const Route = createFileRoute("/benchmarks")({
     const path = "/benchmarks";
     const title = `Latency benchmarks · ${SITE_NAME}`;
     const description =
-      "Measured p50/p95 engine latency and determinism for the OpenJev embedding and lexical engines, with the script, machine and method to reproduce them.";
+      "Measured p50/p95 engine latency and determinism for the Umpirix embedding and lexical engines, with the script, machine and method to reproduce them.";
     return {
       meta: [
         { title },
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/benchmarks")({
         { name: "twitter:description", content: description },
         {
           "script:ld+json": articleLd({
-            headline: "OpenJev latency benchmarks",
+            headline: "Umpirix latency benchmarks",
             description,
             path,
             dateModified: LATENCY_BENCH.measured_at,

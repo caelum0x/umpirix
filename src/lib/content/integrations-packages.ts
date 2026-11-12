@@ -10,12 +10,12 @@ const UPDATED = "2026-09-24";
 export const PACKAGE_INTEGRATIONS: readonly Integration[] = [
   {
     slug: "ai-sdk-provider",
-    title: "@openjev/ai-sdk: an OpenJev provider for the Vercel AI SDK",
+    title: "@openjev/ai-sdk: an Umpirix provider for the Vercel AI SDK",
     navLabel: "AI SDK provider",
     kind: "js-ts",
     category: "Vercel AI SDK",
     description:
-      "Use OpenJev as an AI SDK evaluation model, as agent tools, and as evaluators for generated output, with confidence, abstain and the auto cascade on every answer.",
+      "Use Umpirix as an AI SDK evaluation model, as agent tools, and as evaluators for generated output, with confidence, abstain and the auto cascade on every answer.",
     keywords: [
       "ai sdk evaluation model",
       "experimental_evaluate",
@@ -24,7 +24,7 @@ export const PACKAGE_INTEGRATIONS: readonly Integration[] = [
       "openjev ai sdk provider",
     ],
     intro:
-      '@openjev/ai-sdk connects OpenJev to the Vercel AI SDK in three ways. openjev("auto") is an evaluation model for experimental_evaluate. choiceTool, scoreTool, noulTool and decisionTool are tools an agent can call. evaluator grades a generated reply against typed questions. Every answer comes back with its confidence and distribution, and with whether it abstained or was escalated to an LLM.',
+      '@openjev/ai-sdk connects Umpirix to the Vercel AI SDK in three ways. openjev("auto") is an evaluation model for experimental_evaluate. choiceTool, scoreTool, noulTool and decisionTool are tools an agent can call. evaluator grades a generated reply against typed questions. Every answer comes back with its confidence and distribution, and with whether it abstained or was escalated to an LLM.',
     takeaways: [
       'experimental_evaluate has the same shape as System One, so openjev("auto") is a drop-in evaluation model.',
       "Trust signals (confidence, abstained, ood, escalated, calibrated) are returned in providerMetadata.openjev.",
@@ -99,9 +99,9 @@ const { pass, reasons } = await check({ input: question, output: draft });`,
       {
         heading: "Gotchas",
         bullets: [
-          "The AI SDK requires a Choice answer to name a real option. When OpenJev abstains, the answer is its best option and abstained: true is in providerMetadata.openjev, plus a warning. Check it before acting.",
+          "The AI SDK requires a Choice answer to name a real option. When Umpirix abstains, the answer is its best option and abstained: true is in providerMetadata.openjev, plus a warning. Check it before acting.",
           'Model "auto" only escalates when the server has an LLM provider configured; otherwise the escalation report says why it was skipped.',
-          "Tools and evaluators default to abstain: true. Set abstain: false on createOpenJev for the classic always-answer behaviour.",
+          "Tools and evaluators default to abstain: true. Set abstain: false on createUmpirix for the classic always-answer behaviour.",
         ],
       },
     ],
@@ -112,7 +112,7 @@ const { pass, reasons } = await check({ input: question, output: draft });`,
       },
       {
         q: "Does it work against a self-hosted server?",
-        a: "Yes. Set OPENJEV_BASE_URL to your server, or pass baseURL to createOpenJev. The package only talks to /v1/systemone.",
+        a: "Yes. Set OPENJEV_BASE_URL to your server, or pass baseURL to createUmpirix. The package only talks to /v1/systemone.",
       },
     ],
     related: [
@@ -139,7 +139,7 @@ const { pass, reasons } = await check({ input: question, output: draft });`,
       "python llm classification abstain",
     ],
     intro:
-      "The openjev-adapters Instructor bridge reads the same Pydantic model you pass to Instructor, answers its decision fields through OpenJev, and returns the validated instance plus a report with the confidence behind every field. Literal and Enum fields become Choice questions, bool becomes Noul, bounded int becomes Score.",
+      "The openjev-adapters Instructor bridge reads the same Pydantic model you pass to Instructor, answers its decision fields through Umpirix, and returns the validated instance plus a report with the confidence behind every field. Literal and Enum fields become Choice questions, bool becomes Noul, bounded int becomes Score.",
     takeaways: [
       "Call shape mirrors Instructor: client.chat.completions.create(response_model=..., messages=...).",
       "create_with_confidence returns (model, report); report.below(0.8) lists the fields to review.",

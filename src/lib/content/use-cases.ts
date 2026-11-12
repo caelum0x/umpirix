@@ -33,7 +33,7 @@ export interface UseCase {
   readonly primitiveLabel: string;
   /** The problem, stated plainly. */
   readonly problem: string;
-  /** How OpenJev solves it, and why this primitive. */
+  /** How Umpirix solves it, and why this primitive. */
   readonly solution: string;
   /** Why the code stays deterministic around the judgment. */
   readonly why: readonly UseCaseSection[];
@@ -45,7 +45,7 @@ export interface UseCase {
   readonly cookbook?: { readonly label: string; readonly id: string };
 }
 
-/** All five OpenJev backends, for reference on each page. */
+/** All five Umpirix backends, for reference on each page. */
 export const BACKENDS = [
   { id: "laya-mlx", note: "Apple-silicon local, MLX — fastest on a Mac" },
   { id: "laya-onnx", note: "CPU/Linux local, ONNX Runtime — the prod default" },

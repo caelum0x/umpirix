@@ -12,7 +12,7 @@ import {
 const PATH = "/integrations";
 const TITLE = `Integrations — typed decisions in every stack · ${SITE_NAME}`;
 const DESCRIPTION =
-  "Step-by-step guides for wiring OpenJev typed decisions into Next.js, Express, FastAPI, Django, LangChain, Vercel AI SDK, Cloudflare Workers, Deno Deploy, and Supabase Edge Functions.";
+  "Step-by-step guides for wiring Umpirix typed decisions into Next.js, Express, FastAPI, Django, LangChain, Vercel AI SDK, Cloudflare Workers, Deno Deploy, and Supabase Edge Functions.";
 
 export const Route = createFileRoute("/integrations/")({
   head: () => ({
@@ -61,7 +61,7 @@ function IntegrationsIndex() {
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             Real, runnable examples showing where a{" "}
-            <span className="text-fg">typed OpenJev decision</span> fits in
+            <span className="text-fg">typed Umpirix decision</span> fits in
             your framework — install, client init, a working example, and
             production gotchas. One{" "}
             <span className="font-mono text-fg">POST /api/v1/systemone</span>{" "}

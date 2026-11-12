@@ -17,7 +17,7 @@ import {
 const PATH = "/backends";
 const TITLE = `Backends — five inference engines for typed decisions · ${SITE_NAME}`;
 const DESCRIPTION =
-  "Compare all five OpenJev backends: laya-mlx (Apple Silicon), laya-onnx (Linux CPU), native-kernel (in-process C++/Rust), local-ts (pure TypeScript), and any-llm (hosted LLM fallback).";
+  "Compare all five Umpirix backends: laya-mlx (Apple Silicon), laya-onnx (Linux CPU), native-kernel (in-process C++/Rust), local-ts (pure TypeScript), and any-llm (hosted LLM fallback).";
 
 export const Route = createFileRoute("/backends/")({
   head: () => ({
@@ -68,7 +68,7 @@ function BackendsIndex() {
             Five inference engines, one API.
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            Every OpenJev backend accepts the same{" "}
+            Every Umpirix backend accepts the same{" "}
             <span className="font-mono text-fg">POST /v1/systemone</span> — you
             switch backends by changing one environment variable. Pick the one
             that matches your platform, latency budget, and accuracy

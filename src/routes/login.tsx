@@ -7,7 +7,7 @@ import { authEnabled, signInWithEmail, signUpWithEmail } from "@/lib/auth/client
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Sign in — OpenJev" }] }),
+  head: () => ({ meta: [{ title: "Sign in — Umpirix" }] }),
   component: LoginPage,
 });
 

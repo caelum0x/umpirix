@@ -51,3 +51,10 @@ Bundled subprojects
     code, not derived from a TypeSafe AI SDK; see sdk/ai-sdk/NOTICE.
   - sdk/scribase-decisions/ — a thin Scribase-named re-export of sdk/js
     (MIT, same TypeSafe AI SDK provenance as sdk/js). See its own NOTICE.
+
+IBM Plex Mono (src/lib/og/fonts/ibm-plex-mono-medium.ts)
+  Copyright 2017 IBM Corp. Licensed under the SIL Open Font License 1.1
+  (src/lib/og/fonts/OFL-IBM-Plex-Mono.txt). Embedded so the OpenGraph card
+  route (/api/v1/og/decision) renders text identically on every deployment.
+
+@resvg/resvg-wasm — Mozilla Public License 2.0 (unmodified, used as a dependency).

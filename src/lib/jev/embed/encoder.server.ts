@@ -93,7 +93,9 @@ type Loaded = {
   dir: string;
 };
 
-let loading: Promise<Loaded | { error: string }> | null = null;
+type LoadResult = Loaded | { error: string; missing?: boolean };
+
+let loading: Promise<LoadResult> | null = null;
 let loadedDir: string | null = null;
 const cache = new Map<string, Float32Array>();
 
@@ -102,9 +104,10 @@ function disabled(): boolean {
   return v === "off" || v === "0" || v === "false";
 }
 
-async function load(dir: string): Promise<Loaded | { error: string }> {
+async function load(dir: string): Promise<LoadResult> {
   const manifest = readManifest(dir);
-  if ("error" in manifest) return manifest;
+  // `missing` marks "files not there yet" so ensureLoaded can re-probe later.
+  if ("error" in manifest) return { ...manifest, missing: true };
   let ort: OrtModule;
   try {
     ort = (await import("onnxruntime-node")) as OrtModule;
@@ -133,7 +136,7 @@ async function load(dir: string): Promise<Loaded | { error: string }> {
   }
 }
 
-async function ensureLoaded(): Promise<Loaded | { error: string }> {
+async function ensureLoaded(): Promise<LoadResult> {
   if (disabled()) return { error: "disabled by OPENJEV_EMBED=off" };
   const dir = embedDir();
   if (!loading || loadedDir !== dir) {
@@ -141,7 +144,17 @@ async function ensureLoaded(): Promise<Loaded | { error: string }> {
     cache.clear();
     loading = load(dir);
   }
-  return loading;
+  const result = await loading;
+  // A missing model is not permanent: `npm run embed-download` may finish
+  // after the server booted. Re-probe (two existsSync calls) and load it the
+  // moment the files appear, instead of reporting "no tokenizer.json" until a
+  // restart. Real load failures (onnxruntime missing, bad weights) stay cached.
+  if ("error" in result && result.missing && !("error" in readManifest(dir))) {
+    cache.clear();
+    loading = load(dir);
+    return loading;
+  }
+  return result;
 }
 
 /** Whether the embedding engine can run here, and if not, why. Loads lazily. */

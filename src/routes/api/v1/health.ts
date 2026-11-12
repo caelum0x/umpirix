@@ -3,7 +3,7 @@ import { getSql, dbSource } from "@/lib/db";
 import { layaHealth, layaBackend } from "@/lib/jev/laya.server";
 import { nativeHealth } from "@/lib/jev/native.server";
 
-/** Semver version of the running OpenJev deployment. */
+/** Semver version of the running Umpirix deployment. */
 const VERSION = "0.1.0";
 
 type BackendEntry = {

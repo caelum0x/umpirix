@@ -113,7 +113,7 @@ export const GUIDES: readonly Guide[] = [
       "system one",
     ],
     intro:
-      "A typed decision is what you actually wanted when you reached for an LLM to classify, rate, or gate something: not a paragraph you have to parse, but a value of a known type with a confidence attached. OpenJev makes that value the primitive. You declare the answer space up front; the model fills it and hands back a probability distribution your code can act on.",
+      "A typed decision is what you actually wanted when you reached for an LLM to classify, rate, or gate something: not a paragraph you have to parse, but a value of a known type with a confidence attached. Umpirix makes that value the primitive. You declare the answer space up front; the model fills it and hands back a probability distribution your code can act on.",
     takeaways: [
       "A typed decision returns a value of a declared type — a labelled Choice, a Score level, or a Noul probability — never free-form prose.",
       "Because the answer space is closed, the output is valid by construction: no regex, no JSON.parse, no retry-until-it-parses loop.",
@@ -215,12 +215,12 @@ if (answers.is_angry.noul > 0.7) softenTone();`,
       "uncertainty estimation",
     ],
     intro:
-      "Calibration is the property that when a system says \"0.8\", it is right about 80% of the time across all the cases it labelled 0.8. Most LLM confidence numbers do not have it: ask a model how sure it is and you get a fluent number that tracks tone, not truth. OpenJev returns a confidence you can put a threshold on, which is the whole reason a threshold is worth setting.",
+      "Calibration is the property that when a system says \"0.8\", it is right about 80% of the time across all the cases it labelled 0.8. Most LLM confidence numbers do not have it: ask a model how sure it is and you get a fluent number that tracks tone, not truth. Umpirix returns a confidence you can put a threshold on, which is the whole reason a threshold is worth setting.",
     takeaways: [
       "Calibrated means the number matches reality: among all 0.7 answers, roughly 70% are correct.",
       "A model asked to self-report certainty gives an uncalibrated number — it reflects fluency, not correctness.",
       "Calibrated confidence lets you pick an operating point: trade coverage for precision by moving one threshold.",
-      "Because OpenJev returns the full distribution, you also see the runner-up, which is where most real ambiguity lives.",
+      "Because Umpirix returns the full distribution, you also see the runner-up, which is where most real ambiguity lives.",
     ],
     sections: [
       {
@@ -337,12 +337,12 @@ const { choice: label, probabilities, confidence } = answers.intent;`,
       },
       {
         heading: "The hybrid: extract open, decide closed",
-        body: "The strongest pipelines use both. Let a generative or extraction step pull the open values, then hand the structured result to OpenJev for the decisions — is this valid, which queue, how risky. You get the flexibility of generation where you need it and the calibration of a typed decision where it matters, instead of asking one prose call to do both and grading it by hand.",
+        body: "The strongest pipelines use both. Let a generative or extraction step pull the open values, then hand the structured result to Umpirix for the decisions — is this valid, which queue, how risky. You get the flexibility of generation where you need it and the calibration of a typed decision where it matters, instead of asking one prose call to do both and grading it by hand.",
       },
     ],
     table: {
       caption: "Which primitive fits the output",
-      colA: "Closed-set decision (OpenJev)",
+      colA: "Closed-set decision (Umpirix)",
       colB: "Open text (generative LLM)",
       rows: [
         { label: "Output is one of a known list", a: "Yes — Choice / Score / Noul", b: "Overkill" },
@@ -363,7 +363,7 @@ const { choice: label, probabilities, confidence } = answers.intent;`,
       },
       {
         q: "Can I combine extraction and decision in one call?",
-        a: "Extraction of unknown values is a generative job, so run it as a separate step. Feed its structured output back as state to OpenJev for the closed-set decisions in the same request.",
+        a: "Extraction of unknown values is a generative job, so run it as a separate step. Feed its structured output back as state to Umpirix for the closed-set decisions in the same request.",
       },
     ],
     related: [
@@ -470,7 +470,7 @@ export OPENJEV_BASE_URL=http://localhost:3000`,
       "migrate json mode",
     ],
     intro:
-      "JSON mode and structured outputs solved a real problem: the payload parses and matches your schema. But a schema constrains structure, not meaning — an enum field is still filled by ungrounded sampling with no probability behind it. This guide walks through moving just the decision fields to OpenJev, keeping JSON mode for the extraction fields where it shines.",
+      "JSON mode and structured outputs solved a real problem: the payload parses and matches your schema. But a schema constrains structure, not meaning — an enum field is still filled by ungrounded sampling with no probability behind it. This guide walks through moving just the decision fields to Umpirix, keeping JSON mode for the extraction fields where it shines.",
     takeaways: [
       "Keep JSON mode for extraction — names, amounts, nested objects. Move the decision fields — enums, ratings, booleans.",
       "A schema enum is a valid token with no confidence; a Choice is a distribution over the same set plus a confidence to gate on.",
@@ -527,7 +527,7 @@ else route(answers.category.choice, answers.priority.score);`,
       },
     ],
     table: {
-      caption: "JSON-mode field → OpenJev primitive",
+      caption: "JSON-mode field → Umpirix primitive",
       colA: "JSON-mode field",
       colB: "openjev primitive",
       rows: [
@@ -548,7 +548,7 @@ else route(answers.category.choice, answers.priority.score);`,
       },
       {
         q: "Is the request format locked to one vendor?",
-        a: "No. The payload is wire-compatible with the System One v1 API and runs on self-hosted OpenJev or any compatible hosted endpoint without changes.",
+        a: "No. The payload is wire-compatible with the System One v1 API and runs on self-hosted Umpirix or any compatible hosted endpoint without changes.",
       },
     ],
     related: [
@@ -841,7 +841,7 @@ const table = Object.fromEntries(
       "llm agent control flow",
     ],
     intro:
-      "Agents fall over on the small decisions between tool calls: which branch to take, whether a step succeeded, when to stop. Doing those with prose the agent parses is where loops go rogue. OpenJev makes each of those a typed decision with a confidence, so the control flow is code branching on a distribution — not a planner talking to itself.",
+      "Agents fall over on the small decisions between tool calls: which branch to take, whether a step succeeded, when to stop. Doing those with prose the agent parses is where loops go rogue. Umpirix makes each of those a typed decision with a confidence, so the control flow is code branching on a distribution — not a planner talking to itself.",
     takeaways: [
       "Use Choice to route between tools or branches, Noul to verify a step, Score to rate progress.",
       "Gate transitions on confidence so the agent asks for help instead of guessing at low certainty.",
@@ -897,7 +897,7 @@ if (check.answers.succeeded.noul < 0.6) retryOrReplan();`,
     faqs: [
       {
         q: "Does this replace my agent framework?",
-        a: "No. OpenJev is the decision primitive inside the loop — routing, verification, stop conditions — not the orchestrator. You keep your framework and swap prose-parsing control points for typed decisions.",
+        a: "No. Umpirix is the decision primitive inside the loop — routing, verification, stop conditions — not the orchestrator. You keep your framework and swap prose-parsing control points for typed decisions.",
       },
       {
         q: "How do I stop an agent from looping forever?",
@@ -932,7 +932,7 @@ if (check.answers.succeeded.noul < 0.6) retryOrReplan();`,
       "typed api response",
     ],
     intro:
-      "Backend code wants a typed value and a testable function, not a paragraph to parse and a flaky integration test. OpenJev fits the way services are already built: one HTTP call in, a typed decision out, deterministic per input, and self-hostable so the decision path has no third-party dependency you cannot control.",
+      "Backend code wants a typed value and a testable function, not a paragraph to parse and a flaky integration test. Umpirix fits the way services are already built: one HTTP call in, a typed decision out, deterministic per input, and self-hostable so the decision path has no third-party dependency you cannot control.",
     takeaways: [
       "One POST returns typed answers under the keys you named — no parsing layer, no retry-until-valid loop.",
       "Deterministic per input means real unit tests and safe caching by input hash.",
@@ -975,7 +975,7 @@ export async function handleInbound(req: Request) {
       },
       {
         heading: "Self-host inside your boundary",
-        body: "For regulated or latency-sensitive services, the decision path should not leave your infrastructure. OpenJev ships as a Docker image; run laya-onnx on CPU or laya-mlx on Apple silicon and point the SDK at your own URL. No data leaves your boundary, there is no per-call token bill, and latency is a local hop.",
+        body: "For regulated or latency-sensitive services, the decision path should not leave your infrastructure. Umpirix ships as a Docker image; run laya-onnx on CPU or laya-mlx on Apple silicon and point the SDK at your own URL. No data leaves your boundary, there is no per-call token bill, and latency is a local hop.",
         code: {
           lang: "bash",
           code: `docker run -p 3000:3000 openjev/engine
@@ -1063,7 +1063,7 @@ export OPENJEV_BASE_URL=http://localhost:3000
       },
       {
         heading: "Backfill locally at zero marginal cost",
-        body: "A million-row backfill on a generative API is a budget line item. With no generation, OpenJev runs the backfill on a local backend — laya-onnx on CPU or the native scorer — as an ordinary batch job. Parallelize across workers, point them at your self-hosted engine, and the marginal cost per row collapses toward zero.",
+        body: "A million-row backfill on a generative API is a budget line item. With no generation, Umpirix runs the backfill on a local backend — laya-onnx on CPU or the native scorer — as an ordinary batch job. Parallelize across workers, point them at your self-hosted engine, and the marginal cost per row collapses toward zero.",
       },
       {
         heading: "Confidence as a QA column",

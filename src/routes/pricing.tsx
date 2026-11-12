@@ -9,14 +9,15 @@ import {
   pricePer1kDecisionsUsd,
   type PlanDefinition,
 } from "@/lib/jev/plans";
-import { pageHead } from "@/lib/seo/site";
+import { DEV_SITE_URL, pageHead } from "@/lib/seo/site";
+import { authEnabled } from "@/lib/auth/client";
 
 type PricingSearch = { checkout_error?: string };
 
 /**
  * Hosted plans (Hosted Free / Calibrate / Team + Creem checkout) are shown only
  * when a deployment operates a hosted service and opts in at build time with
- * VITE_OPENJEV_HOSTED=1. Default: off. There is no official hosted OpenJev
+ * VITE_OPENJEV_HOSTED=1. Default: off. There is no official hosted Umpirix
  * service today, so a plain build only advertises self-hosting.
  */
 const HOSTED_OFFERING =
@@ -30,8 +31,8 @@ export const Route = createFileRoute("/pricing")({
     pageHead(
       "Pricing",
       HOSTED_OFFERING
-        ? "OpenJev pricing: self-host free under Apache-2.0, or use the hosted plans."
-        : "OpenJev is free and open source under Apache-2.0. Self-host it on your own infrastructure.",
+        ? "Umpirix pricing: self-host free under Apache-2.0, or use the hosted plans."
+        : "Umpirix is free and open source under Apache-2.0. Self-host it on your own infrastructure.",
     ),
   validateSearch: (search: Record<string, unknown>): PricingSearch => ({
     checkout_error:
@@ -40,11 +41,15 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
-type Cta = { label: string; to?: "/keys" | "/docs"; href?: string };
+type Cta = { label: string; to?: "/keys" | "/docs" | "/playground"; href?: string };
 
 function planCta(plan: PlanDefinition): Cta {
   if (plan.id === "selfhost") return { label: "Read the docs", to: "/docs" };
-  if (plan.id === "free") return { label: "Create an ots_live_ key", to: "/keys" };
+  if (plan.id === "free") {
+    return authEnabled
+      ? { label: "Create an ots_live_ key", to: "/keys" }
+      : { label: "Open the playground", to: "/playground" };
+  }
   return { label: `Start ${plan.name}`, href: `/api/v1/checkout?plan=${plan.id}` };
 }
 
@@ -71,15 +76,15 @@ const COMPARE: ReadonlyArray<{
   { feature: "Runs on", self: "Your infra", hosted: "Our infra" },
   { feature: "Price", self: "Free", hosted: "Subscription, overage under Jev" },
 ];
-const DOCKER = `# Self-host with Docker Compose — this is the whole product, free.
-git clone https://github.com/caelum0x/openjev
-cd openjev && docker compose up --build
+const DOCKER = `# Self-host — this is the whole product, free (Apache-2.0).
+git clone https://github.com/caelum0x/umpirix && cd umpirix
+npm install && npm run dev            # console + API on ${DEV_SITE_URL}
 
-# Or run the Node server directly (Apache-2.0)
-npm install && npm run build:node && npm run serve
+# Or Docker Compose (serves on http://localhost:3000)
+docker compose up --build
 
-# Then call it — no key needed on same origin
-curl -X POST http://localhost:3000/api/v1/systemone \\
+# Then call it — no key needed
+curl -X POST ${DEV_SITE_URL}/api/v1/systemone \\
   -H 'Content-Type: application/json' \\
   -d '{ "model": "system-one",
         "state": "A hotdog: a sausage in a sliced bun.",
@@ -103,7 +108,7 @@ function PricingPage() {
               : "Free and open source. Self-host everything."}
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            OpenJev is an Apache-2.0, self-hostable decision engine. Every
+            Umpirix is an Apache-2.0, self-hostable decision engine. Every
             primitive, every backend, calibration, shadow mode and the auto
             cascade run free on your own hardware, forever.{" "}
             {HOSTED_OFFERING ? (
@@ -114,7 +119,7 @@ function PricingPage() {
                 {JEV_PRICE_PER_1K_USD.toFixed(2)} per 1,000 on Jev.
               </>
             ) : (
-              <>There is no official hosted OpenJev service at this time.</>
+              <>There is no official hosted Umpirix service at this time.</>
             )}
           </p>
           {failedPlan?.checkoutEnv ? (
@@ -258,7 +263,7 @@ function PricingPage() {
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             Typed decisions belong in the same category as a parser or a regex
             engine — infrastructure, not a product you should rent per call.
-            OpenJev exists so you can put typed-decision primitives inside your
+            Umpirix exists so you can put typed-decision primitives inside your
             code without a vendor in the request path. Apache-2.0 means you can
             fork it, embed it, ship it in a commercial product, and never pay us
             anything.

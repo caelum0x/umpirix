@@ -96,7 +96,7 @@ function ShadowPage() {
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             Send the same state and questions you already give your LLM to{" "}
             <code className="font-mono">POST /api/v1/shadow</code>, with the LLM's answers. Production
-            keeps using the LLM; we log where OpenJev agrees, how agreement tracks confidence, and what
+            keeps using the LLM; we log where Umpirix agrees, how agreement tracks confidence, and what
             a cascade would have saved. Leave out <code className="font-mono">incumbent.answers</code>{" "}
             and this server asks its own configured LLM (Groq, Ollama, or OpenAI) instead.
           </p>
@@ -184,7 +184,7 @@ function ShadowPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-sm font-medium">Agreement by OpenJev confidence</h2>
+              <h2 className="text-sm font-medium">Agreement by Umpirix confidence</h2>
               <p className="text-xs text-muted">
                 If confidence is trustworthy, agreement rises with it. That is the evidence you need
                 before letting the cascade serve high-confidence answers locally.
@@ -245,7 +245,7 @@ function ShadowPage() {
                     <thead className="border-b border-border font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
                       <tr>
                         <th className="px-3 py-2">Question</th>
-                        <th className="px-3 py-2">OpenJev</th>
+                        <th className="px-3 py-2">Umpirix</th>
                         <th className="px-3 py-2">Incumbent</th>
                         <th className="px-3 py-2">Confidence</th>
                         <th className="px-3 py-2">State</th>

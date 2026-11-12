@@ -138,7 +138,7 @@
     },
     {
       "id": "otsone-1",
-      "label": "OpenJev One (otsone-1)",
+      "label": "Umpirix One (otsone-1)",
       "kind": "neural",
       "status": "not_run",
       "reason": "otsone sidecar not reachable (OTSONE_MODEL_URL)"
@@ -290,7 +290,7 @@
         },
         {
           "id": "otsone-1",
-          "label": "OpenJev One (otsone-1)",
+          "label": "Umpirix One (otsone-1)",
           "kind": "neural",
           "status": "not_run",
           "reason": "otsone sidecar not reachable (OTSONE_MODEL_URL)"
@@ -489,7 +489,7 @@
         },
         {
           "id": "otsone-1",
-          "label": "OpenJev One (otsone-1)",
+          "label": "Umpirix One (otsone-1)",
           "kind": "neural",
           "status": "not_run",
           "reason": "otsone sidecar not reachable (OTSONE_MODEL_URL)"
@@ -610,7 +610,7 @@
         },
         {
           "id": "otsone-1",
-          "label": "OpenJev One (otsone-1)",
+          "label": "Umpirix One (otsone-1)",
           "kind": "neural",
           "status": "not_run",
           "reason": "otsone sidecar not reachable (OTSONE_MODEL_URL)"

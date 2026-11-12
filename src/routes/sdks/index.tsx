@@ -10,7 +10,7 @@ import {
 } from "@/lib/seo/site";
 
 const PATH = "/sdks";
-const TITLE = `SDK & Interface Guides — OpenJev · ${SITE_NAME}`;
+const TITLE = `SDK & Interface Guides — Umpirix · ${SITE_NAME}`;
 const DESCRIPTION =
   "Install and integrate openjev: official JavaScript and Python SDKs, the client-side Python adapter, raw HTTP REST API reference, and CLI tools for serve and laya-download.";
 
@@ -120,7 +120,7 @@ function SdksIndex() {
               params={{ slug: "python" }}
               className="text-fg hover:underline"
             >
-              OpenJev
+              Umpirix
             </Link>
             . To prototype without running a server, try the{" "}
             <Link

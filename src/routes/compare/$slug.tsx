@@ -115,7 +115,7 @@ function ComparePage() {
         <section className="grid gap-3 md:grid-cols-2">
           <div className="space-y-2 rounded-md bg-surface p-4 shadow-[var(--shadow-border)]">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
-              OpenJev
+              Umpirix
             </p>
             <p className="font-medium tracking-tight">System One typed decisions</p>
             <p className="text-sm leading-relaxed text-muted">
@@ -151,7 +151,7 @@ function ComparePage() {
               <thead className="border-b border-border font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
                 <tr>
                   <th className="px-3 py-2">Dimension</th>
-                  <th className="px-3 py-2">OpenJev</th>
+                  <th className="px-3 py-2">Umpirix</th>
                   <th className="px-3 py-2">{cmp.otherLabel}</th>
                   <th className="px-3 py-2">Edge</th>
                 </tr>
@@ -193,7 +193,7 @@ function ComparePage() {
           </div>
           <div className="space-y-2 rounded-md bg-surface p-4 shadow-[var(--shadow-border)]">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
-              Use OpenJev when
+              Use Umpirix when
             </p>
             <ul className="space-y-2 text-sm leading-relaxed text-muted">
               {cmp.whenOts.map((w) => (
@@ -274,7 +274,7 @@ function ComparePage() {
               to="/playground"
               className={cn(buttonVariants({ variant: "primary" }))}
             >
-              Try OpenJev →
+              Try Umpirix →
             </Link>
             <Link
               to="/models"

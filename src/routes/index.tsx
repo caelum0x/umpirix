@@ -5,7 +5,8 @@ import { AnswerView, TypePill } from "@/components/answer-view";
 import { buttonVariants } from "@/components/ui/button";
 import { COOKBOOKS } from "@/lib/jev/cookbooks";
 import type { Answer } from "@/lib/jev/types";
-import { absUrl, OG_IMAGE, SITE_NAME, softwareLd } from "@/lib/seo/site";
+import { absUrl, DEV_SITE_URL, OG_IMAGE, SITE_NAME, softwareLd } from "@/lib/seo/site";
+import { authEnabled } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
 
 const HOME_TITLE = `${SITE_NAME} · Typed decisions, not text`;
@@ -94,18 +95,19 @@ const SHOWCASE: ReadonlyArray<{
   },
 ];
 
-const INSTALL = `# 1. Install the OpenJev agent skill
-npx skills add openjev/skill
-# (or copy SKILL.md — served at GET /api/v1/skill)
+const INSTALL = `# 1. Run it (Node 22+; Docker: docker compose up → :3000)
+git clone https://github.com/caelum0x/umpirix && cd umpirix
+npm install && npm run embed-download && npm run dev
+# → ${DEV_SITE_URL}  (console + API, no key)
 
-# 2. Point the agent at this app
-#   POST /api/v1/systemone   typed decisions
-#   GET  /api/v1/skill       the skill file
-#   GET  /api/v1/models      available profiles`;
+# 2. Give your agent the skill
+npx skills add caelum0x/umpirix
+# (or copy SKILL.md — served at GET /api/v1/skill)`;
 
-const CURL = `curl -X POST http://localhost:3000/api/v1/systemone \\
-  -H "Authorization: Bearer $OPENJEV_API_KEY" \\
-  -H "Content-Type: application/json" \\
+// Keyless by default: the Bearer line appears only when this deployment
+// enforces sign-in (VITE_AUTH_ENABLED=true).
+const CURL = `curl -X POST ${DEV_SITE_URL}/api/v1/systemone \\
+${authEnabled ? '  -H "Authorization: Bearer $OPENJEV_API_KEY" \\\n' : ""}  -H "Content-Type: application/json" \\
   -d '{
     "model": "system-one",
     "state": "A hotdog: a sausage in a sliced bun.",
@@ -158,11 +160,11 @@ function Home() {
             <span>Choice / Score / Noul</span>
           </p>
           <h1 className="max-w-3xl text-4xl font-medium leading-[1.05] tracking-tight md:text-6xl">
-            Learn to openjev.
-            <span className="block text-muted">Typed decisions, not text.</span>
+            Typed decisions, not text.
+            <span className="block text-muted">One call. Choice, Score, Noul.</span>
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted">
-            OpenJev is an open-source decision engine, wire-compatible with
+            Umpirix is an open-source decision engine, wire-compatible with
             the upstream System One v1 API. Send state and typed questions; get
             typed judgments and probabilities your code can combine. No
             writer, no parsing — just programmable common sense behind{" "}
@@ -229,7 +231,7 @@ function Home() {
         <section className="space-y-4">
           <div className="space-y-1">
             <h2 className="text-lg font-medium tracking-tight">
-              OpenJev in action
+              Umpirix in action
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-muted">
               Patterns that turn the three primitives into real workflows. Each
@@ -266,16 +268,18 @@ function Home() {
           <div className="space-y-1">
             <h2 className="text-lg font-medium tracking-tight">Quickstart</h2>
             <p className="max-w-2xl text-sm leading-relaxed text-muted">
-              Install the OpenJev skill for your agent, then call the API.
-              The request shape is wire-compatible with the upstream System One v1
-              API, so the same payload runs on any compatible endpoint.
+              Clone, <span className="font-mono text-fg">npm run dev</span>, call
+              the API — no account, no key, no model download required (the
+              optional 33 MB encoder makes answers sharper). The request shape is
+              wire-compatible with the upstream System One v1 API, so the same
+              payload runs on any compatible endpoint.
             </p>
           </div>
           <div className="grid gap-3 lg:grid-cols-2">
             <div className="space-y-3 rounded-md bg-surface p-4 shadow-[var(--shadow-border)]">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">
-                  Install the skill
+                  Run it
                 </p>
                 <CopyButton text={INSTALL} label="Copy" />
               </div>
@@ -296,9 +300,15 @@ function Home() {
               <pre className="overflow-x-auto rounded-sm bg-inset p-3 font-mono text-[12px] leading-relaxed text-fg">
                 {CURL}
               </pre>
-              <Link to="/keys" className="text-sm text-muted hover:text-fg">
-                Create an ots_live_ key →
-              </Link>
+              {authEnabled ? (
+                <Link to="/keys" className="text-sm text-muted hover:text-fg">
+                  Create an ots_live_ key →
+                </Link>
+              ) : (
+                <Link to="/playground" className="text-sm text-muted hover:text-fg">
+                  Try it in the playground →
+                </Link>
+              )}
             </div>
           </div>
         </section>

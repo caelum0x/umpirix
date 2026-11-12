@@ -105,7 +105,7 @@ async function buildStatus(): Promise<BackendStatusResponse> {
         reason: "no_cloud_credentials",
         install:
           "Set OPENJEV_API_KEY and OPENJEV_BASE_URL to use the hosted " +
-          "OpenJev cloud.",
+          "Umpirix cloud.",
       };
     }
     // Local backend: the always-on in-process engine.

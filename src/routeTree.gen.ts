@@ -106,6 +106,7 @@ import { Route as ApiV1CookbooksConsistencyRouteImport } from './routes/api/v1/c
 import { Route as ApiV1CookbooksFunctionCallingRouteImport } from './routes/api/v1/cookbooks/function-calling'
 import { Route as ApiV1CookbooksParallelRouteImport } from './routes/api/v1/cookbooks/parallel'
 import { Route as ApiV1CookbooksSmarthomeRouteImport } from './routes/api/v1/cookbooks/smarthome'
+import { Route as ApiV1OgDecisionRouteImport } from './routes/api/v1/og/decision'
 import { Route as ApiV1ReportsCalibrationIdRouteImport } from './routes/api/v1/reports.$calibrationId'
 import { Route as ApiV1ReportsVerifyRouteImport } from './routes/api/v1/reports.verify'
 
@@ -598,6 +599,11 @@ const ApiV1CookbooksSmarthomeRoute = ApiV1CookbooksSmarthomeRouteImport.update({
   path: '/api/v1/cookbooks/smarthome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1OgDecisionRoute = ApiV1OgDecisionRouteImport.update({
+  id: '/api/v1/og/decision',
+  path: '/api/v1/og/decision',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1ReportsCalibrationIdRoute =
   ApiV1ReportsCalibrationIdRouteImport.update({
     id: '/api/v1/reports/$calibrationId',
@@ -708,6 +714,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/cookbooks/function-calling': typeof ApiV1CookbooksFunctionCallingRoute
   '/api/v1/cookbooks/parallel': typeof ApiV1CookbooksParallelRoute
   '/api/v1/cookbooks/smarthome': typeof ApiV1CookbooksSmarthomeRoute
+  '/api/v1/og/decision': typeof ApiV1OgDecisionRoute
   '/api/v1/reports/$calibrationId': typeof ApiV1ReportsCalibrationIdRoute
   '/api/v1/reports/verify': typeof ApiV1ReportsVerifyRoute
 }
@@ -808,6 +815,7 @@ export interface FileRoutesByTo {
   '/api/v1/cookbooks/function-calling': typeof ApiV1CookbooksFunctionCallingRoute
   '/api/v1/cookbooks/parallel': typeof ApiV1CookbooksParallelRoute
   '/api/v1/cookbooks/smarthome': typeof ApiV1CookbooksSmarthomeRoute
+  '/api/v1/og/decision': typeof ApiV1OgDecisionRoute
   '/api/v1/reports/$calibrationId': typeof ApiV1ReportsCalibrationIdRoute
   '/api/v1/reports/verify': typeof ApiV1ReportsVerifyRoute
 }
@@ -910,6 +918,7 @@ export interface FileRoutesById {
   '/api/v1/cookbooks/function-calling': typeof ApiV1CookbooksFunctionCallingRoute
   '/api/v1/cookbooks/parallel': typeof ApiV1CookbooksParallelRoute
   '/api/v1/cookbooks/smarthome': typeof ApiV1CookbooksSmarthomeRoute
+  '/api/v1/og/decision': typeof ApiV1OgDecisionRoute
   '/api/v1/reports/$calibrationId': typeof ApiV1ReportsCalibrationIdRoute
   '/api/v1/reports/verify': typeof ApiV1ReportsVerifyRoute
 }
@@ -1013,6 +1022,7 @@ export interface FileRouteTypes {
     | '/api/v1/cookbooks/function-calling'
     | '/api/v1/cookbooks/parallel'
     | '/api/v1/cookbooks/smarthome'
+    | '/api/v1/og/decision'
     | '/api/v1/reports/$calibrationId'
     | '/api/v1/reports/verify'
   fileRoutesByTo: FileRoutesByTo
@@ -1113,6 +1123,7 @@ export interface FileRouteTypes {
     | '/api/v1/cookbooks/function-calling'
     | '/api/v1/cookbooks/parallel'
     | '/api/v1/cookbooks/smarthome'
+    | '/api/v1/og/decision'
     | '/api/v1/reports/$calibrationId'
     | '/api/v1/reports/verify'
   id:
@@ -1214,6 +1225,7 @@ export interface FileRouteTypes {
     | '/api/v1/cookbooks/function-calling'
     | '/api/v1/cookbooks/parallel'
     | '/api/v1/cookbooks/smarthome'
+    | '/api/v1/og/decision'
     | '/api/v1/reports/$calibrationId'
     | '/api/v1/reports/verify'
   fileRoutesById: FileRoutesById
@@ -1313,6 +1325,7 @@ export interface RootRouteChildren {
   ApiV1CookbooksFunctionCallingRoute: typeof ApiV1CookbooksFunctionCallingRoute
   ApiV1CookbooksParallelRoute: typeof ApiV1CookbooksParallelRoute
   ApiV1CookbooksSmarthomeRoute: typeof ApiV1CookbooksSmarthomeRoute
+  ApiV1OgDecisionRoute: typeof ApiV1OgDecisionRoute
   ApiV1ReportsCalibrationIdRoute: typeof ApiV1ReportsCalibrationIdRoute
   ApiV1ReportsVerifyRoute: typeof ApiV1ReportsVerifyRoute
 }
@@ -1998,6 +2011,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1CookbooksSmarthomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/og/decision': {
+      id: '/api/v1/og/decision'
+      path: '/api/v1/og/decision'
+      fullPath: '/api/v1/og/decision'
+      preLoaderRoute: typeof ApiV1OgDecisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/reports/$calibrationId': {
       id: '/api/v1/reports/$calibrationId'
       path: '/api/v1/reports/$calibrationId'
@@ -2137,6 +2157,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1CookbooksFunctionCallingRoute: ApiV1CookbooksFunctionCallingRoute,
   ApiV1CookbooksParallelRoute: ApiV1CookbooksParallelRoute,
   ApiV1CookbooksSmarthomeRoute: ApiV1CookbooksSmarthomeRoute,
+  ApiV1OgDecisionRoute: ApiV1OgDecisionRoute,
   ApiV1ReportsCalibrationIdRoute: ApiV1ReportsCalibrationIdRoute,
   ApiV1ReportsVerifyRoute: ApiV1ReportsVerifyRoute,
 }

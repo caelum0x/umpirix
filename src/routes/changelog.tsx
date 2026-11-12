@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/changelog")({
-  head: () => pageHead("Changelog", "What changed in OpenJev, release by release."),
+  head: () => pageHead("Changelog", "What changed in Umpirix, release by release."),
   component: ChangelogPage,
 });
 
@@ -29,7 +29,7 @@ const ENTRIES: ReadonlyArray<Entry> = [
     tag: "release",
     title: "Initial open-source release",
     notes: [
-      "First public, Apache-2.0 release of OpenJev — an open-source, self-hostable decision engine wire-compatible with the upstream System One v1 API.",
+      "First public, Apache-2.0 release of Umpirix — an open-source, self-hostable decision engine wire-compatible with the upstream System One v1 API.",
       "Typed-decision API at POST /v1/systemone: send state plus typed questions, get back Choice / Score / Noul answers with probabilities and confidence.",
       "Five interchangeable backends behind one contract: laya-mlx (Apple Silicon), laya-onnx (Linux/CPU), the native C++/Rust kernel in engine/, the zero-dependency pure-TS engine, and optional any-LLM escalation.",
       "Console UI: playground, System One walkthrough, docs, API keys, usage metering, agent skill, and nine runnable cookbooks.",
@@ -119,7 +119,7 @@ function ChangelogPage() {
             Changelog
           </p>
           <h1 className="text-3xl font-medium tracking-tight">
-            What shipped in OpenJev
+            What shipped in Umpirix
           </h1>
           <p className="text-sm leading-relaxed text-muted">
             Dated release notes for the open-source, Apache-2.0 System One model.

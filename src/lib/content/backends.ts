@@ -1,7 +1,7 @@
 /**
  * BACKENDS — the content behind /backends and /backends/$slug.
  *
- * Deep-dive pages for every OpenJev inference backend:
+ * Deep-dive pages for every Umpirix inference backend:
  *   laya-mlx    — macOS Apple-Silicon MLX, fastest on M-series hardware
  *   laya-onnx   — Linux/CPU ONNX Runtime, the production default on x86_64
  *   native-kernel — in-process C++/Rust symbolic kernel, no model weights
@@ -86,7 +86,7 @@ export const BACKENDS: readonly Backend[] = [
       "local llm macos",
     ],
     intro:
-      "laya-mlx is the OpenJev backend built on Apple's MLX machine-learning framework. It exploits the unified memory architecture of M-series chips to keep model weights and activations in the same memory pool as your application, which cuts memory copies and latency to a minimum. A decision runs on-device with no network hop and no token bill.",
+      "laya-mlx is the Umpirix backend built on Apple's MLX machine-learning framework. It exploits the unified memory architecture of M-series chips to keep model weights and activations in the same memory pool as your application, which cuts memory copies and latency to a minimum. A decision runs on-device with no network hop and no token bill.",
     takeaways: [
       "Fastest backend on Apple Silicon — exploits unified memory and the M-series Neural Engine.",
       "Zero per-call cost: decision path is local compute, no LLM API bill.",
@@ -104,7 +104,7 @@ export const BACKENDS: readonly Backend[] = [
     sections: [
       {
         heading: "How laya-mlx works under the hood",
-        body: "MLX treats the CPU and GPU as one device sharing a flat memory address space. When OpenJev loads a decision model via laya-mlx, the weights live in unified memory, so the inference kernel never copies tensors across a PCIe bus. The model is quantised to 4- or 8-bit by default, which keeps the resident footprint small enough to coexist with a running dev environment without swapping.",
+        body: "MLX treats the CPU and GPU as one device sharing a flat memory address space. When Umpirix loads a decision model via laya-mlx, the weights live in unified memory, so the inference kernel never copies tensors across a PCIe bus. The model is quantised to 4- or 8-bit by default, which keeps the resident footprint small enough to coexist with a running dev environment without swapping.",
       },
       {
         heading: "Installation and setup",
@@ -208,7 +208,7 @@ console.log(answers.is_angry.noul);     // 0.0–1.0`,
       "self hosted llm decision",
     ],
     intro:
-      "laya-onnx is the production-default backend for OpenJev on Linux x86_64 and ARM64 hosts. It runs the decision model through Microsoft's ONNX Runtime, which ships as a statically-linked native library with no Python or CUDA dependency. A single Docker pull is all it takes — the engine image bundles ONNX Runtime and the quantised weights together, so a typed decision runs on a CPU-only VM with no cloud API key required.",
+      "laya-onnx is the production-default backend for Umpirix on Linux x86_64 and ARM64 hosts. It runs the decision model through Microsoft's ONNX Runtime, which ships as a statically-linked native library with no Python or CUDA dependency. A single Docker pull is all it takes — the engine image bundles ONNX Runtime and the quantised weights together, so a typed decision runs on a CPU-only VM with no cloud API key required.",
     takeaways: [
       "Production default on Linux — the Docker image ships with everything bundled.",
       "Runs on CPU-only hosts: x86_64 with AVX2 or ARM64 (Graviton, Ampere, Raspberry Pi 4+).",
@@ -226,7 +226,7 @@ console.log(answers.is_angry.noul);     // 0.0–1.0`,
     sections: [
       {
         heading: "What ONNX Runtime gives you",
-        body: "ONNX Runtime is a cross-platform inference engine that compiles neural network graphs to optimised CPU kernels. laya-onnx exports the OpenJev decision model to ONNX format and compiles it with ONNX Runtime's AVX2 execution provider. The result is a native shared library with no Python runtime, no pip, and no GPU driver — just the model and the CPU.",
+        body: "ONNX Runtime is a cross-platform inference engine that compiles neural network graphs to optimised CPU kernels. laya-onnx exports the Umpirix decision model to ONNX format and compiles it with ONNX Runtime's AVX2 execution provider. The result is a native shared library with no Python runtime, no pip, and no GPU driver — just the model and the CPU.",
       },
       {
         heading: "Docker setup: the one-command path",
@@ -503,7 +503,7 @@ export default {
       "edge runtime ai decision",
     ],
     intro:
-      "local-ts is the pure-TypeScript backend for OpenJev — no native binaries, no WASM, no compile step, no model weights on disk. It runs in any JavaScript runtime that speaks ES2020: Node.js, Bun, Deno, Cloudflare Workers, Vercel Edge Functions, or the browser. If you can import a TypeScript module, you can run typed decisions. The tradeoff is speed and accuracy compared to the native backends, but for edge functions and lightweight serverless workloads those tradeoffs are usually acceptable.",
+      "local-ts is the pure-TypeScript backend for Umpirix — no native binaries, no WASM, no compile step, no model weights on disk. It runs in any JavaScript runtime that speaks ES2020: Node.js, Bun, Deno, Cloudflare Workers, Vercel Edge Functions, or the browser. If you can import a TypeScript module, you can run typed decisions. The tradeoff is speed and accuracy compared to the native backends, but for edge functions and lightweight serverless workloads those tradeoffs are usually acceptable.",
     takeaways: [
       "Zero native binaries — import and go in any ES2020 runtime including CF Workers and the browser.",
       "No model weights to download: the scoring logic is pure TypeScript, compiled into the package.",
@@ -660,7 +660,7 @@ export default {
     sections: [
       {
         heading: "How any-llm works via llm.server",
-        body: "llm.server is a thin relay layer bundled with the OpenJev engine that normalises provider-specific APIs (OpenAI chat completions, Anthropic Messages, xAI Grok) into a single internal protocol. When BACKEND=any-llm, the engine formats the state and questions as a structured-output prompt, sends it to llm.server, and parses the provider's response into the standard typed-answer envelope. The @caelum/typesafe SDK sees the same response shape as all other backends.",
+        body: "llm.server is a thin relay layer bundled with the Umpirix engine that normalises provider-specific APIs (OpenAI chat completions, Anthropic Messages, xAI Grok) into a single internal protocol. When BACKEND=any-llm, the engine formats the state and questions as a structured-output prompt, sends it to llm.server, and parses the provider's response into the standard typed-answer envelope. The @caelum/typesafe SDK sees the same response shape as all other backends.",
       },
       {
         heading: "Configuration",

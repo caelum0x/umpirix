@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/security")({
   head: () =>
-    pageHead("Trust Center", "How OpenJev handles security, data, and responsible disclosure."),
+    pageHead("Trust Center", "How Umpirix handles security, data, and responsible disclosure."),
   component: SecurityPage,
 });
 
@@ -87,7 +87,7 @@ function SecurityPage() {
             Security &amp; data handling
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            OpenJev is designed to be run by you, on your own
+            Umpirix is designed to be run by you, on your own
             infrastructure. The most important security property is architectural:
             in the default deployment, your data never touches a machine we
             operate. This page describes how the engine handles state, keys, and
@@ -203,7 +203,7 @@ function SecurityPage() {
             Reporting a vulnerability
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            Because OpenJev is open source, security review is welcome and
+            Because Umpirix is open source, security review is welcome and
             expected. Report suspected vulnerabilities privately through the
             project&apos;s GitHub Security Advisories rather than a public issue,
             and give us a reasonable window to ship a fix before disclosure. Fixes

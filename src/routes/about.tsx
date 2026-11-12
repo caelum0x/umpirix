@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/about")({
   head: () =>
-    pageHead("About", "Who builds OpenJev, why typed decisions, and how the project is licensed."),
+    pageHead("About", "Who builds Umpirix, why typed decisions, and how the project is licensed."),
   component: AboutPage,
 });
 
@@ -69,7 +69,7 @@ function AboutPage() {
             What a typed decision is, and why it beats free-text JSON.
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            OpenJev is an open-source, self-hostable decision engine. It
+            Umpirix is an open-source, self-hostable decision engine. It
             exposes a single idea: small units of AI judgment you use like
             programming primitives. Send a state and typed questions to{" "}
             <span className="font-mono text-fg">POST /api/v1/systemone</span>; get
@@ -175,10 +175,10 @@ function AboutPage() {
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             The name is Kahneman&apos;s. System 1 is fast and intuitive; System 2
-            is slow and deliberate. OpenJev makes the fast, focused
+            is slow and deliberate. Umpirix makes the fast, focused
             judgments — the kind you&apos;d want a sharp colleague to answer in a
             second, not write an essay about. It is wire-compatible with the
-            upstream System One v1 API, so a payload written against OpenJev
+            upstream System One v1 API, so a payload written against Umpirix
             runs unchanged on any compatible endpoint and back again. Same
             primitives, same field names, same semantics — open source and under
             your control.

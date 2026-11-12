@@ -18,7 +18,7 @@ import type { Answer, SystemOneResponse } from "@/lib/jev/types";
 const PATH = "/api-explorer";
 const TITLE = `API Explorer · ${SITE_NAME}`;
 const DESCRIPTION =
-  "Interactive console for the OpenJev System One API. Pick a model and ready-made example, edit state and typed questions, fire a live request, and inspect Choice / Score / Noul answers with latency and fallback info.";
+  "Interactive console for the Umpirix System One API. Pick a model and ready-made example, edit state and typed questions, fire a live request, and inspect Choice / Score / Noul answers with latency and fallback info.";
 
 export const Route = createFileRoute("/api-explorer")({
   head: () => ({
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api-explorer")({
       {
         name: "keywords",
         content:
-          "api explorer, systemone api, typed decisions, choice score noul, api console, OpenJev interactive",
+          "api explorer, systemone api, typed decisions, choice score noul, api console, Umpirix interactive",
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },

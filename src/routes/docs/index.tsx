@@ -2,17 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/app-shell";
 import { CopyButton } from "@/components/copy-button";
 import { DOC_NAV, DOC_FOOTER, getDocPage } from "@/lib/content/docs";
-import { pageHead } from "@/lib/seo/site";
+import { DEV_SITE_URL, pageHead } from "@/lib/seo/site";
+import { authEnabled } from "@/lib/auth/client";
 
 export const Route = createFileRoute("/docs/")({
   head: () =>
-    pageHead("Documentation", "OpenJev documentation: quickstart, primitives, API reference, SDKs, self-hosting and operations."),
+    pageHead("Documentation", "Umpirix documentation: quickstart, primitives, API reference, SDKs, self-hosting and operations."),
   component: DocsHub,
 });
 
-const CURL = `curl -X POST http://localhost:3000/api/v1/systemone \\
-  -H "Authorization: Bearer $OPENJEV_API_KEY" \\
-  -H "Content-Type: application/json" \\
+// `npm run dev` serves the console + API on DEV_SITE_URL (Docker: :3000). The
+// Bearer line is only shown when this deployment enforces sign-in.
+const CURL = `curl -X POST ${DEV_SITE_URL}/api/v1/systemone \\
+${authEnabled ? '  -H "Authorization: Bearer $OPENJEV_API_KEY" \\\n' : ""}  -H "Content-Type: application/json" \\
   -d '{
     "model": "system-one",
     "state": "A hotdog: a sausage in a sliced bun.",
@@ -30,10 +32,10 @@ function DocsHub() {
             Documentation
           </p>
           <h1 className="text-3xl font-medium tracking-tight md:text-4xl">
-            Build with OpenJev
+            Build with Umpirix
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            OpenJev is an open-source decision engine, wire-compatible with
+            Umpirix is an open-source decision engine, wire-compatible with
             the upstream System One v1 API. Send state and typed questions —
             Choice, Score, Noul — and get calibrated judgments your code can
             combine, behind{" "}
@@ -98,14 +100,22 @@ function DocsHub() {
           <pre className="overflow-x-auto rounded-md bg-surface p-4 font-mono text-[12px] leading-relaxed shadow-[var(--shadow-border)]">
             {CURL}
           </pre>
-          <p className="text-sm text-muted">
-            The same-origin playground needs no key. For your own code, create an{" "}
-            <span className="font-mono text-fg">ots_live_</span> key at{" "}
-            <Link to="/keys" className="text-fg underline-offset-2 hover:underline">
-              /keys
-            </Link>
-            .
-          </p>
+          {authEnabled ? (
+            <p className="text-sm text-muted">
+              The same-origin playground needs no key. For your own code, create an{" "}
+              <span className="font-mono text-fg">ots_live_</span> key at{" "}
+              <Link to="/keys" className="text-fg underline-offset-2 hover:underline">
+                /keys
+              </Link>
+              .
+            </p>
+          ) : (
+            <p className="text-sm text-muted">
+              No key, no sign-in: this deployment answers every caller. Start it with{" "}
+              <span className="font-mono text-fg">npm run dev</span> and the API is at{" "}
+              <span className="font-mono text-fg">{DEV_SITE_URL}</span> (Docker: port 3000).
+            </p>
+          )}
         </section>
 
         <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-6 text-sm text-muted">

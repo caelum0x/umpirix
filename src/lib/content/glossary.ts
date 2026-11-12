@@ -1,7 +1,7 @@
 /**
  * GLOSSARY — content behind /glossary.
  *
- * Canonical definitions for every term a new user of OpenJev will encounter.
+ * Canonical definitions for every term a new user of Umpirix will encounter.
  * Covers the three primitives, calibration metrics, engine concepts, backends,
  * the protocol, and the SDK — with cross-links between related terms.
  *
@@ -34,7 +34,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "backend",
     term: "backend",
     short: "The execution engine that evaluates a typed decision.",
-    body: "A backend is the component that scores the closed answer set given the state and questions. OpenJev ships five: laya-mlx (Apple-silicon MLX), laya-onnx (portable ONNX, the CPU-production default), native scorer (zero model download), local (a server you run), and any-LLM (a hosted chat model). The request format never changes across backends — switching is a configuration change, not a code change.",
+    body: "A backend is the component that scores the closed answer set given the state and questions. Umpirix ships five: laya-mlx (Apple-silicon MLX), laya-onnx (portable ONNX, the CPU-production default), native scorer (zero model download), local (a server you run), and any-LLM (a hosted chat model). The request format never changes across backends — switching is a configuration change, not a code change.",
     seeAlso: ["laya-mlx", "laya-onnx", "native-scorer", "system-one"],
   },
   {
@@ -62,7 +62,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "closed-set-classification",
     term: "closed-set classification",
     short: "Classification where all valid answers are enumerated in advance.",
-    body: "In closed-set classification the caller defines the complete set of acceptable answers before evaluation. All three OpenJev primitives are closed-set by design: Choice enumerates labels, Score enumerates rubric levels, and Noul constrains the answer to a probability in [0,1] for a single proposition. Constraining the answer space produces a valid-by-construction output, enables a full distribution, and allows calibrated confidence — none of which a free-text response gives you without post-processing.",
+    body: "In closed-set classification the caller defines the complete set of acceptable answers before evaluation. All three Umpirix primitives are closed-set by design: Choice enumerates labels, Score enumerates rubric levels, and Noul constrains the answer to a probability in [0,1] for a single proposition. Constraining the answer space produces a valid-by-construction output, enables a full distribution, and allows calibrated confidence — none of which a free-text response gives you without post-processing.",
     seeAlso: ["choice", "score", "noul", "distribution"],
   },
   {
@@ -83,14 +83,14 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "distribution",
     term: "distribution",
     short: "Full probability mass across all options returned with every decision.",
-    body: "Every Choice and Score in OpenJev returns not just the top answer but the complete probability distribution across all options. The distribution is where most ambiguity lives: a 0.52 / 0.48 split between two options is genuine uncertainty, not a confident answer. Surfacing the runner-up to a reviewer turns a hard classification into a fast human confirmation. For Score, adjacent levels sharing mass signals a rating sitting on a rubric boundary.",
+    body: "Every Choice and Score in Umpirix returns not just the top answer but the complete probability distribution across all options. The distribution is where most ambiguity lives: a 0.52 / 0.48 split between two options is genuine uncertainty, not a confident answer. Surfacing the runner-up to a reviewer turns a hard classification into a fast human confirmation. For Score, adjacent levels sharing mass signals a rating sitting on a rubric boundary.",
     seeAlso: ["confidence", "choice", "score", "calibration"],
   },
   {
     slug: "ece",
     term: "ECE (Expected Calibration Error)",
     short: "Weighted mean of |accuracy − confidence| across confidence buckets.",
-    body: "ECE bins predictions by confidence into equal-width buckets, computes |empirical accuracy − mean confidence| in each bucket, and takes the weighted mean across buckets. A perfectly calibrated system has ECE = 0. ECE is the primary calibration metric reported by openjev's harness; lower values mean the confidence numbers are more trustworthy as thresholds. OpenJev also reports MCE (worst-case bucket error) and Brier score alongside ECE.",
+    body: "ECE bins predictions by confidence into equal-width buckets, computes |empirical accuracy − mean confidence| in each bucket, and takes the weighted mean across buckets. A perfectly calibrated system has ECE = 0. ECE is the primary calibration metric reported by openjev's harness; lower values mean the confidence numbers are more trustworthy as thresholds. Umpirix also reports MCE (worst-case bucket error) and Brier score alongside ECE.",
     seeAlso: ["calibration", "mce", "brier-score", "reliability-diagram"],
   },
   {
@@ -111,14 +111,14 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "jev",
     term: "otsone / jev model alias",
     short: "Our neural decision model; jev-* aliases preserved for wire compatibility.",
-    body: "The jev-v13 and jev-latest aliases refer to tuning profiles of the OpenJev engine. They are preserved as wire-compat aliases so existing integrations keep working without code changes. The underlying model is the same deterministic engine with different scalar weights. For new integrations prefer openjev-latest or system-one.",
+    body: "The jev-v13 and jev-latest aliases refer to tuning profiles of the Umpirix engine. They are preserved as wire-compat aliases so existing integrations keep working without code changes. The underlying model is the same deterministic engine with different scalar weights. For new integrations prefer openjev-latest or system-one.",
     seeAlso: ["system-one", "typesafe-protocol", "tuning-profile"],
   },
   {
     slug: "laya-mlx",
     term: "laya-mlx",
     short: "Apple-silicon inference backend using Apple's MLX framework.",
-    body: "laya-mlx is the OpenJev backend that runs the decision model on Apple-silicon hardware (M-series Macs) via the MLX framework. It is the fastest backend in that environment. It requires Apple silicon and is not available on Linux or x86. For portable cross-platform deployments use laya-onnx instead.",
+    body: "laya-mlx is the Umpirix backend that runs the decision model on Apple-silicon hardware (M-series Macs) via the MLX framework. It is the fastest backend in that environment. It requires Apple silicon and is not available on Linux or x86. For portable cross-platform deployments use laya-onnx instead.",
     seeAlso: ["laya-onnx", "native-scorer", "backend"],
   },
   {
@@ -181,7 +181,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "system-one",
     term: "System One",
     short: "The request contract and default model id for openjev.",
-    body: "System One is both the name of the default tuning profile (model id: system-one) and the name of the request contract. Named after Kahneman's fast, intuitive reasoning mode, it is designed for the small, high-volume judgments in a pipeline — which bucket, how severe, is-this-allowed — not for slow deliberative reasoning. OpenJev is wire-compatible with the upstream System One v1 API protocol.",
+    body: "System One is both the name of the default tuning profile (model id: system-one) and the name of the request contract. Named after Kahneman's fast, intuitive reasoning mode, it is designed for the small, high-volume judgments in a pipeline — which bucket, how severe, is-this-allowed — not for slow deliberative reasoning. Umpirix is wire-compatible with the upstream System One v1 API protocol.",
     seeAlso: ["jev", "typesafe-protocol", "tuning-profile", "question", "state"],
   },
   {
@@ -195,14 +195,14 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "tuning-profile",
     term: "tuning profile",
     short: "A named set of engine scalar weights that produces a distinct behavior.",
-    body: "A tuning profile is one configuration of scalar weights in the OpenJev engine (tempScale, dist, peakedBlend, neg, and others). The four built-in profiles are: system-one (balanced calibrated default), jev-v13 (sharper top-mass, alias preserved for wire compat), decisive (high-confidence bias), and contrastive (maximum option separation). They are not separately trained models; they are the same deterministic engine run with different scalars, evaluated against the gold suite for honest ECE and accuracy numbers.",
+    body: "A tuning profile is one configuration of scalar weights in the Umpirix engine (tempScale, dist, peakedBlend, neg, and others). The four built-in profiles are: system-one (balanced calibrated default), jev-v13 (sharper top-mass, alias preserved for wire compat), decisive (high-confidence bias), and contrastive (maximum option separation). They are not separately trained models; they are the same deterministic engine run with different scalars, evaluated against the gold suite for honest ECE and accuracy numbers.",
     seeAlso: ["system-one", "jev", "gold-suite", "calibration"],
   },
   {
     slug: "typesafe-protocol",
     term: "System One v1 wire protocol",
     short: "The request / response contract implemented by openjev.",
-    body: "The System One v1 wire protocol defines the field names, primitive types, and response shape for a /v1/systemone request. OpenJev implements this protocol, so any payload that works against the self-hosted engine works against any compatible endpoint. Switching between self-hosted and hosted is a URL change — no payload changes, no SDK changes.",
+    body: "The System One v1 wire protocol defines the field names, primitive types, and response shape for a /v1/systemone request. Umpirix implements this protocol, so any payload that works against the self-hosted engine works against any compatible endpoint. Switching between self-hosted and hosted is a URL change — no payload changes, no SDK changes.",
     seeAlso: ["jev", "system-one"],
   },
 ];

@@ -82,6 +82,11 @@ npm run embed-download           # optional: ~33 MB gte-small model; without it 
 npm run dev
 ```
 
+Download the model **before** `npm run dev` if you can. A server that booted without the
+model re-checks for it on the next request and switches to the embedding engine as soon as
+the files are there; if the badge in the playground still says `lexical` after a download,
+restart the server. Every response's `engine.kind` tells you which engine answered.
+
 Then ask it something (use port 3000 for Docker):
 
 ```bash

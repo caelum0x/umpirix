@@ -163,7 +163,7 @@ export const ROADMAP_GROUPS: readonly RoadmapGroup[] = [
         id: "python-sdk",
         title: "Python client SDK",
         description:
-          "An official OpenJev client for Python with typed dataclass output, async support, and parity with the TypeScript SDK's choice/score/noul helpers.",
+          "An official Umpirix client for Python with typed dataclass output, async support, and parity with the TypeScript SDK's choice/score/noul helpers.",
         tags: ["sdk"],
       },
     ],
@@ -235,9 +235,9 @@ export const ROADMAP_GROUPS: readonly RoadmapGroup[] = [
       },
       {
         id: "hosted-jev",
-        title: "OpenJev Cloud hosted endpoint",
+        title: "Umpirix Cloud hosted endpoint",
         description:
-          "A fully managed OpenJev Cloud endpoint wire-compatible with the System One v1 API, with SLA, usage-based billing, and no infrastructure to run. The same payload and SDK as the open-source engine.",
+          "A fully managed Umpirix Cloud endpoint wire-compatible with the System One v1 API, with SLA, usage-based billing, and no infrastructure to run. The same payload and SDK as the open-source engine.",
         tags: ["platform"],
       },
     ],

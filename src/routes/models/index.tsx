@@ -23,7 +23,7 @@ import { pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/models/")({
   head: () =>
-    pageHead("Models", "The model families that serve the OpenJev System One contract, with measured accuracy and calibration."),
+    pageHead("Models", "The model families that serve the Umpirix System One contract, with measured accuracy and calibration."),
   component: ModelsPage,
 });
 
@@ -128,9 +128,9 @@ const BACKEND_LABEL: Record<ModelBackend, string> = {
   auto: "Cascade (local + LLM)",
   local: "Local engine",
   laya: "Laya (open-weight)",
-  otsone: "OpenJev (otsone)",
+  otsone: "Umpirix (otsone)",
   llm: "Any-LLM escalation",
-  cloud: "OpenJev Cloud",
+  cloud: "Umpirix Cloud",
 };
 
 /** Honest per-model availability requirement, derived from its backend. */
@@ -481,12 +481,12 @@ function ModelsPage() {
             <span className="font-mono text-fg">POST /api/v1/systemone</span>{" "}
             contract — send a state and typed questions, get Choice / Score /
             Noul back. Choose from three families:{" "}
-            <span className="font-mono text-fg">OpenJev</span> (our own
+            <span className="font-mono text-fg">Umpirix</span> (our own
             otsone model plus its always-on local tier),{" "}
             <span className="font-mono text-fg">Laya</span> (open-weight neural
             model on a sidecar), and{" "}
             <span className="font-mono text-fg">cloud</span> (the hosted
-            OpenJev cloud endpoint). Pick by id; the response shape never changes.
+            Umpirix cloud endpoint). Pick by id; the response shape never changes.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Link
@@ -569,7 +569,7 @@ function ModelsPage() {
               <span className="font-mono text-fg">{DEFAULT_MODEL}</span> (alias{" "}
               <span className="font-mono text-fg">jev-latest</span>,{" "}
               <span className="font-mono text-fg">openjev-latest</span>) — the
-              always-on deterministic tier of the OpenJev family. Pass{" "}
+              always-on deterministic tier of the Umpirix family. Pass{" "}
               <span className="font-mono text-fg">model</span> in the request body
               to switch. Availability is honest: a family that needs a key or a
               sidecar is shown as such, never silently answered by the local

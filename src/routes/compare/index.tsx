@@ -12,7 +12,7 @@ import {
 const PATH = "/compare";
 const TITLE = `Compare — typed decisions vs the alternatives · ${SITE_NAME}`;
 const DESCRIPTION =
-  "Honest comparisons of OpenJev against raw LLMs, JSON mode, OpenAI Structured Outputs, Instructor, Outlines, Guardrails, Pydantic-AI, and LangChain structured output.";
+  "Honest comparisons of Umpirix against raw LLMs, JSON mode, OpenAI Structured Outputs, Instructor, Outlines, Guardrails, Pydantic-AI, and LangChain structured output.";
 
 export const Route = createFileRoute("/compare/")({
   head: () => ({
@@ -62,13 +62,13 @@ function CompareIndex() {
             Compare
           </p>
           <h1 className="max-w-3xl text-3xl font-medium tracking-tight md:text-4xl">
-            How OpenJev compares to the usual alternatives.
+            How Umpirix compares to the usual alternatives.
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             When you need structured judgments out of natural language, there are
             a few tools you might reach for. These comparisons are honest: they
             name where the alternative is the right pick, because for writing,
-            open-ended extraction, and control loops it often is. OpenJev
+            open-ended extraction, and control loops it often is. Umpirix
             wins where you want <span className="text-fg">a confidence you can measure and calibrate</span>,{" "}
             <span className="text-fg">closed-set choices</span>, and full{" "}
             <span className="text-fg">probability distributions</span> — the
@@ -119,7 +119,7 @@ function CompareIndex() {
           <ul className="max-w-2xl space-y-2 text-sm leading-relaxed text-muted">
             <li>
               <span className="text-fg">Need generated text, code, or reasoning?</span>{" "}
-              Use a raw LLM. OpenJev never writes.
+              Use a raw LLM. Umpirix never writes.
             </li>
             <li>
               <span className="text-fg">
@@ -131,14 +131,14 @@ function CompareIndex() {
               <span className="text-fg">
                 Enforcing rules around a generative pipeline?
               </span>{" "}
-              Use a guardrails framework — and consider OpenJev as the
+              Use a guardrails framework — and consider Umpirix as the
               calibrated check inside it.
             </li>
             <li>
               <span className="text-fg">
                 Making a decision over a known answer set?
               </span>{" "}
-              That is exactly what OpenJev is for.
+              That is exactly what Umpirix is for.
             </li>
           </ul>
           <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm text-muted">

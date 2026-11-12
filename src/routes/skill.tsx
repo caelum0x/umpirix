@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/skill")({
   head: () =>
-    pageHead("Agent skill", "Install the OpenJev agent skill so coding agents can use typed decisions."),
+    pageHead("Agent skill", "Install the Umpirix agent skill so coding agents can use typed decisions."),
   component: SkillPage,
 });
 

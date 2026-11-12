@@ -1,5 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PLAY_EXAMPLES } from "@/lib/jev/examples";
+import { authEnabled } from "@/lib/auth/client";
+import { playgroundShareUrl, shareTokenFromLocation, decodeShareRequest } from "@/lib/jev/share-link";
+import { MODEL_CARDS } from "@/lib/jev/models";
 import {
   DEFAULT_MODEL,
   type BackendStatusResponse,
@@ -24,12 +27,34 @@ function examplePayload(id: string, model: string) {
   };
 }
 
-export function JsonPlayground() {
-  const [model, setModel] = useState(DEFAULT_MODEL);
-  const [exampleId, setExampleId] = useState(PLAY_EXAMPLES[0]!.id);
-  const [raw, setRaw] = useState(() =>
-    JSON.stringify(examplePayload(PLAY_EXAMPLES[0]!.id, DEFAULT_MODEL), null, 2),
+/** The model a shared request names, if it is one we list; else the default. */
+function modelOf(request: Record<string, unknown>): string {
+  const m = request.model;
+  return typeof m === "string" && MODEL_CARDS.some((c) => c.id === m) ? m : DEFAULT_MODEL;
+}
+
+export function JsonPlayground({
+  initialRequest,
+}: {
+  /**
+   * A request decoded from a `/playground?r=…` share link (server-visible, so
+   * it is prefilled during SSR). Hash links (`#r=…`) are read on mount instead.
+   */
+  initialRequest?: Record<string, unknown>;
+} = {}) {
+  const [model, setModel] = useState(() =>
+    initialRequest ? modelOf(initialRequest) : DEFAULT_MODEL,
   );
+  const [exampleId, setExampleId] = useState(initialRequest ? "" : PLAY_EXAMPLES[0]!.id);
+  const [raw, setRaw] = useState(() =>
+    JSON.stringify(
+      initialRequest ?? examplePayload(PLAY_EXAMPLES[0]!.id, DEFAULT_MODEL),
+      null,
+      2,
+    ),
+  );
+  // A shared link runs itself once so the visitor sees the answer immediately.
+  const autoRun = useRef<string | null>(initialRequest ? JSON.stringify(initialRequest) : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [out, setOut] = useState<SystemOneResponse | null>(null);
@@ -55,6 +80,31 @@ export function JsonPlayground() {
     };
   }, []);
 
+  // Hash form of a share link: the request never reaches the server, so it is
+  // only readable here, after mount. Query-form links arrive via `initialRequest`.
+  useEffect(() => {
+    if (initialRequest) return;
+    const token = shareTokenFromLocation(window.location);
+    if (!token) return;
+    const decoded = decodeShareRequest(token);
+    if (!decoded.ok) {
+      setError(`Could not read the shared request: ${decoded.reason}`);
+      return;
+    }
+    setModel(modelOf(decoded.request));
+    setExampleId("");
+    setRaw(JSON.stringify(decoded.request, null, 2));
+    autoRun.current = JSON.stringify(decoded.request);
+  }, [initialRequest]);
+
+  useEffect(() => {
+    const pending = autoRun.current;
+    if (pending === null) return;
+    autoRun.current = null;
+    void runPayload(JSON.parse(pending) as unknown);
+    // Intentionally keyed on `raw`: the shared request lands in state first.
+  }, [raw]);
+
   const selectedStatus: ModelAvailability | undefined = availability[model];
   const selectedUnavailable = selectedStatus
     ? !selectedStatus.available
@@ -78,17 +128,38 @@ export function JsonPlayground() {
   }
 
   const curl = useMemo(() => {
-    return `curl /api/v1/systemone \\
+    const origin = typeof window === "undefined" ? "" : window.location.origin;
+    const auth = authEnabled ? `  -H 'Authorization: Bearer $OPENJEV_API_KEY' \\\n` : "";
+    return `curl ${origin}/api/v1/systemone \\
   -H 'Content-Type: application/json' \\
-  -H 'Authorization: Bearer $OPENJEV_API_KEY' \\
-  -d '${raw.replace(/'/g, "'\\''")}'`;
+${auth}  -d '${raw.replace(/'/g, "'\\''")}'`;
   }, [raw]);
 
+  /** Build the shareable URL for the current request, or explain why not. */
+  function shareLink(): string | null {
+    try {
+      return playgroundShareUrl(window.location.origin, JSON.parse(raw) as unknown);
+    } catch {
+      setError("Fix the JSON before copying a link.");
+      return null;
+    }
+  }
+
   async function run() {
+    let payload: unknown;
+    try {
+      payload = JSON.parse(raw) as unknown;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Request is not valid JSON");
+      return;
+    }
+    await runPayload(payload);
+  }
+
+  async function runPayload(payload: unknown) {
     setBusy(true);
     setError(null);
     try {
-      const payload = JSON.parse(raw) as unknown;
       const res = await api<SystemOneResponse>("/api/v1/systemone", {
         method: "POST",
         body: JSON.stringify(payload),
@@ -159,6 +230,7 @@ export function JsonPlayground() {
             <Button type="button" onClick={run} disabled={busy}>
               {busy ? "Running…" : "Run"}
             </Button>
+            <CopyButton getText={shareLink} label="Copy link" onError={setError} />
             <CopyButton text={curl} label="Copy curl" />
           </div>
           {error ? <p className="text-sm text-danger">{error}</p> : null}

@@ -11,7 +11,7 @@ import { logActivity } from "@/lib/jev/activity.server";
  * Setup: in the Creem dashboard add a webhook to https://<your-host>/api/v1/creem
  * and set CREEM_WEBHOOK_SECRET to its signing secret; set
  * CREEM_PRODUCT_ID_CALIBRATE / CREEM_PRODUCT_ID_TEAM to the product ids behind
- * CREEM_CHECKOUT_URL_*. The buyer is matched to an OpenJev account by
+ * CREEM_CHECKOUT_URL_*. The buyer is matched to an Umpirix account by
  * `metadata.user_id` / `request_id` when the checkout carried it, else by the
  * checkout email. Unsigned or mis-signed requests get 401; each event id is
  * applied once (retries are acknowledged as duplicates).

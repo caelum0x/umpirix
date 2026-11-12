@@ -45,7 +45,7 @@ export const Route = createFileRoute("/status")({
     const path = "/status";
     const title = `System Status · ${SITE_NAME}`;
     const description =
-      "Live backend health: local in-process engine, native sidecar, neural (Laya MLX/ONNX), any-LLM bridge, and OpenJev cloud — plus per-model availability.";
+      "Live backend health: local in-process engine, native sidecar, neural (Laya MLX/ONNX), any-LLM bridge, and Umpirix cloud — plus per-model availability.";
     return {
       meta: [
         { title },
@@ -93,7 +93,7 @@ const BACKEND_META: Record<
       "Local neural backend — laya-mlx on Apple silicon, laya-onnx on CPU. Requires the neural sidecar (Laya).",
   },
   otsone: {
-    label: "OpenJev (otsone)",
+    label: "Umpirix (otsone)",
     blurb:
       "Our own neural backend — the otsone-base model served over the otsone / ONNX sidecar. Requires the otsone sidecar.",
   },
@@ -103,9 +103,9 @@ const BACKEND_META: Record<
       "Routes escalations to a configured LLM provider (OpenAI, xAI, Anthropic). Requires an API key env var.",
   },
   cloud: {
-    label: "OpenJev cloud",
+    label: "Umpirix cloud",
     blurb:
-      "Hosted OpenJev cloud endpoint. Requires OPENJEV_API_KEY (back-compat: TYPESAFE_API_KEY).",
+      "Hosted Umpirix cloud endpoint. Requires OPENJEV_API_KEY (back-compat: TYPESAFE_API_KEY).",
   },
 };
 

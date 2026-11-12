@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/seo/site";
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
-    pageHead("Data Policy", "What data OpenJev stores, for how long, and how to delete it."),
+    pageHead("Data Policy", "What data Umpirix stores, for how long, and how to delete it."),
   component: PrivacyPage,
 });
 
@@ -17,7 +17,7 @@ const SELF_HOST: ReadonlyArray<Section> = [
     id: "controller",
     heading: "You are the data controller",
     body: [
-      "openjev is Apache-2.0 software you deploy and operate. When you self-host, the operator of the instance — you — is the data controller for everything that passes through it. The OpenJev project provides the code; it does not receive, store, or process the state you send to your own instance.",
+      "openjev is Apache-2.0 software you deploy and operate. When you self-host, the operator of the instance — you — is the data controller for everything that passes through it. The Umpirix project provides the code; it does not receive, store, or process the state you send to your own instance.",
       "This policy therefore describes two things: how the software handles data by default (which applies wherever it runs), and how the optional hosted endpoint handles data (which applies only if you choose to use it).",
     ],
   },
@@ -41,7 +41,7 @@ const SELF_HOST: ReadonlyArray<Section> = [
     id: "training",
     heading: "No training on your data",
     body: [
-      "None of the local backends (laya-mlx, laya-onnx, native) learn from your traffic. Inference is one-directional: state in, judgment out, nothing retained for model improvement. There is no telemetry that returns your prompts or answers to the OpenJev project.",
+      "None of the local backends (laya-mlx, laya-onnx, native) learn from your traffic. Inference is one-directional: state in, judgment out, nothing retained for model improvement. There is no telemetry that returns your prompts or answers to the Umpirix project.",
     ],
   },
 ];
@@ -102,7 +102,7 @@ function PrivacyPage() {
             Privacy &amp; data policy
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
-            The short version: when you self-host OpenJev, your data stays
+            The short version: when you self-host Umpirix, your data stays
             on your infrastructure and we never see it. The engine does not train
             on your traffic and keeps no persistent copy of your states by
             default. The rest of this page spells that out, plus how the optional

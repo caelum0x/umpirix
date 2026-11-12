@@ -2,7 +2,7 @@ export const SKILL_MD = `---
 name: openjev
 license: Apache-2.0
 description: >
-  Build with OpenJev, an open-source decision engine wire-compatible with
+  Build with Umpirix, an open-source decision engine wire-compatible with
   the upstream System One v1 API. Send state and typed questions (choice, score,
   noul); get calibrated answers code can combine. Use when a feature needs
   programmable common sense, when an LLM prompt-and-parse step could become a
@@ -10,9 +10,9 @@ description: >
   tool selection is currently a writer model.
 ---
 
-# OpenJev
+# Umpirix
 
-OpenJev is an open-source decision engine. The scoring kernel is C++
+Umpirix is an open-source decision engine. The scoring kernel is C++
 (openjev_eval); a Rust process serves POST /v1/systemone. It understands
 natural language and returns typed answers and probabilities rather than
 generating text. Code owns the workflow; the model supplies programmable common

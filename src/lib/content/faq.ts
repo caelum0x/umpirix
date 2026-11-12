@@ -61,8 +61,8 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     id: "no-text-generation",
-    q: "Can OpenJev write text or generate content?",
-    a: "No. OpenJev never generates prose. If you need a written reply, a summary, extracted fields, or a chain of reasoning, use a generative model — that is exactly what it is built for. Typed decisions are the narrow, high-volume steps: which bucket, how severe, is-this-allowed. Separating the two keeps decisions cheap, stable, and testable.",
+    q: "Can Umpirix write text or generate content?",
+    a: "No. Umpirix never generates prose. If you need a written reply, a summary, extracted fields, or a chain of reasoning, use a generative model — that is exactly what it is built for. Typed decisions are the narrow, high-volume steps: which bucket, how severe, is-this-allowed. Separating the two keeps decisions cheap, stable, and testable.",
     category: "typed-decisions",
   },
   {
@@ -101,7 +101,7 @@ export const FAQS: readonly FaqItem[] = [
   // ── Self-hosting ──────────────────────────────────────────────────────────
   {
     id: "how-to-self-host",
-    q: "How do I self-host OpenJev?",
+    q: "How do I self-host Umpirix?",
     a: "Pull and run the openjev/engine Docker image: `docker run -p 3000:3000 openjev/engine`. Then set OPENJEV_BASE_URL=http://localhost:3000 in your environment. The SDK and any direct HTTP calls will route to your instance. The request format is wire-compatible with the upstream System One v1 API.",
     category: "self-hosting",
   },
@@ -121,7 +121,7 @@ export const FAQS: readonly FaqItem[] = [
   // ── Pricing ───────────────────────────────────────────────────────────────
   {
     id: "free",
-    q: "Is OpenJev free?",
+    q: "Is Umpirix free?",
     a: "The open-source engine is Apache-2.0 licensed and free to self-host with no usage cap. The hosted endpoint offers a free tier (no key required in the playground, quota-metered calls for registered keys). Paid tiers with higher quotas and SLA are available for teams that want a managed endpoint without running infrastructure.",
     category: "pricing",
   },

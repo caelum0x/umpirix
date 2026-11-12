@@ -76,7 +76,8 @@ export default defineConfig(({ command, isPreview }) => ({
             // runtime; bundling it drops those assets, so keep it an external,
             // traced dependency (copied into .output/server/node_modules).
             // onnxruntime-node (embedding engine) is a native addon: same deal.
-            traceDeps: ["@electric-sql/pglite", "onnxruntime-node"],
+            // @resvg/resvg-wasm reads its .wasm from disk at runtime (OG cards).
+            traceDeps: ["@electric-sql/pglite", "onnxruntime-node", "@resvg/resvg-wasm"],
           }),
         ]
       : []),

@@ -6,7 +6,7 @@ import { absUrl, breadcrumbLd, OG_IMAGE, SITE_NAME } from "@/lib/seo/site";
 const PATH = "/roadmap";
 const TITLE = `Roadmap · ${SITE_NAME}`;
 const DESCRIPTION =
-  "What is shipped, in progress, planned, and under consideration for OpenJev — the open-source typed-decision engine.";
+  "What is shipped, in progress, planned, and under consideration for Umpirix — the open-source typed-decision engine.";
 
 export const Route = createFileRoute("/roadmap")({
   head: () => ({

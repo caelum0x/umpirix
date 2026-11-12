@@ -3,7 +3,8 @@ import { useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { CopyButton } from "@/components/copy-button";
 import { cn } from "@/lib/utils";
-import { SITE_URL } from "@/lib/seo/site";
+import { DEV_SITE_URL, SITE_URL } from "@/lib/seo/site";
+import { authEnabled } from "@/lib/auth/client";
 import {
   absUrl,
   articleLd,
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/reference")({
     const path = "/reference";
     const title = `API Reference · ${SITE_NAME}`;
     const description =
-      "Full reference for the OpenJev public API: POST /systemone, /batch, /validate, /calibration, GET /status, /health, /keys, and /usage — request and response schemas with examples.";
+      "Full reference for the Umpirix public API: POST /systemone, /batch, /validate, /calibration, GET /status, /health, /keys, and /usage — request and response schemas with examples.";
     return {
       meta: [
         { title },
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/reference")({
         { name: "twitter:description", content: description },
         {
           "script:ld+json": articleLd({
-            headline: "OpenJev API Reference",
+            headline: "Umpirix API Reference",
             description,
             path,
             dateModified: "2026-09-23",
@@ -185,7 +186,7 @@ const OPERATIONS: readonly Operation[] = [
   "models": ["system-one", "jev-sharp", "jev-decisive",
              "laya-mlx", "laya-onnx", "openjev-grok"],
   "primitives": ["choice", "score", "noul"],
-  "compatible": "OpenJev System One v1"
+  "compatible": "Umpirix System One v1"
 }`,
       },
     ],
@@ -295,7 +296,7 @@ const OPERATIONS: readonly Operation[] = [
     tag: "Status",
     summary: "Backend health",
     description:
-      "Returns health for every backend on this deployment — local (always available), native sidecar, neural (Laya MLX/ONNX), any-LLM, and OpenJev cloud. Each model card includes an available flag and, when unavailable, a reason and install hint. Not cached.",
+      "Returns health for every backend on this deployment — local (always available), native sidecar, neural (Laya MLX/ONNX), any-LLM, and Umpirix cloud. Each model card includes an available flag and, when unavailable, a reason and install hint. Not cached.",
     auth: false,
     responses: [
       {
@@ -334,7 +335,7 @@ const OPERATIONS: readonly Operation[] = [
         example: `{
   "name": "openjev",
   "version": "0.2",
-  "compatible": "http://localhost:3000/api/v1/systemone",
+  "compatible": "${DEV_SITE_URL}/api/v1/systemone",
   "engine": { "backend": "typescript-fallback" }
 }`,
       },
@@ -637,24 +638,43 @@ function ReferencePage() {
           <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-subtle">
             Authentication
           </h2>
-          <p className="text-sm leading-relaxed text-muted">
-            Pass your API key as a Bearer token.{" "}
-            <span className="font-mono text-fg">
-              Authorization: Bearer ots_live_…
-            </span>{" "}
-            Keys are created and managed under{" "}
-            <a
-              href="/keys"
-              className="text-fg underline decoration-border underline-offset-2 hover:decoration-fg"
-            >
-              /keys
-            </a>
-            . On self-hosted instances without auth, omit the header or pass{" "}
-            <span className="font-mono text-fg">anon</span>.
-          </p>
+          {authEnabled ? (
+            <p className="text-sm leading-relaxed text-muted">
+              Pass your API key as a Bearer token.{" "}
+              <span className="font-mono text-fg">
+                Authorization: Bearer ots_live_…
+              </span>{" "}
+              Keys are created and managed under{" "}
+              <a
+                href="/keys"
+                className="text-fg underline decoration-border underline-offset-2 hover:decoration-fg"
+              >
+                /keys
+              </a>
+              .
+            </p>
+          ) : (
+            <p className="text-sm leading-relaxed text-muted">
+              None required. This deployment runs without sign-in, so every
+              endpoint answers without a header. An optional{" "}
+              <span className="font-mono text-fg">Authorization: Bearer ots_live_…</span>{" "}
+              key (from{" "}
+              <a
+                href="/keys"
+                className="text-fg underline decoration-border underline-offset-2 hover:decoration-fg"
+              >
+                /keys
+              </a>
+              ) only attributes usage to a name.
+            </p>
+          )}
           <div className="overflow-x-auto rounded-sm bg-inset p-3 font-mono text-[12px] text-fg">
             curl -X POST {SITE_URL}/api/v1/systemone \<br />
-            {"  "}-H "Authorization: Bearer ots_live_…" \<br />
+            {authEnabled ? (
+              <>
+                {"  "}-H "Authorization: Bearer ots_live_…" \<br />
+              </>
+            ) : null}
             {"  "}-H "Content-Type: application/json" \<br />
             {"  "}-d '{"{"}"state":"…","questions":{"{"}"q":{"{"}"type":"noul","instructions":"…"{"}"}{"}"}{"}"}{"}"}'
           </div>
@@ -671,8 +691,11 @@ function ReferencePage() {
             </div>
             <div className="rounded-md bg-surface p-4 shadow-[var(--shadow-border)]">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">Self-hosted</p>
-              <code className="mt-1 block text-sm text-fg">http://localhost:3000</code>
-              <p className="mt-1 text-xs text-muted">Docker image. Anonymous use, no token bill.</p>
+              <code className="mt-1 block text-sm text-fg">{DEV_SITE_URL}</code>
+              <p className="mt-1 text-xs text-muted">
+                <span className="font-mono">npm run dev</span>; the Docker image and{" "}
+                <span className="font-mono">npm run serve</span> use port 3000. Anonymous use, no token bill.
+              </p>
             </div>
           </div>
           <p className="text-sm text-muted">

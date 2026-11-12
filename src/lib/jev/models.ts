@@ -12,19 +12,19 @@ export type ModelBackend =
  * `family` (descriptive) groups a card by what actually computes it. The local
  * cards are all one engine run with different scalar weights, so they share the
  * honest family "Tuning profile" — NOT four separate training runs; the otsone
- * cards are our own neural model ("OpenJev"). See model-cards.ts.
+ * cards are our own neural model ("Umpirix"). See model-cards.ts.
  */
 export type ModelFamily =
   | "Tuning profile"
   | "Laya"
   | "LLM"
   | "Cloud"
-  | "OpenJev";
+  | "Umpirix";
 
 /**
  * `familyId` is the top-level MODEL FAMILY a user chooses on /models: one of the
- * three backends OpenJev routes to. Every catalog id belongs to exactly one:
- *   - "cloud"        → the hosted OpenJev cloud tier (needs a key). Speaks the
+ * three backends Umpirix routes to. Every catalog id belongs to exactly one:
+ *   - "cloud"        → the hosted Umpirix cloud tier (needs a key). Speaks the
  *                      wire-compatible System One v1 API; degrades to local unset.
  *   - "laya"         → the open-weight neural model (Laya, Convai's attributed
  *                      model) served on a local sidecar.
@@ -61,7 +61,7 @@ export type ModelFamilyInfo = {
 export const MODEL_FAMILIES: ModelFamilyInfo[] = [
   {
     id: "openjev",
-    label: "OpenJev",
+    label: "Umpirix",
     blurb:
       "Our own family. The otsone neural model (otsone-base) served over our sidecar, backed by the always-on local System One engine (sentence embeddings when the small encoder is installed, else the zero-dependency TF-IDF engine) as its deterministic tier — plus an opt-in escalation to a hosted LLM. Nothing here requires a cloud account: the deterministic tier ships in the app.",
     requirement:
@@ -78,9 +78,9 @@ export const MODEL_FAMILIES: ModelFamilyInfo[] = [
   },
   {
     id: "cloud",
-    label: "OpenJev Cloud",
+    label: "Umpirix Cloud",
     blurb:
-      "The hosted OpenJev tier. Proxies the same typed questions to your configured cloud endpoint over the wire-compatible System One v1 API — the highest-capability tier, run as a service. Needs a key and endpoint, and degrades to the local engine when unset.",
+      "The hosted Umpirix tier. Proxies the same typed questions to your configured cloud endpoint over the wire-compatible System One v1 API — the highest-capability tier, run as a service. Needs a key and endpoint, and degrades to the local engine when unset.",
     requirement: "Requires OPENJEV_API_KEY (and a cloud endpoint)",
     availability: "requires-key",
   },
@@ -95,7 +95,7 @@ export function familyInfo(id: ModelFamilyId): ModelFamilyInfo {
 export type ModelCard = {
   id: string;
   label: string;
-  /** Descriptive sub-tier label (e.g. "Tuning profile", "OpenJev"). */
+  /** Descriptive sub-tier label (e.g. "Tuning profile", "Umpirix"). */
   family: ModelFamily;
   /** Top-level family the user chooses: jev | laya | openjev. */
   familyId: ModelFamilyId;
@@ -110,7 +110,7 @@ export const DEFAULT_MODEL = "system-one";
 export const LLM_MODEL = "openjev-grok";
 export const LAYA_MLX_MODEL = "laya-mlx";
 export const LAYA_ONNX_MODEL = "laya-onnx";
-// Canonical id for the hosted OpenJev cloud backend (wire-compatible with
+// Canonical id for the hosted Umpirix cloud backend (wire-compatible with
 // the upstream System One v1 API). Only used when a request explicitly selects it
 // (or via configured escalation); it is NOT part of the default chain, and
 // degrades to local when no key is set. The legacy id value is kept for wire
@@ -187,18 +187,18 @@ export const MODEL_CARDS: ModelCard[] = [
   {
     id: AUTO_MODEL,
     label: "Auto (cascade)",
-    family: "OpenJev",
+    family: "Umpirix",
     familyId: "openjev",
     backend: "auto",
     blurb:
       "Answers locally (otsone when its sidecar is up, else the System One engine) and escalates only low-confidence or out-of-scope questions to an LLM (Groq free tier, local Ollama, or OpenAI when keyed). Every response records which questions escalated and why. Without an LLM configured it stays local and says so.",
     playground: true,
   },
-  // ── OpenJev family — our own neural model + its deterministic tier ──
+  // ── Umpirix family — our own neural model + its deterministic tier ──
   {
     id: OTSONE_MODEL,
-    label: "OpenJev One (otsone-1)",
-    family: "OpenJev",
+    label: "Umpirix One (otsone-1)",
+    family: "Umpirix",
     familyId: "openjev",
     backend: "otsone",
     blurb:
@@ -207,8 +207,8 @@ export const MODEL_CARDS: ModelCard[] = [
   },
   {
     id: OTSONE_MINI_MODEL,
-    label: "OpenJev Mini (otsone-mini)",
-    family: "OpenJev",
+    label: "Umpirix Mini (otsone-mini)",
+    family: "Umpirix",
     familyId: "openjev",
     backend: "otsone",
     blurb:
@@ -262,7 +262,7 @@ export const MODEL_CARDS: ModelCard[] = [
     familyId: "openjev",
     backend: "llm",
     blurb:
-      "The OpenJev family's escalation tier: hand the same typed questions to a hosted LLM (OpenAI, xAI Grok, or Anthropic) when local confidence is thin. Metered and opt-in.",
+      "The Umpirix family's escalation tier: hand the same typed questions to a hosted LLM (OpenAI, xAI Grok, or Anthropic) when local confidence is thin. Metered and opt-in.",
     playground: false,
   },
   // ── Laya family — Convai's open-weight neural model on a local sidecar ──
@@ -286,15 +286,15 @@ export const MODEL_CARDS: ModelCard[] = [
       "Same Laya typed-decision weights on the Linux / CPU ONNX runtime. Local, no cloud API.",
     playground: true,
   },
-  // ── Cloud family — the hosted OpenJev cloud tier ──
+  // ── Cloud family — the hosted Umpirix cloud tier ──
   {
     id: CLOUD_MODEL,
-    label: "OpenJev Cloud",
+    label: "Umpirix Cloud",
     family: "Cloud",
     familyId: "cloud",
     backend: "cloud",
     blurb:
-      "Proxy the same typed questions to the hosted OpenJev cloud endpoint over the wire-compatible System One v1 API. Needs OPENJEV_API_KEY and a cloud endpoint; degrades to the local engine when unset.",
+      "Proxy the same typed questions to the hosted Umpirix cloud endpoint over the wire-compatible System One v1 API. Needs OPENJEV_API_KEY and a cloud endpoint; degrades to the local engine when unset.",
     playground: false,
   },
 ];
@@ -361,7 +361,7 @@ const ALIASES: Record<string, string> = {
   "openjev-mini": OTSONE_MINI_MODEL,
   "openjev-latest": "system-one",
   // Pre-rename (opentypesafe-*) wire ids keep resolving so existing
-  // integrations work unchanged after the OpenJev rebrand.
+  // integrations work unchanged after the Umpirix rebrand.
   "opentypesafe-latest": "system-one",
   "opentypesafe-fast": "system-one",
   "opentypesafe-grok": LLM_MODEL,
@@ -413,7 +413,7 @@ export function resolveModel(raw?: string): ResolvedModel {
     const card = MODEL_CARDS.find((c) => c.id === CLOUD_MODEL);
     return {
       id: CLOUD_MODEL,
-      label: card?.label ?? "OpenJev Cloud",
+      label: card?.label ?? "Umpirix Cloud",
       backend: "cloud",
       // Weights only used if the cloud key is unavailable and we fall back to local.
       weights: SYSTEM_ONE,
@@ -435,7 +435,7 @@ export function resolveModel(raw?: string): ResolvedModel {
     const card = MODEL_CARDS.find((c) => c.id === otsoneId);
     return {
       id: otsoneId,
-      label: card?.label ?? "OpenJev One",
+      label: card?.label ?? "Umpirix One",
       backend: "otsone",
       // Weights only used if the sidecar is unavailable and we fall back to local.
       weights: SYSTEM_ONE,
@@ -495,7 +495,7 @@ export type BackendStatusResponse = {
   };
   /** Whether any hosted LLM provider key is configured (escalation backend). */
   llm: { available: boolean };
-  /** Whether the hosted OpenJev cloud key is configured. */
+  /** Whether the hosted Umpirix cloud key is configured. */
   cloud: { available: boolean };
   /** One row per catalog model, gating the UI selector. */
   models: ModelAvailability[];

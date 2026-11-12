@@ -72,7 +72,7 @@ export const SOLUTIONS: readonly Solution[] = [
       "typed decision fintech",
     ],
     intro:
-      "Financial decisions carry legal and financial consequences, so they cannot be guesses from a generative model. OpenJev replaces ad-hoc LLM calls with typed decisions — a Noul for fraud probability, a Score for risk level, a Choice for disposition — backed by calibrated confidence you can audit and threshold. Self-hosting keeps card data and account details inside your compliance boundary.",
+      "Financial decisions carry legal and financial consequences, so they cannot be guesses from a generative model. Umpirix replaces ad-hoc LLM calls with typed decisions — a Noul for fraud probability, a Score for risk level, a Choice for disposition — backed by calibrated confidence you can audit and threshold. Self-hosting keeps card data and account details inside your compliance boundary.",
     takeaways: [
       "A Noul returns a calibrated fraud probability you threshold at your operating point — not a generated 'yes' you parse.",
       "Score risk on 0–5 rubric levels, Choice the disposition, and Noul the fraud signal in one call over the same transaction state.",
@@ -124,7 +124,7 @@ if (answers.fraud_signal.noul > 0.6 || answers.risk_level.score >= 4) {
       },
       {
         heading: "Compliance and latency",
-        body: "PCI-DSS requires that cardholder data not be transmitted to third-party services beyond the approved scope. Running OpenJev self-hosted keeps transaction data entirely inside your infrastructure — no card number, account detail, or fraud feature ever leaves your boundary. Decisions are deterministic per input, so every outcome is reproducible for audit: the same transaction always scores the same way. On the default embedding engine a single-question decision measured " + ML.embedding1 + " (engine time on " + ML.machine + ", excluding network); measure end-to-end against your own authorization timeout.",
+        body: "PCI-DSS requires that cardholder data not be transmitted to third-party services beyond the approved scope. Running Umpirix self-hosted keeps transaction data entirely inside your infrastructure — no card number, account detail, or fraud feature ever leaves your boundary. Decisions are deterministic per input, so every outcome is reproducible for audit: the same transaction always scores the same way. On the default embedding engine a single-question decision measured " + ML.embedding1 + " (engine time on " + ML.machine + ", excluding network); measure end-to-end against your own authorization timeout.",
       },
     ],
     faqs: [
@@ -166,7 +166,7 @@ if (answers.fraud_signal.noul > 0.6 || answers.risk_level.score >= 4) {
       "patient routing typed decision",
     ],
     intro:
-      "Clinical decisions are high-stakes and heavily regulated. OpenJev brings typed, calibrated judgments to the healthcare workflow: an urgency Score for triage, a department Choice for routing, and a Noul for escalation triggers — all self-hostable so protected health information never leaves your HIPAA-covered infrastructure.",
+      "Clinical decisions are high-stakes and heavily regulated. Umpirix brings typed, calibrated judgments to the healthcare workflow: an urgency Score for triage, a department Choice for routing, and a Noul for escalation triggers — all self-hostable so protected health information never leaves your HIPAA-covered infrastructure.",
     takeaways: [
       "Score symptom urgency on a 1–5 rubric so downstream logic gates on a number, not on parsing 'high urgency' from prose.",
       "Choice routes patients to the right care setting without a generative call that might invent a specialty you do not staff.",
@@ -216,12 +216,12 @@ route(answers.department.choice, answers.urgency.score);`,
       },
       {
         heading: "Compliance and latency",
-        body: "HIPAA requires that protected health information be processed inside a covered entity's or business associate's compliant infrastructure. Running OpenJev self-hosted keeps every note, vital sign, and history record inside your HIPAA boundary — no PHI is sent to a third-party API. Decisions are deterministic per input, which supports your audit-trail obligations: every routing or escalation decision is reproducible from the original state. Triage operates in real time on a local backend; bulk clinical note processing runs as a parallelized batch job on the same engine.",
+        body: "HIPAA requires that protected health information be processed inside a covered entity's or business associate's compliant infrastructure. Running Umpirix self-hosted keeps every note, vital sign, and history record inside your HIPAA boundary — no PHI is sent to a third-party API. Decisions are deterministic per input, which supports your audit-trail obligations: every routing or escalation decision is reproducible from the original state. Triage operates in real time on a local backend; bulk clinical note processing runs as a parallelized batch job on the same engine.",
       },
     ],
     faqs: [
       {
-        q: "Can OpenJev be used in a HIPAA-covered workflow?",
+        q: "Can Umpirix be used in a HIPAA-covered workflow?",
         a: "Yes, when self-hosted. Running the Docker image inside your covered infrastructure means no PHI is transmitted externally. Sign a BAA with your infrastructure provider as you normally would.",
       },
       {
@@ -230,7 +230,7 @@ route(answers.department.choice, answers.urgency.score);`,
       },
       {
         q: "Is this a diagnostic tool?",
-        a: "No. OpenJev makes typed routing and triage decisions — which queue, how urgent, does this need review. It is not a diagnostic or treatment system, and every output is a signal for a human clinician to act on.",
+        a: "No. Umpirix makes typed routing and triage decisions — which queue, how urgent, does this need review. It is not a diagnostic or treatment system, and every output is a signal for a human clinician to act on.",
       },
     ],
     related: [
@@ -258,7 +258,7 @@ route(answers.department.choice, answers.urgency.score);`,
       "attorney client privilege llm",
     ],
     intro:
-      "Legal work is full of closed-set judgments on privileged content — clause type, risk level, whether counsel must review. OpenJev makes those judgments typed and calibrated, so the triage pipeline gives attorneys a decision with a confidence, not a hallucinated summary. Self-hosting is mandatory: privileged documents must not transit a third-party API.",
+      "Legal work is full of closed-set judgments on privileged content — clause type, risk level, whether counsel must review. Umpirix makes those judgments typed and calibrated, so the triage pipeline gives attorneys a decision with a confidence, not a hallucinated summary. Self-hosting is mandatory: privileged documents must not transit a third-party API.",
     takeaways: [
       "Classify contract clauses into a known taxonomy with a calibrated confidence — no generative summary to manually verify.",
       "Score legal risk on a 1–5 rubric so the review workflow gates on a number, not on a prose adjective.",
@@ -352,7 +352,7 @@ if (answers.requires_counsel.noul > 0.5 || answers.risk.score >= 4) {
       "sentiment gating support",
     ],
     intro:
-      "Support queues are high-volume triage problems: which team, how urgent, does this need a senior agent. Keyword rules break on novel phrasing; generative summaries are expensive and inconsistent. OpenJev makes each step a typed decision: a Choice for the queue, a Score for severity, a Noul for escalation — all in one call, all with calibrated confidence.",
+      "Support queues are high-volume triage problems: which team, how urgent, does this need a senior agent. Keyword rules break on novel phrasing; generative summaries are expensive and inconsistent. Umpirix makes each step a typed decision: a Choice for the queue, a Score for severity, a Noul for escalation — all in one call, all with calibrated confidence.",
     takeaways: [
       "One call routes the ticket, scores its severity, and triggers escalation — no separate LLM calls per decision.",
       "Calibrated confidence surfaces the borderline tickets for review instead of misrouting them silently.",
@@ -445,7 +445,7 @@ if (answers.escalate.noul > 0.65 || answers.severity.score >= 4) {
       "typed decision ecommerce",
     ],
     intro:
-      "Ecommerce runs on judgment calls at volume: is this return fraudulent, is this review authentic, does this product belong in this category. Generative LLMs are too slow and too expensive for the purchase path; keyword rules miss the long tail. OpenJev makes each decision a typed, calibrated judgment that runs inline without generation.",
+      "Ecommerce runs on judgment calls at volume: is this return fraudulent, is this review authentic, does this product belong in this category. Generative LLMs are too slow and too expensive for the purchase path; keyword rules miss the long tail. Umpirix makes each decision a typed, calibrated judgment that runs inline without generation.",
     takeaways: [
       "A Noul returns a fraud probability you threshold per your tolerable false-positive rate — not a generated verdict to parse.",
       "One call handles fraud signal, resolution type, and handling priority over the same return state.",
@@ -542,7 +542,7 @@ if (answers.fraud_signal.noul > 0.55) {
       "ai content moderation audit trail",
     ],
     intro:
-      "Content moderation is a high-volume, high-stakes classification problem: which policy, how severe, does a human need to see this. Generative calls are expensive, stochastic, and hard to audit. OpenJev makes each step a typed decision with calibrated confidence and a deterministic, reproducible record — exactly what a trust and safety audit trail requires.",
+      "Content moderation is a high-volume, high-stakes classification problem: which policy, how severe, does a human need to see this. Generative calls are expensive, stochastic, and hard to audit. Umpirix makes each step a typed decision with calibrated confidence and a deterministic, reproducible record — exactly what a trust and safety audit trail requires.",
     takeaways: [
       "A Choice over your policy taxonomy returns the violation class with a distribution — surfaces borderline content for review instead of silently misclassifying it.",
       "Score severity 0–5 so the enforcement action gates on a number, not on parsing 'high severity' from a prose output.",
@@ -610,7 +610,7 @@ if (answers.severity.score >= 4 && answers.needs_human.noul < 0.3) {
       },
       {
         q: "What about context-dependent violations — the same text that is fine in one context but harmful in another?",
-        a: "Include the context in the state (content type, author history, surrounding thread). OpenJev evaluates each question against the full state, so context-dependent judgments work as long as the relevant context is passed in.",
+        a: "Include the context in the state (content type, author history, surrounding thread). Umpirix evaluates each question against the full state, so context-dependent judgments work as long as the relevant context is passed in.",
       },
     ],
     related: [
@@ -638,7 +638,7 @@ if (answers.severity.score >= 4 && answers.needs_human.noul < 0.3) {
       "typed decision insurance compliance",
     ],
     intro:
-      "Insurance decisions are regulated, audited, and consequential: a claim disposition, an underwriting risk score, a fraud referral. OpenJev makes each step typed and calibrated — a Score for risk, a Choice for disposition, a Noul for fraud signals — so every decision has a reproducible basis and no generative hallucination on the adjudication path.",
+      "Insurance decisions are regulated, audited, and consequential: a claim disposition, an underwriting risk score, a fraud referral. Umpirix makes each step typed and calibrated — a Score for risk, a Choice for disposition, a Noul for fraud signals — so every decision has a reproducible basis and no generative hallucination on the adjudication path.",
     takeaways: [
       "Score claim risk on a 0–5 rubric so the triage workflow gates on a number that means something.",
       "Choice the disposition — approve, partial, deny, investigate — with a calibrated confidence you can route borderline cases on.",
@@ -689,7 +689,7 @@ if (answers.fraud_signal.noul > 0.5 || answers.risk_score.score >= 4) {
       },
       {
         heading: "Compliance and latency",
-        body: "State insurance regulations require that claim decisions be documentable and non-discriminatory. Typed decisions give you both: every adjudication is deterministic per input — same claim, same decision, every time — and based on a defined set of typed questions, not a model's unexaminable internal reasoning. If your SOC 2 scope requires that claimant data stay inside your boundary, self-hosting the Docker image keeps it there; OpenJev itself is not a SOC 2 audited service. HIPAA applies to health lines — run on-prem. Underwriting batch jobs run against a self-hosted backend at near-zero marginal cost per applicant; real-time claims triage runs with no generation step (" + ML.embedding1 + " per single-question decision on the default embedding engine; " + ML.source + ").",
+        body: "State insurance regulations require that claim decisions be documentable and non-discriminatory. Typed decisions give you both: every adjudication is deterministic per input — same claim, same decision, every time — and based on a defined set of typed questions, not a model's unexaminable internal reasoning. If your SOC 2 scope requires that claimant data stay inside your boundary, self-hosting the Docker image keeps it there; Umpirix itself is not a SOC 2 audited service. HIPAA applies to health lines — run on-prem. Underwriting batch jobs run against a self-hosted backend at near-zero marginal cost per applicant; real-time claims triage runs with no generation step (" + ML.embedding1 + " per single-question decision on the default embedding engine; " + ML.source + ").",
       },
     ],
     faqs: [
@@ -698,7 +698,7 @@ if (answers.fraud_signal.noul > 0.5 || answers.risk_score.score >= 4) {
         a: "Every decision comes from a defined set of typed questions against a documented state. The questions are your rubric, and the calibrated confidence shows how certain the system was. That is a more auditable basis than a generative model's prose output.",
       },
       {
-        q: "Can fraud signals from OpenJev be used as sole grounds for denial?",
+        q: "Can fraud signals from Umpirix be used as sole grounds for denial?",
         a: "No — and a Noul is designed not to be a sole ground. It is a calibrated probability that triggers escalation to SIU, not an automatic denial. The SIU investigation is the evidence-based step; the Noul is the prioritization signal.",
       },
       {
@@ -731,7 +731,7 @@ if (answers.fraud_signal.noul > 0.5 || answers.risk_score.score >= 4) {
       "ci gate typed decision",
     ],
     intro:
-      "CI pipelines and code review tools need fast, deterministic judgments: is this PR safe to merge, which team should review it, how risky is this change. OpenJev makes those judgments typed and testable — a Noul for the safety gate, a Choice for routing, a Score for quality — all in a single call that runs inline in CI.",
+      "CI pipelines and code review tools need fast, deterministic judgments: is this PR safe to merge, which team should review it, how risky is this change. Umpirix makes those judgments typed and testable — a Noul for the safety gate, a Choice for routing, a Score for quality — all in a single call that runs inline in CI.",
     takeaways: [
       "A Noul safety gate on the PR gives CI a calibrated merge-readiness signal, not a parsed 'LGTM' from generated text.",
       "Choice routes the PR to the right team with a probability distribution — surfaces multi-team changes by showing the top two.",
@@ -782,13 +782,13 @@ if (answers.safe_to_merge.noul < 0.7) {
       },
       {
         heading: "Compliance and latency",
-        body: "Proprietary source code must not leave your infrastructure. Running OpenJev self-hosted inside your CI environment means no diff, file content, or metadata is transmitted externally. Decisions are deterministic per input, so the same PR state always produces the same safety gate outcome — you can write golden tests over your review pipeline and catch regressions in the gate logic itself. On a local engine each decision is engine time only (" + ML.embedding1 + " per single question on the default embedding engine; " + ML.source + "), small next to a typical CI step.",
+        body: "Proprietary source code must not leave your infrastructure. Running Umpirix self-hosted inside your CI environment means no diff, file content, or metadata is transmitted externally. Decisions are deterministic per input, so the same PR state always produces the same safety gate outcome — you can write golden tests over your review pipeline and catch regressions in the gate logic itself. On a local engine each decision is engine time only (" + ML.embedding1 + " per single question on the default embedding engine; " + ML.source + "), small next to a typical CI step.",
       },
     ],
     faqs: [
       {
         q: "Can this replace code review entirely?",
-        a: "No — typed decisions are the routing and gating layer. The Noul safety gate decides whether to block the merge or request review; the actual review is still done by humans or specialized static-analysis tools. OpenJev is the triage step, not the reviewer.",
+        a: "No — typed decisions are the routing and gating layer. The Noul safety gate decides whether to block the merge or request review; the actual review is still done by humans or specialized static-analysis tools. Umpirix is the triage step, not the reviewer.",
       },
       {
         q: "How do I keep proprietary code private?",

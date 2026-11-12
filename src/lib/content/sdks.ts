@@ -3,8 +3,8 @@
  *
  * Five SDK / interface guides covering every way to call openjev:
  *   javascript  — @caelum/typesafe (the official TypeScript/Node SDK)
- *   python      — OpenJev (server-backed Python client)
- *   python-adapter — OpenJev (client-side LLM-backed, no server)
+ *   python      — Umpirix (server-backed Python client)
+ *   python-adapter — Umpirix (client-side LLM-backed, no server)
  *   rest-api    — raw HTTP POST /v1/systemone via curl or fetch
  *   cli         — scripts/cli.mjs serve / laya-download / decide
  *
@@ -251,7 +251,7 @@ try {
     kind: "official",
     category: "Official SDK",
     description:
-      "Install OpenJev, initialise TypeSafeClient, and call system_one() with Choice, Score, and Noul questions from Python services or notebooks.",
+      "Install Umpirix, initialise TypeSafeClient, and call system_one() with Choice, Score, and Noul questions from Python services or notebooks.",
     keywords: [
       "openjev python sdk",
       "typesafe python client",
@@ -418,7 +418,7 @@ except Exception as e:
     kind: "official",
     category: "Adapter SDK",
     description:
-      "Use OpenJev to get typed decisions entirely client-side, backed by any LLM you configure — no openjev server or Docker image required.",
+      "Use Umpirix to get typed decisions entirely client-side, backed by any LLM you configure — no openjev server or Docker image required.",
     keywords: [
       "openjev adapter python",
       "llm decision no server",
@@ -427,7 +427,7 @@ except Exception as e:
       "local llm decision python",
     ],
     intro:
-      "openjev is a drop-in Python client that runs the entire typed-decision logic client-side, calling an LLM of your choice directly. No openjev server, no Docker image, and no self-hosting is required. The adapter speaks the same Python API as OpenJev, so swapping between the two is a one-line change.",
+      "openjev is a drop-in Python client that runs the entire typed-decision logic client-side, calling an LLM of your choice directly. No openjev server, no Docker image, and no self-hosting is required. The adapter speaks the same Python API as Umpirix, so swapping between the two is a one-line change.",
     takeaways: [
       "The adapter runs entirely in-process — no openjev server, daemon, or Docker image needed.",
       "It calls any LLM you configure (OpenAI, Anthropic, a local Ollama endpoint, …) to fill typed decisions.",
@@ -437,7 +437,7 @@ except Exception as e:
     sections: [
       {
         heading: "What the adapter does",
-        body: "The adapter implements the same TypeSafeClient interface but instead of sending a request to an OpenJev engine, it constructs a typed-decision prompt internally and calls the LLM backend you supply. The prompt enforces the closed answer set and extracts the probability distribution from the model's response. From your code's perspective, it is identical to the server-backed client.",
+        body: "The adapter implements the same TypeSafeClient interface but instead of sending a request to an Umpirix engine, it constructs a typed-decision prompt internally and calls the LLM backend you supply. The prompt enforces the closed answer set and extracts the probability distribution from the model's response. From your code's perspective, it is identical to the server-backed client.",
         bullets: [
           "No server, daemon, or model download needed — LLM calls go straight to the provider you configure.",
           "Swap adapter for server by changing one import line — both are TypeSafeClient.",
@@ -525,7 +525,7 @@ print(response.answers["at_risk"].noul)    # e.g. 0.91`,
       colA: "openjev",
       colB: "openjev + engine",
       rows: [
-        { label: "Server required", a: "No — runs entirely in-process", b: "Yes — OpenJev engine (Docker or hosted)" },
+        { label: "Server required", a: "No — runs entirely in-process", b: "Yes — Umpirix engine (Docker or hosted)" },
         { label: "LLM backend", a: "Any you configure: OpenAI, Anthropic, Ollama …", b: "laya-mlx, laya-onnx, native scorer, or any-LLM" },
         { label: "Confidence calibration", a: "Prompt-engineering based; good for prototypes", b: "Engine-calibrated; reliable for production thresholds" },
         { label: "Latency", a: "One LLM call per request", b: "Milliseconds on a local engine (no generation)" },
@@ -536,7 +536,7 @@ print(response.answers["at_risk"].noul)    # e.g. 0.91`,
     faqs: [
       {
         q: "Can I switch from the adapter to the server-backed SDK without changing my decision code?",
-        a: "Yes. Both packages expose the same TypeSafeClient class, system_one() method, and question builders. Change the import from openjev_adapters to OpenJev and supply a base_url instead of an adapter — no decision logic changes.",
+        a: "Yes. Both packages expose the same TypeSafeClient class, system_one() method, and question builders. Change the import from openjev_adapters to Umpirix and supply a base_url instead of an adapter — no decision logic changes.",
       },
       {
         q: "Is the adapter suitable for production traffic?",
@@ -572,7 +572,7 @@ print(response.answers["at_risk"].noul)    # e.g. 0.91`,
       "llm decision http",
     ],
     intro:
-      "Every OpenJev SDK is a thin layer over a single HTTP endpoint: POST /v1/systemone. You can call it from any language, tool, or environment that can send a JSON POST. This guide covers the full request and response shape, authentication, all three question types, and runnable examples in curl and Python requests.",
+      "Every Umpirix SDK is a thin layer over a single HTTP endpoint: POST /v1/systemone. You can call it from any language, tool, or environment that can send a JSON POST. This guide covers the full request and response shape, authentication, all three question types, and runnable examples in curl and Python requests.",
     takeaways: [
       "One endpoint — POST /v1/systemone — handles all three primitives in a single call.",
       "The request body is {model?, state, questions}; each question is {type, instructions, options?}.",
@@ -721,8 +721,8 @@ print(answers["mentions_shipping"]["noul"])   # e.g. 0.97`,
     ],
     faqs: [
       {
-        q: "Do I need an SDK to use OpenJev?",
-        a: "No. Every OpenJev SDK is a convenience wrapper over POST /v1/systemone. You can call it with curl, fetch, requests, or any HTTP client in any language. The SDKs add typed question builders, typed response classes, and error handling.",
+        q: "Do I need an SDK to use Umpirix?",
+        a: "No. Every Umpirix SDK is a convenience wrapper over POST /v1/systemone. You can call it with curl, fetch, requests, or any HTTP client in any language. The SDKs add typed question builders, typed response classes, and error handling.",
       },
       {
         q: "What content-type should I send?",
@@ -753,7 +753,7 @@ print(answers["mentions_shipping"]["noul"])   # e.g. 0.97`,
     kind: "cli",
     category: "CLI",
     description:
-      "Use the OpenJev CLI to start a local engine, download laya models, run one-shot decisions from the terminal, and script decision pipelines without writing application code.",
+      "Use the Umpirix CLI to start a local engine, download laya models, run one-shot decisions from the terminal, and script decision pipelines without writing application code.",
     keywords: [
       "openjev cli",
       "laya download cli",
@@ -762,7 +762,7 @@ print(answers["mentions_shipping"]["noul"])   # e.g. 0.97`,
       "openjev terminal",
     ],
     intro:
-      "The OpenJev CLI is a single Node.js script — scripts/cli.mjs — that ships with every engine release. It has four main commands: serve (start a local engine), laya-download (fetch a laya model), decide (run a one-shot typed decision from the terminal), and inspect (pretty-print a saved decision file). No SDK installation required for the CLI itself.",
+      "The Umpirix CLI is a single Node.js script — scripts/cli.mjs — that ships with every engine release. It has four main commands: serve (start a local engine), laya-download (fetch a laya model), decide (run a one-shot typed decision from the terminal), and inspect (pretty-print a saved decision file). No SDK installation required for the CLI itself.",
     takeaways: [
       "cli.mjs serve starts the engine on localhost:3000 (or any port you choose) in seconds.",
       "cli.mjs laya-download fetches the laya-onnx or laya-mlx model bundle for your platform.",
@@ -772,7 +772,7 @@ print(answers["mentions_shipping"]["noul"])   # e.g. 0.97`,
     sections: [
       {
         heading: "Installing and running the CLI",
-        body: "The CLI ships with the OpenJev npm package. Install it globally or run it with npx. You do not need the CLI installed to use the SDK; the CLI is a convenience tool for local development and scripting.",
+        body: "The CLI ships with the Umpirix npm package. Install it globally or run it with npx. You do not need the CLI installed to use the SDK; the CLI is a convenience tool for local development and scripting.",
         code: {
           lang: "bash",
           code: `# Install the engine package globally:
@@ -790,7 +790,7 @@ node $(npm root -g)/openjev/scripts/cli.mjs --help`,
       },
       {
         heading: "serve — start a local engine",
-        body: "cli.mjs serve starts the OpenJev HTTP engine on the specified port. The engine loads the backend you select at startup (laya-onnx is the default on Linux; laya-mlx is used automatically on Apple silicon). Once running, point any SDK at http://localhost:<port>.",
+        body: "cli.mjs serve starts the Umpirix HTTP engine on the specified port. The engine loads the backend you select at startup (laya-onnx is the default on Linux; laya-mlx is used automatically on Apple silicon). Once running, point any SDK at http://localhost:<port>.",
         code: {
           lang: "bash",
           code: `# Start on default port 3000 with laya-onnx:
@@ -869,7 +869,7 @@ done`,
     faqs: [
       {
         q: "Does the CLI install the engine, or is it just a thin wrapper?",
-        a: "The CLI ships inside the OpenJev npm package, which also includes the engine binary. Installing the package globally gives you both the CLI and the engine. The model bundle (laya) is downloaded separately with laya-download.",
+        a: "The CLI ships inside the Umpirix npm package, which also includes the engine binary. Installing the package globally gives you both the CLI and the engine. The model bundle (laya) is downloaded separately with laya-download.",
       },
       {
         q: "What is the difference between laya-onnx and laya-mlx?",

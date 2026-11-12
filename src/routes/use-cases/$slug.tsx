@@ -80,7 +80,7 @@ function UseCasePage() {
 
         <section className="space-y-3">
           <h2 className="text-lg font-medium tracking-tight">
-            How OpenJev solves it
+            How Umpirix solves it
           </h2>
           <p className="text-sm leading-relaxed text-muted">{uc.solution}</p>
           <div className="grid gap-3 md:grid-cols-2">
