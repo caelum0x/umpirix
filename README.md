@@ -602,3 +602,8 @@ Contributions are welcome: bug reports, datasets for the leaderboard, engine
 improvements, SDKs for more languages. Start with [CONTRIBUTING.md](./CONTRIBUTING.md);
 this project follows the [Code of Conduct](./CODE_OF_CONDUCT.md). Please report security
 issues privately as described in [SECURITY.md](./SECURITY.md), not in public issues.
+## More from this account
+
+- [Scribase](https://scribase.com) — hosted Postgres, one backend instead of stitching together Supabase + Neon + Clerk + Resend
+- [Toolgate](https://toolgate.scribase.com) — one key for agent tools, pay only for what you call
+- All repos: [git.ereboslab.com/caelum0x](https://git.ereboslab.com/caelum0x)
