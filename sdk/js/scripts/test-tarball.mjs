@@ -23,9 +23,7 @@ try {
   );
   for (const type of ["commonjs", "module"]) {
     const load =
-      type === "module"
-        ? 'import * as sdk from "@umpirix/sdk";'
-        : 'const sdk = require("@umpirix/sdk");';
+      type === "module" ? 'import * as sdk from "umpirix";' : 'const sdk = require("umpirix");';
     execFileSync(
       process.execPath,
       [

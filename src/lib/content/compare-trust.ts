@@ -14,7 +14,7 @@ import { CALIBRATIONS_LINK, LEADERBOARD_LINK, SELF_HOST_LINK, SHADOW_LINK } from
 
 const otsSnippet = (
   modelLine: string,
-): string => `import { UmpirixClient, choice } from "@umpirix/sdk";
+): string => `import { UmpirixClient, choice } from "umpirix";
 
 const client = new UmpirixClient({ baseURL: process.env.OPENJEV_BASE_URL });
 

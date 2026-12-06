@@ -1,5 +1,5 @@
 {
-  "name": "@umpirix/lite",
+  "name": "umpirix-lite",
   "version": "0.2.1",
   "type": "module",
   "description": "Umpirix — an open-source project by Scribase (scribase.com). Zero-dependency Umpirix (formerly OpenJev; System One / otsone) client SDK: typed judgments as programming primitives (Choice / Score / Noul) plus the decide doctrine, over POST /v1/systemone. Points at any self-hosted Umpirix instance (default: http://localhost:8080).",

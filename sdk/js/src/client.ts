@@ -177,7 +177,8 @@ const bufferResponse = async (response: Response, signal: AbortSignal): Promise<
   const branch = response.clone().body;
   if (!branch) return;
   const reader = branch.getReader();
-  let onAbort = (): void => {};
+  // Assigned synchronously by the `Promise` executor below, before anything can read it.
+  let onAbort!: () => void;
   // Stop waiting on abort without relying on the body source to acknowledge cancellation.
   const aborted = new Promise<never>((_, reject) => {
     onAbort = (): void => {

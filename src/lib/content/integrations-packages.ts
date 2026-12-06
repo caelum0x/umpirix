@@ -10,7 +10,7 @@ const UPDATED = "2026-09-24";
 export const PACKAGE_INTEGRATIONS: readonly Integration[] = [
   {
     slug: "ai-sdk-provider",
-    title: "@openjev/ai-sdk: an Umpirix provider for the Vercel AI SDK",
+    title: "umpirix-ai-sdk: an Umpirix provider for the Vercel AI SDK",
     navLabel: "AI SDK provider",
     kind: "js-ts",
     category: "Vercel AI SDK",
@@ -24,7 +24,7 @@ export const PACKAGE_INTEGRATIONS: readonly Integration[] = [
       "openjev ai sdk provider",
     ],
     intro:
-      '@openjev/ai-sdk connects Umpirix to the Vercel AI SDK in three ways. openjev("auto") is an evaluation model for experimental_evaluate. choiceTool, scoreTool, noulTool and decisionTool are tools an agent can call. evaluator grades a generated reply against typed questions. Every answer comes back with its confidence and distribution, and with whether it abstained or was escalated to an LLM.',
+      'umpirix-ai-sdk connects Umpirix to the Vercel AI SDK in three ways. openjev("auto") is an evaluation model for experimental_evaluate. choiceTool, scoreTool, noulTool and decisionTool are tools an agent can call. evaluator grades a generated reply against typed questions. Every answer comes back with its confidence and distribution, and with whether it abstained or was escalated to an LLM.',
     takeaways: [
       'experimental_evaluate has the same shape as System One, so openjev("auto") is a drop-in evaluation model.',
       "Trust signals (confidence, abstained, ood, escalated, calibrated) are returned in providerMetadata.openjev.",
@@ -36,8 +36,7 @@ export const PACKAGE_INTEGRATIONS: readonly Integration[] = [
         heading: "Install",
         code: {
           lang: "bash",
-          code: `# Not on npm yet: install from a clone of the repo
-npm install ./openjev/sdk/js ./openjev/sdk/ai-sdk ai
+          code: `npm install umpirix umpirix-ai-sdk ai
 export OPENJEV_BASE_URL=http://localhost:8080
 export OPENJEV_API_KEY=<key from your server's /keys page>`,
         },
@@ -48,7 +47,7 @@ export OPENJEV_API_KEY=<key from your server's /keys page>`,
         code: {
           lang: "ts",
           code: `import { experimental_evaluate as evaluate } from "ai";
-import { openjev } from "@openjev/ai-sdk";
+import { openjev } from "umpirix-ai-sdk";
 
 const { answers, providerMetadata } = await evaluate({
   model: openjev("auto"),
@@ -69,7 +68,7 @@ const trust = providerMetadata?.openjev.answers.intent; // confidence, abstained
         code: {
           lang: "ts",
           code: `import { generateText } from "ai";
-import { openjev } from "@openjev/ai-sdk";
+import { openjev } from "umpirix-ai-sdk";
 
 const route = openjev.choiceTool({
   description: "Decide which team handles a support message.",
@@ -85,7 +84,7 @@ const { toolResults } = await generateText({ model, prompt, tools: { route } });
         heading: "Evaluators for generated output",
         code: {
           lang: "ts",
-          code: `import { openjev, noul } from "@openjev/ai-sdk";
+          code: `import { openjev, noul } from "umpirix-ai-sdk";
 
 const check = openjev.evaluator({
   questions: { grounded: noul("Is \`output\` fully supported by \`input\`?") },

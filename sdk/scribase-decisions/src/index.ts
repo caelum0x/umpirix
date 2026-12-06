@@ -1,8 +1,8 @@
 /**
  * @scribase/decisions
  *
- * Scribase-named entry point for OpenJev's `@umpirix/sdk` client. Every
- * export below is a direct re-export of `@umpirix/sdk` (see NOTICE) — this
+ * Scribase-named entry point for OpenJev's `umpirix` client. Every
+ * export below is a direct re-export of `umpirix` (see NOTICE) — this
  * package adds no new wire behavior, only Scribase-branded names so the
  * client reads naturally next to other Scribase primitives (`scribase`,
  * `@scribase/mail`-style imports). The wire contract stays Jev-compatible:
@@ -40,7 +40,7 @@ export {
   type Models,
   type Shadow,
   VERSION as OPENJEV_SDK_VERSION,
-} from "@umpirix/sdk";
+} from "umpirix";
 
-/** This wrapper's own version, independent of the wrapped @umpirix/sdk version. */
+/** This wrapper's own version, independent of the wrapped umpirix version. */
 export const VERSION = "0.1.0";

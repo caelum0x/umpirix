@@ -1,5 +1,5 @@
 /**
- * @umpirix/lite — a reusable OpenJev (System One / otsone) intelligence layer.
+ * umpirix-lite — a reusable OpenJev (System One / otsone) intelligence layer.
  *
  * Judgments as programming primitives: code owns the workflow; otsone supplies
  * programmable common sense where ordinary code needs semantic understanding.
@@ -7,11 +7,11 @@
  * Wire-compatible with the System One v1 API (POST /v1/systemone); derived from
  * the upstream typesafe-ai / Convai System One v1 wire contract (see LICENSE).
  *
- *   import { OpenJevClient, choice, noul, score, decideNoul } from '@umpirix/lite';
+ *   import { OpenJevClient, choice, noul, score, decideNoul } from 'umpirix-lite';
  *   // Back-compat alias also available: TypeSafeClient
  *
  * Surface-specific decision modules live under `./modules` and are exported via
- * the package subpaths `@umpirix/lite/flowblast`, `/aegis`, `/meta-ads`,
+ * the package subpaths `umpirix-lite/flowblast`, `/aegis`, `/meta-ads`,
  * `/support-triage`, `/content-moderation`, and `/rag-answer-grader`.
  */
 

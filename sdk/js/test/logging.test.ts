@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type Logger, TypeSafeClient, VERSION } from "../src";
-import { consoleLogger, redactHeaders } from "../src/logging";
+import { consoleLogger, redactHeaders, withLevel } from "../src/logging";
 import { json, mockFetch } from "./helpers";
 
 /** Create a logger that records calls for assertions. */
@@ -53,6 +53,32 @@ describe("default console logger", () => {
     const spy = vi.spyOn(console, "warn").mockImplementation(() => {});
     consoleLogger.warn("careful", { a: 1 });
     expect(spy).toHaveBeenCalledWith("[openjev-sdk] careful", { a: 1 });
+  });
+
+  it("routes error() to console.error", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    consoleLogger.error("broke", { a: 1 });
+    expect(spy).toHaveBeenCalledWith("[openjev-sdk] broke", { a: 1 });
+  });
+});
+
+describe("withLevel", () => {
+  const recording = (): Logger & { calls: string[] } => {
+    const calls: string[] = [];
+    const at = (level: string) => (message: string) => void calls.push(`${level}:${message}`);
+    return { calls, debug: at("debug"), info: at("info"), warn: at("warn"), error: at("error") };
+  };
+
+  it("passes error() through at every level that enables it", () => {
+    const sink = recording();
+    withLevel(sink, "error").error("boom");
+    expect(sink.calls).toEqual(["error:boom"]);
+  });
+
+  it("drops error() once the level is off", () => {
+    const sink = recording();
+    withLevel(sink, "off").error("boom");
+    expect(sink.calls).toEqual([]);
   });
 });
 

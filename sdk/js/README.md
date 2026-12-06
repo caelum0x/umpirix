@@ -15,7 +15,7 @@ backends is a matter of configuration only. See [NOTICE](NOTICE) for attribution
 
 Install the SDK (Node.js 20 or newer):
 
-> Not published to npm yet (neither `@umpirix/sdk` nor the older `@openjev/sdk` resolve).
+> Not published to npm yet (neither `umpirix` nor the older `@openjev/sdk` resolve).
 > Until it is, install from a clone of this repository:
 
 ```sh
@@ -25,7 +25,7 @@ cd umpirix/sdk/js && npm install && npm run build
 npm install /path/to/umpirix/sdk/js
 ```
 
-Once published, this becomes `npm install @umpirix/sdk`.
+Once published, this becomes `npm install umpirix`.
 
 Create the client. No API key is needed for a self-hosted server: the default base URL is
 `http://localhost:8080` and no `Authorization` header is sent unless a key is configured. The

@@ -1,5 +1,5 @@
 {
-  "name": "@umpirix/sdk",
+  "name": "umpirix",
   "version": "0.6.1",
   "description": "Umpirix — an open-source project by Scribase (scribase.com). TypeScript SDK for the Umpirix ecosystem (formerly OpenJev), wire-compatible with the TypeSafe API and self-hosted Umpirix deployments",
   "keywords": [

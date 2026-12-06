@@ -14,7 +14,7 @@
  * warning. An abstaining Choice still has to name a real option for the AI SDK,
  * so the answer is the best real option and `abstained: true` sits in metadata.
  */
-import type { Questions, SystemOneRequest, SystemOneResult } from "@umpirix/sdk";
+import type { Questions, SystemOneRequest, SystemOneResult } from "umpirix";
 import type { Experimental_EvaluationModel } from "ai";
 import { type AnyAnswer, NONE_LABEL, toNumberRecord } from "./summary.js";
 

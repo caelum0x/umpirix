@@ -99,6 +99,21 @@ describe("APIPromise", () => {
     expect(onFinally).toHaveBeenCalledTimes(2);
   });
 
+  it("finally() called directly on the APIPromise itself runs after resolution and rejection", async () => {
+    const onFinally = vi.fn();
+    const models = await clientWith(() => json({ models: MODELS }))
+      .models.list()
+      .finally(onFinally);
+    expect(models).toEqual(MODELS);
+    expect(onFinally).toHaveBeenCalledOnce();
+
+    const rejected = clientWith(() => json({}, { status: 500 }))
+      .models.list()
+      .finally(onFinally);
+    await expect(rejected).rejects.toBeInstanceOf(APIError);
+    expect(onFinally).toHaveBeenCalledTimes(2);
+  });
+
   it("does not issue the request until constructed, but does not require awaiting to send", async () => {
     const respond = vi.fn(() => json({ models: MODELS }));
     clientWith(respond).models.list();

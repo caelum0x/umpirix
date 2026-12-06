@@ -1,4 +1,4 @@
-@umpirix/ai-sdk
+umpirix-ai-sdk
 Copyright 2026 Umpirix contributors
 
 This product includes software developed by the Umpirix contributors.
@@ -16,5 +16,5 @@ specific language governing permissions and limitations under the License.
 
 ------------------------------------------------------------------------------
 This package is original Umpirix code (Vercel AI SDK tools and evaluators over
-@umpirix/sdk); unlike sdk/js, sdk/python, adapters/python and skills/, it is
+umpirix); unlike sdk/js, sdk/python, adapters/python and skills/, it is
 not derived from a TypeSafe AI SDK, so it carries no third-party notice.

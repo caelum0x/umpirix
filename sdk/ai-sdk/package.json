@@ -1,5 +1,5 @@
 {
-  "name": "@umpirix/ai-sdk",
+  "name": "umpirix-ai-sdk",
   "version": "0.1.0",
   "description": "Umpirix — an open-source project by Scribase (scribase.com). Vercel AI SDK tools and evaluators for Umpirix (formerly OpenJev) typed decisions: Choice, Score, Noul, the auto cascade and abstain",
   "license": "Apache-2.0",
@@ -32,11 +32,11 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
-    "@umpirix/sdk": ">=0.6.0",
+    "umpirix": ">=0.6.0",
     "ai": ">=5.0.0"
   },
   "devDependencies": {
-    "@umpirix/sdk": "file:../js",
+    "umpirix": "file:../js",
     "@types/node": "^24.0.0",
     "ai": "^7.0.113",
     "typescript": "^5.9.0",
