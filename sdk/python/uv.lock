@@ -578,68 +578,6 @@ wheels = [
 ]
 
 [[package]]
-name = "openjev-client"
-version = "0.7.2"
-source = { editable = "." }
-dependencies = [
-    { name = "httpx2" },
-    { name = "pydantic" },
-    { name = "pydantic-core" },
-    { name = "tenacity" },
-    { name = "typing-extensions" },
-]
-
-[package.dev-dependencies]
-codegen = [
-    { name = "datamodel-code-generator" },
-]
-dev = [
-    { name = "gitpython" },
-    { name = "pyrefly" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "ruff" },
-    { name = "sybil", version = "9.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "sybil", version = "10.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "syrupy" },
-    { name = "tach" },
-]
-docs = [
-    { name = "griffe-pydantic" },
-    { name = "mkdocstrings", extra = ["python"] },
-    { name = "ruff" },
-    { name = "zensical" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "httpx2", specifier = ">=2.0.0" },
-    { name = "pydantic", specifier = ">=2.12.0" },
-    { name = "pydantic-core", specifier = ">=2.41.1" },
-    { name = "tenacity", specifier = ">=9.0.0" },
-    { name = "typing-extensions", specifier = ">=4.13.0" },
-]
-
-[package.metadata.requires-dev]
-codegen = [{ name = "datamodel-code-generator", specifier = ">=0.79.0" }]
-dev = [
-    { name = "gitpython", specifier = ">=3.1.62" },
-    { name = "pyrefly", specifier = ">=1.2.0" },
-    { name = "pytest", specifier = ">=9.1.1" },
-    { name = "pytest-asyncio", specifier = ">=1.4.0" },
-    { name = "ruff", specifier = ">=0.16.6" },
-    { name = "sybil", specifier = ">=9.3.0" },
-    { name = "syrupy", specifier = ">=6.0.0" },
-    { name = "tach", specifier = ">=0.35.0" },
-]
-docs = [
-    { name = "griffe-pydantic", specifier = ">=1.3.1" },
-    { name = "mkdocstrings", extras = ["python"], specifier = ">=1.0.6" },
-    { name = "ruff", specifier = ">=0.16.6" },
-    { name = "zensical", specifier = ">=0.0.60" },
-]
-
-[[package]]
 name = "packaging"
 version = "26.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1280,6 +1218,68 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a3/26/b09b8010994eccc3c09092e6b34058f36a460eea2d4c3e8b910c695975a0/typing_inspection-0.4.4.tar.gz", hash = "sha256:547274fa6b0a561ccf549cc9524b999a578e737d015d8709d021f9d0d13bea47", size = 76928, upload-time = "2026-08-12T12:37:25.997Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/67/81/4add07e5172b7ac40d8ed5ff580409a7801a4fe26d529bdd915401dabfbe/typing_inspection-0.4.4-py3-none-any.whl", hash = "sha256:65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147", size = 14750, upload-time = "2026-08-12T12:37:24.648Z" },
+]
+
+[[package]]
+name = "umpirix-client"
+version = "0.7.2"
+source = { editable = "." }
+dependencies = [
+    { name = "httpx2" },
+    { name = "pydantic" },
+    { name = "pydantic-core" },
+    { name = "tenacity" },
+    { name = "typing-extensions" },
+]
+
+[package.dev-dependencies]
+codegen = [
+    { name = "datamodel-code-generator" },
+]
+dev = [
+    { name = "gitpython" },
+    { name = "pyrefly" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "ruff" },
+    { name = "sybil", version = "9.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "sybil", version = "10.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "syrupy" },
+    { name = "tach" },
+]
+docs = [
+    { name = "griffe-pydantic" },
+    { name = "mkdocstrings", extra = ["python"] },
+    { name = "ruff" },
+    { name = "zensical" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx2", specifier = ">=2.0.0" },
+    { name = "pydantic", specifier = ">=2.12.0" },
+    { name = "pydantic-core", specifier = ">=2.41.1" },
+    { name = "tenacity", specifier = ">=9.0.0" },
+    { name = "typing-extensions", specifier = ">=4.13.0" },
+]
+
+[package.metadata.requires-dev]
+codegen = [{ name = "datamodel-code-generator", specifier = ">=0.79.0" }]
+dev = [
+    { name = "gitpython", specifier = ">=3.1.62" },
+    { name = "pyrefly", specifier = ">=1.2.0" },
+    { name = "pytest", specifier = ">=9.1.1" },
+    { name = "pytest-asyncio", specifier = ">=1.4.0" },
+    { name = "ruff", specifier = ">=0.16.6" },
+    { name = "sybil", specifier = ">=9.3.0" },
+    { name = "syrupy", specifier = ">=6.0.0" },
+    { name = "tach", specifier = ">=0.35.0" },
+]
+docs = [
+    { name = "griffe-pydantic", specifier = ">=1.3.1" },
+    { name = "mkdocstrings", extras = ["python"], specifier = ">=1.0.6" },
+    { name = "ruff", specifier = ">=0.16.6" },
+    { name = "zensical", specifier = ">=0.0.60" },
 ]
 
 [[package]]
