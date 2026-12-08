@@ -1,3 +1,6 @@
+//! Optional native kernel (engine/cpp), built and linked only with `--features native`.
+//! Never required: the default build does not compile this module at all, so a
+//! fresh checkout links nothing outside the Rust standard library + serde.
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
 

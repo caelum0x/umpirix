@@ -8,3 +8,11 @@ license = "Apache-2.0"
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+# Default build: pure Rust only, zero native/.so dependency -- the engine binary is
+# self-contained and needs no manual `cp libopenjev.so .` / DYLD_LIBRARY_PATH /
+# LD_LIBRARY_PATH step on a fresh box. `--features native` opts back into the faster
+# C++ kernel (engine/cpp) for local benchmarking; it is never required to run.
+[features]
+default = []
+native = []

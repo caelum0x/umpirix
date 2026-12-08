@@ -1,4 +1,3 @@
-use crate::native;
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::thread;
@@ -13,7 +12,7 @@ const MODELS: &str = r#"{"object":"list","data":[
 pub fn serve(addr: &str) -> std::io::Result<()> {
     let listener = TcpListener::bind(addr)?;
     listener.set_nonblocking(false)?;
-    eprintln!("openjev engine {} on http://{addr}", native::version());
+    eprintln!("openjev engine {} on http://{addr}", crate::version());
     for stream in listener.incoming() {
         match stream {
             Ok(s) => {
@@ -90,7 +89,7 @@ fn dispatch(stream: &mut TcpStream, start: &str, body: &[u8]) -> std::io::Result
     let path = path.split('?').next().unwrap_or(path);
 
     if method == "GET" && (path == "/health" || path == "/v1/health") {
-        let v = native::version();
+        let v = crate::version();
         let payload = format!("{{\"ok\":true,\"engine\":\"{v}\"}}");
         return write_res(stream, 200, "application/json", payload.as_bytes());
     }
@@ -99,7 +98,7 @@ fn dispatch(stream: &mut TcpStream, start: &str, body: &[u8]) -> std::io::Result
     }
     if method == "POST" && (path == "/v1/systemone" || path == "/api/v1/systemone") {
         let input = std::str::from_utf8(body).unwrap_or("");
-        match native::eval_json(input) {
+        match crate::ask_json(input) {
             Ok(out) => return write_res(stream, 200, "application/json", out.as_bytes()),
             Err(e) => {
                 let payload = format!(

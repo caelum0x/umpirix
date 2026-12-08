@@ -1,5 +1,6 @@
 mod engine;
 pub mod http;
+#[cfg(feature = "native")]
 pub mod native;
 
 use serde::{Deserialize, Serialize};
@@ -77,8 +78,21 @@ pub enum Answer {
     },
 }
 
+/// Evaluate a raw `/v1/systemone`-shaped JSON request and return the raw JSON response.
+/// Default build (no `native` feature): always the pure-Rust engine below -- no native
+/// `.so`, no `DYLD_LIBRARY_PATH`/`LD_LIBRARY_PATH`, no manual step, on any box. With
+/// `--features native`, tries the faster C++ kernel first and falls back to pure Rust
+/// if it errors, so the HTTP server (`http.rs`) is just as zero-manual-step either way.
 pub fn ask_json(raw: &str) -> Result<String, String> {
-    native::eval_json(raw)
+    #[cfg(feature = "native")]
+    {
+        if let Ok(out) = native::eval_json(raw) {
+            return Ok(out);
+        }
+    }
+    let req: Request = serde_json::from_str(raw).map_err(|e| format!("invalid request json: {e}"))?;
+    let res = ask(req);
+    serde_json::to_string(&res).map_err(|e| format!("could not serialize response: {e}"))
 }
 
 pub fn ask(req: Request) -> Response {
@@ -87,4 +101,17 @@ pub fn ask(req: Request) -> Response {
         .clone()
         .unwrap_or_else(|| "system-one".to_string());
     run_local(&req, &model)
+}
+
+/// Engine identity string. Native build reports the C++ kernel's own version; the
+/// default pure-Rust build reports its own, with no native call at all.
+pub fn version() -> String {
+    #[cfg(feature = "native")]
+    {
+        return native::version();
+    }
+    #[cfg(not(feature = "native"))]
+    {
+        format!("openjev-rust-pure/{}", env!("CARGO_PKG_VERSION"))
+    }
 }

@@ -19,16 +19,14 @@ fn main() {
         eprintln!("Usage:\n  echo '{{...request...}}' | openjev\n  openjev --serve 127.0.0.1:8091");
         std::process::exit(2);
     }
+    // ask_json already falls back to the pure-Rust engine internally (see lib.rs) --
+    // zero manual native-lib step either way, so a plain error here is a real one
+    // (invalid request JSON), not a missing-native-lib problem.
     match openjev::ask_json(&buf) {
-        Ok(out) => {
-            println!("{out}");
-        }
+        Ok(out) => println!("{out}"),
         Err(e) => {
-            eprintln!("native eval failed ({e}), rust fallback");
-            let req: openjev::Request = serde_json::from_str(&buf).expect("invalid JSON request");
-            let out = openjev::ask(req);
-            serde_json::to_writer_pretty(io::stdout(), &out).unwrap();
-            println!();
+            eprintln!("error: {e}");
+            std::process::exit(1);
         }
     }
 }
