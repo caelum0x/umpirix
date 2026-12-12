@@ -217,7 +217,7 @@ def main() -> None:
         print(
             "\n[abort] no local sidecars are reachable and/or hosted was skipped -- nothing real to benchmark.\n"
             "Start a sidecar first, e.g.:\n"
-            "  pip install -e oss-sources/mizorewww__laya-mlx && LAYA_PORT=8000 laya-serve\n"
+            "  pip install -e ai-knowledges/vendor/mizorewww__laya-mlx && LAYA_PORT=8000 laya-serve\n"
             "  pip install 'otsone[train]' && OTSONE_BACKEND=onnx OTSONE_MODEL_PATH=./models/otsone-base OTSONE_PORT=8001 otsone-serve\n",
             file=sys.stderr,
         )

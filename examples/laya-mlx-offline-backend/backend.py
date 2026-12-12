@@ -10,14 +10,14 @@ one flag and keep their decision logic unchanged.
     hosted    -> POST https://api.typesafe.ai/v1/systemone (or any
                  OpenJev-compatible host via OPENJEV_BASE_URL), needs
                  ``typesafe_api_key`` / ``OPENJEV_API_KEY``, network required.
-    laya-mlx  -> oss-sources/mizorewww__laya-mlx (Apache-2.0), running
+    laya-mlx  -> ai-knowledges/vendor/mizorewww__laya-mlx (Apache-2.0), running
                  natively via Apple's MLX framework. Apple silicon only, no
                  network after the first checkpoint download, no API key.
 
 Reuse: this file does not reimplement typed-decision inference. The hosted
 path is a plain HTTP call to the real OpenJev/TypeSafe wire contract; the
 laya-mlx path is a thin adapter around the installed ``laya_mlx`` package
-(``pip install -e oss-sources/mizorewww__laya-mlx``), projecting its native
+(``pip install -e ai-knowledges/vendor/mizorewww__laya-mlx``), projecting its native
 ``predict`` response onto the same ``answers`` shape the hosted API returns,
 so the two are comparable question-for-question.
 """
@@ -104,7 +104,7 @@ class LayaMlxBackend:
     """Local, offline backend: native MLX inference via laya-mlx.
 
     Requires Apple silicon + macOS, and the ``laya_mlx`` package installed
-    from ``oss-sources/mizorewww__laya-mlx`` (Apache-2.0, Convai Innovations'
+    from ``ai-knowledges/vendor/mizorewww__laya-mlx`` (Apache-2.0, Convai Innovations'
     Laya weights). No network call after the checkpoint is cached locally.
     """
 
@@ -116,7 +116,7 @@ class LayaMlxBackend:
         except ImportError as e:  # pragma: no cover - environment-dependent
             raise RuntimeError(
                 "laya_mlx is not installed. Run "
-                "`pip install -e oss-sources/mizorewww__laya-mlx` on Apple "
+                "`pip install -e ai-knowledges/vendor/mizorewww__laya-mlx` on Apple "
                 "silicon first."
             ) from e
         import platform

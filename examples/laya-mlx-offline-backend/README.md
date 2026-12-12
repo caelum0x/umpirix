@@ -1,7 +1,7 @@
 # laya-mlx: a flag-selectable offline local backend
 
 Adds `mizorewww/laya-mlx` (Apache-2.0, native Apple-MLX typed decisions,
-`oss-sources/mizorewww__laya-mlx`) as a second, **selectable** way to answer
+`ai-knowledges/vendor/mizorewww__laya-mlx`) as a second, **selectable** way to answer
 OpenJev's Choice/Score/Noul questions, next to the real hosted System One
 API -- never replacing it.
 
@@ -18,7 +18,7 @@ BENCHMARK-2026-12-05.md   the actual, measured run (see it for real numbers and 
 - laya-mlx backend: **Apple silicon only** (macOS, arm64). Install it from the local clone:
 
   ```bash
-  pip install -e oss-sources/mizorewww__laya-mlx
+  pip install -e ai-knowledges/vendor/mizorewww__laya-mlx
   ```
 
   The first call downloads the `aac6fef/laya-mlx` checkpoint (421M params,
@@ -61,4 +61,4 @@ not a rewrite.
 `laya-mlx` is by [mizorewww](https://github.com/mizorewww/laya-mlx)
 (Apache-2.0), itself a port of [NandhaKishorM/laya](https://github.com/NandhaKishorM/laya)
 (Convai Innovations). Kept under its own licence; see
-`oss-sources/mizorewww__laya-mlx/LICENSE` and `NOTICE`.
+`ai-knowledges/vendor/mizorewww__laya-mlx/LICENSE` and `NOTICE`.

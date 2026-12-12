@@ -8,7 +8,7 @@ calls, never ``Agent.predict_batch``/``cache_prompts``. That measured 20
 cold/serial forward passes, not laya-mlx's real batched throughput.
 
 This module instead talks HTTP to the local ``laya-serve`` / ``otsone-serve``
-sidecar (``oss-sources/mizorewww__laya-mlx/laya_mlx/serve.py``, vendored
+sidecar (``ai-knowledges/vendor/mizorewww__laya-mlx/laya_mlx/serve.py``, vendored
 again under ``openjev-public/otsone``) over its own
 ``POST /v1/systemone/batch`` route, which collates every request's state
 into ONE tensor and calls ``Router.predict_batch`` internally (confirmed by
@@ -20,7 +20,7 @@ TypeScript backends module and this benchmark script agree on what "batched"
 means for these two local engines.
 
 Requires a running sidecar, started separately from this process, e.g.:
-    pip install -e oss-sources/mizorewww__laya-mlx
+    pip install -e ai-knowledges/vendor/mizorewww__laya-mlx
     LAYA_HOST=127.0.0.1 LAYA_PORT=8000 laya-serve
 or, for otsone's CPU/ONNX path:
     pip install 'otsone[train]'
