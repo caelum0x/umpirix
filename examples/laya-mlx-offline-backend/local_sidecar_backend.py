@@ -90,33 +90,64 @@ class LocalSidecarBackend:
         return BackendResult(self.name, True, latency_ms, (body or {}).get("answers"))
 
     def call_batch(self, requests: list[dict[str, Any]]) -> list[BackendResult]:
-        """One HTTP round trip for the whole list -- the actual fix.
+        """One HTTP round trip per distinct question set -- the actual fix.
 
-        ``requests`` is a list of ``{"state": ..., "questions": ...}``
-        dicts. Returns one ``BackendResult`` per request, in order,
-        all sharing the SAME measured wall-clock latency for the whole
-        batch call divided evenly -- reported per-request as
-        ``total_ms / len(requests)`` so it is comparable to the original
-        benchmark's per-prompt column, with the true batched total also
-        kept on each result's nothing-hidden total via the caller.
+        Found by actually starting this sidecar and reading ``laya_mlx/serve.py``'s
+        own ``/v1/systemone/batch`` handler (2026-12-12, this was never run live
+        before): the real wire contract is ``{"model", "states": [...], "questions":
+        <ONE shared dict>}`` -- a ``states x questions`` tensor, not a list of
+        independent ``{state, questions}`` pairs. The previous version of this
+        method sent ``{"requests": [...]}``, which the live server rejects with
+        400 "request body must be an object with 'states' and 'questions' fields"
+        on every single call -- so every prior "0/20 succeeded" row for this
+        backend was this bug, not a real inference failure.
+
+        ``requests`` is a list of ``{"state": ..., "questions": ...}`` dicts, one
+        per original prompt, each carrying its own ``questions``. Since the real
+        route takes only one shared ``questions`` dict per call, requests are
+        grouped by their (deep-equal) ``questions`` payload and each group is sent
+        as ONE real ``/v1/systemone/batch`` call with ``states`` set to that
+        group's states -- still genuinely batched (one HTTP round trip per
+        distinct question set, not per prompt), and results are placed back at
+        each request's original index so the returned list is in the same order
+        ``requests`` was given in.
         """
-        t0 = time.perf_counter()
-        body, err = self._post(
-            "/v1/systemone/batch",
-            {"model": self.model, "requests": [{"state": r["state"], "questions": r["questions"]} for r in requests]},
-        )
-        total_ms = (time.perf_counter() - t0) * 1000.0
-        if err is not None:
-            return [BackendResult(self.name, False, total_ms, None, err) for _ in requests]
-        results = (body or {}).get("results")
-        if not isinstance(results, list) or len(results) != len(requests):
-            return [BackendResult(self.name, False, total_ms, None, "malformed /v1/systemone/batch response") for _ in requests]
-        per_request_ms = total_ms / max(1, len(requests))
-        return [
-            BackendResult(self.name, True, per_request_ms, (r or {}).get("answers")) if r is not None
-            else BackendResult(self.name, False, per_request_ms, None, "null result slot")
-            for r in results
-        ]
+        groups: dict[str, dict[str, Any]] = {}
+        for i, r in enumerate(requests):
+            key = json.dumps(r["questions"], sort_keys=True)
+            group = groups.setdefault(key, {"questions": r["questions"], "indices": [], "states": []})
+            group["indices"].append(i)
+            group["states"].append(r["state"])
+
+        out: list[BackendResult | None] = [None] * len(requests)
+        total_ms = 0.0
+        for group in groups.values():
+            t0 = time.perf_counter()
+            body, err = self._post(
+                "/v1/systemone/batch",
+                {"model": self.model, "states": group["states"], "questions": group["questions"]},
+            )
+            group_ms = (time.perf_counter() - t0) * 1000.0
+            total_ms += group_ms
+            indices = group["indices"]
+            if err is not None:
+                for idx in indices:
+                    out[idx] = BackendResult(self.name, False, group_ms, None, err)
+                continue
+            results = (body or {}).get("results")
+            if not isinstance(results, list) or len(results) != len(indices):
+                for idx in indices:
+                    out[idx] = BackendResult(self.name, False, group_ms, None, "malformed /v1/systemone/batch response")
+                continue
+            per_request_ms = group_ms / max(1, len(indices))
+            for idx, r in zip(indices, results):
+                out[idx] = (
+                    BackendResult(self.name, True, per_request_ms, (r or {}).get("answers"))
+                    if r is not None
+                    else BackendResult(self.name, False, per_request_ms, None, "null result slot")
+                )
+        assert all(x is not None for x in out)
+        return out  # type: ignore[return-value]
 
 
 LOCAL_LAYA_DEFAULTS = {"base_url": "http://127.0.0.1:8000", "model": "laya"}
