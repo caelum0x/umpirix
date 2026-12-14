@@ -71,7 +71,7 @@ function PassBadge({ pass }: { pass: boolean }) {
   );
 }
 
-function AnswerCell({ id, answer }: { id: string; answer: Answer | undefined }) {
+function AnswerCell({ answer }: { answer: Answer | undefined }) {
   if (!answer) {
     return <span className="font-mono text-xs text-subtle">—</span>;
   }
@@ -171,7 +171,7 @@ function GotCell({ expects, got }: { expects: GoldExpect[]; got: Record<string, 
       {keys.map((id) => (
         <div key={id} className="flex gap-1.5 font-mono text-xs">
           <span className="shrink-0 text-subtle">{id}</span>
-          <AnswerCell id={id} answer={got[id]} />
+          <AnswerCell answer={got[id]} />
         </div>
       ))}
     </div>

@@ -102,7 +102,7 @@ function LogsPage() {
 
   useEffect(() => {
     void load(applied);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [applied]);
 
   function apply() {
