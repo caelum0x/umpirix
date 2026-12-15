@@ -5,10 +5,13 @@ import {
   conditionalAlpha,
   conformalQuantile,
   conformalSet,
+  conformalSetForGroup,
   crcRiskBound,
   evaluateGate,
+  fitConformalByGroup,
   fitCrcThreshold,
   gateAccepts,
+  hasGroupQuantile,
 } from "./conformal.ts";
 import type { CalSample } from "./calibration-fit.ts";
 
@@ -168,4 +171,58 @@ test("crcRiskBound and conditionalAlpha arithmetic", () => {
   assert.equal(crcRiskBound(4, 0), 0.2);
   assert.ok(Math.abs(conditionalAlpha(0.05, 0.8) - 0.04) < 1e-12);
   assert.throws(() => conditionalAlpha(0.5, 2), RangeError);
+});
+
+test("Mondrian per-group calibration repairs a group the pooled quantile under-covers", () => {
+  const rand = rng(23);
+  // Two groups: "easy" where p(true) ~ U(0.6,1), "hard" where p(true) ~ U(0.2,0.6).
+  // A pooled quantile is dominated by the easy group's low scores, so the hard group
+  // misses nominal coverage; the per-group quantile restores it.
+  const alpha = 0.1;
+  const draw = (group: string) => {
+    const raw = [rand(), rand(), rand(), rand()];
+    const y = Math.floor(rand() * 4);
+    const lo = group === "easy" ? 0.6 : 0.2;
+    raw[y] = lo + (1 - lo) * rand();
+    const sum = raw.reduce((a, b) => a + b, 0);
+    return { probs: raw.map((v) => v / sum), y, group };
+  };
+  const cal = [
+    ...Array.from({ length: 200 }, () => draw("easy")),
+    ...Array.from({ length: 200 }, () => draw("hard")),
+  ];
+  const fit = fitConformalByGroup(cal, alpha);
+  assert.deepEqual(Object.keys(fit.byGroup).sort(), ["easy", "hard"]);
+  assert.equal(fit.nByGroup.easy, 200);
+  assert.equal(fit.nByGroup.hard, 200);
+  assert.ok(hasGroupQuantile(fit, "hard"));
+  assert.equal(hasGroupQuantile(fit, "unseen"), false);
+  let easyCov = 0, hardCov = 0, nE = 0, nH = 0;
+  for (let i = 0; i < 4000; i++) {
+    const e = draw("easy");
+    const sE = conformalSetForGroup(e.probs, "easy", fit);
+    nE += 1;
+    if (sE.set.includes(e.y)) easyCov += 1;
+    const h = draw("hard");
+    const sH = conformalSetForGroup(h.probs, "hard", fit);
+    nH += 1;
+    if (sH.set.includes(h.y)) hardCov += 1;
+  }
+  assert.ok(easyCov / nE >= 1 - alpha - 0.02, `easy group coverage ${easyCov / nE}`);
+  assert.ok(hardCov / nH >= 1 - alpha - 0.02, `hard group coverage ${hardCov / nH}`);
+  // What the pooled quantile alone would have done to the hard group (the §9 finding):
+  let hardPooled = 0;
+  for (let i = 0; i < 4000; i++) {
+    const h = draw("hard");
+    const s = conformalSet(h.probs, fit.pooled, alpha);
+    if (s.set.includes(h.y)) hardPooled += 1;
+  }
+  assert.ok(
+    hardPooled / 4000 < 1 - alpha - 0.02,
+    `expected the pooled quantile to under-cover the hard group, got ${hardPooled / 4000}`,
+  );
+  // An unseen group falls back to pooled, never to an empty or crashing path.
+  const u = draw("unseen");
+  const sU = conformalSetForGroup(u.probs, "unseen", fit);
+  assert.ok(sU.set.length >= 1);
 });

@@ -235,3 +235,67 @@ export function conditionalAlpha(targetError: number, targetAcceptance: number):
 function round6(x: number): number {
   return Math.round(x * 1e6) / 1e6;
 }
+
+// ─── Mondrian (per-group) conformal ────────────────────────────────────────────
+//
+// RESULT.md §9 (AIK-76) measured the failure mode on real kev predictions: the pooled
+// quantile under-covers the classes the model finds hard by more than 2 pp (kev-finetune
+// class 3: 0.911 vs nominal 0.95 at alpha=0.05), while a quantile computed per class
+// repairs every class to nominal - 1 pp. `fitConformalByGroup` is that repair: one
+// quantile per group (question type, class, language, any calibration cell the caller
+// will serve), with the pooled quantile as the fallback for an unseen group.
+
+export type GroupedProbRow = { probs: readonly number[]; y: number; group: string };
+
+export type GroupConformalFit = {
+  /** Per-group conformal quantile (label: 1 - p <= q). */
+  byGroup: Record<string, number>;
+  /** Quantile over all rows, used for groups absent from calibration. */
+  pooled: number | null;
+  /** Calibration rows per group. */
+  nByGroup: Record<string, number>;
+  alpha: number;
+};
+
+/**
+ * Fit a per-group (Mondrian) split-conformal quantile. Guarantee, conditional on the
+ * group: P(y in C(x) | group = g) >= 1 - alpha for a fresh exchangeable row of group g,
+ * provided the calibration group has enough rows (rank <= n_g; otherwise the group's
+ * quantile is 1 and its set covers every label). A group never seen in calibration
+ * falls back to `pooled`, whose guarantee is only marginal — `hasGroup` tells the caller.
+ */
+export function fitConformalByGroup(
+  rows: readonly GroupedProbRow[],
+  alpha: number,
+): GroupConformalFit {
+  checkAlpha(alpha);
+  const scores: Record<string, number[]> = {};
+  const all: number[] = [];
+  for (const r of rows) {
+    const s = 1 - (r.probs[r.y] ?? 0);
+    (scores[r.group] ??= []).push(s);
+    all.push(s);
+  }
+  const byGroup: Record<string, number> = {};
+  const nByGroup: Record<string, number> = {};
+  for (const [g, s] of Object.entries(scores)) {
+    byGroup[g] = conformalQuantile(s, alpha)!;
+    nByGroup[g] = s.length;
+  }
+  return { byGroup, pooled: conformalQuantile(all, alpha), nByGroup, alpha };
+}
+
+/** True when `fit` has a per-group quantile for `group` (not just the pooled fallback). */
+export function hasGroupQuantile(fit: GroupConformalFit, group: string): boolean {
+  return Object.prototype.hasOwnProperty.call(fit.byGroup, group);
+}
+
+/** Prediction set for one row's group: Mondrian quantile when known, else pooled. */
+export function conformalSetForGroup(
+  probs: readonly number[],
+  group: string,
+  fit: GroupConformalFit,
+): ConformalSet {
+  const q = hasGroupQuantile(fit, group) ? fit.byGroup[group]! : fit.pooled;
+  return conformalSet(probs, q, fit.alpha);
+}
