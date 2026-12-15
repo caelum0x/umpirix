@@ -15,6 +15,7 @@ import {
   type CalSample,
   type ThresholdPoint,
 } from "./calibration-fit";
+import { fitCrcThreshold } from "./conformal";
 import { getEvalRun } from "./evals.server";
 import { gradeAnswer, LabelError, normalizeLabel, type LabelValue } from "./labels";
 import { resolveModel, DEFAULT_MODEL } from "./models";
@@ -102,6 +103,20 @@ export type QuestionMetrics = {
   /** Lowest threshold reaching the target precision, or null. */
   recommended: ThresholdPoint | null;
   target_precision: number;
+  /**
+   * Conformal risk-control gate (AIK-76) at alpha = 1 - target_precision, fitted
+   * on the same calibrated slice as `curve`. It promises P(accepted and wrong)
+   * <= alpha on a fresh exchangeable request; `lambda: null` + accept_nothing
+   * means the slice is too small or too noisy to certify any threshold.
+   */
+  crc?: {
+    alpha: number;
+    lambda: number | null;
+    accept_nothing: boolean;
+    bound: number | null;
+    n: number;
+    acceptance: number;
+  } | null;
 };
 
 export type CalibrationSummary = {
@@ -384,9 +399,24 @@ function metricsFor(
   // inference). Drawn on held-out when it is large enough to be stable.
   const curveOnHeldout = split.evaluation === "held_out" && split.heldout.length >= MIN_HELDOUT_FOR_CURVE;
   const curveSamples = curveOnHeldout ? split.heldout : samples;
-  const curve = thresholdCurve(
-    curveSamples.map((s) => ({ ...s, confidence: applyCalibrationMap(map, s.confidence) })),
-  );
+  const calibrated = curveSamples.map((s) => ({
+    ...s,
+    confidence: applyCalibrationMap(map, s.confidence),
+  }));
+  const curve = thresholdCurve(calibrated);
+  // Conformal risk control at the risk level the precision target implies.
+  const alpha = Math.min(0.999, Math.max(0.001, 1 - targetPrecision));
+  const crcFit = fitCrcThreshold(calibrated, alpha);
+  const crc = crcFit
+    ? {
+        alpha,
+        lambda: Number.isFinite(crcFit.lambda) ? crcFit.lambda : null,
+        accept_nothing: !Number.isFinite(crcFit.lambda),
+        bound: crcFit.bound,
+        n: crcFit.n,
+        acceptance: crcFit.acceptance,
+      }
+    : null;
   const pick = (r: typeof before) => ({
     accuracy: r.overallAccuracy,
     ece: r.ece,
@@ -407,6 +437,7 @@ function metricsFor(
       curve_on: curveOnHeldout ? "held_out" : "all_labels",
       recommended: pickThreshold(curve, targetPrecision),
       target_precision: targetPrecision,
+      crc,
     },
   };
 }
