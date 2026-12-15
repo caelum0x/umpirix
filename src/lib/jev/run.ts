@@ -329,8 +329,12 @@ async function attributeUsage(
         ...(out.calibration ? { calibration_id: out.calibration.id } : {}),
       },
     });
-  } catch {
-    // Never let usage attribution surface as a decision failure.
+  } catch (err) {
+    // Never let usage attribution surface as a decision failure — but do not swallow the reason
+    // entirely: a silent failure here makes the routing/usage views read zero with no clue why.
+    if (process.env.OTSONE_ATTRIBUTION_DEBUG === "1") {
+      console.error("attributeUsage failed:", err);
+    }
   }
 }
 

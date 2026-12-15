@@ -61,6 +61,14 @@ function suffix(): string {
 export async function recordUsage(event: RecordUsageInput): Promise<void> {
   const sql = await getSql();
   const id = `u_${Date.now().toString(36)}_${suffix()}`;
+  // `latency_ms` is an integer column and decisions report fractional milliseconds (e.g. 11.5).
+  // Passing the float straight through made the INSERT throw in PGlite, and because attribution is
+  // best-effort the failure was silent: usage/activity stayed empty for every such call. Round at
+  // the write site (and coerce the other numerics) so the schema type cannot drop the row.
+  const intOf = (value: number | undefined): number => {
+    const n = Number(value ?? 0);
+    return Number.isFinite(n) ? Math.round(n) : 0;
+  };
   await sql.query(
     `insert into usage_events
        (id, user_id, key_id, project_id, ts, model, path,
@@ -75,10 +83,10 @@ export async function recordUsage(event: RecordUsageInput): Promise<void> {
       event.ts ?? Date.now(),
       event.model,
       event.path,
-      event.questions,
-      event.input_tokens,
-      event.output_tokens,
-      event.latency_ms,
+      intOf(event.questions),
+      intOf(event.input_tokens),
+      intOf(event.output_tokens),
+      intOf(event.latency_ms),
       event.status ?? "ok",
     ],
   );

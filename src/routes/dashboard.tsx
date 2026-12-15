@@ -32,6 +32,18 @@ type SparkPoint = { day: string; calls: number; tokens: number };
 
 type TopModel = { model: string; calls: number; tokens: number };
 
+type RoutingSummary = {
+  decisions: number;
+  local_only: number;
+  escalated: number;
+  local_share: number;
+  avg_latency_local_ms: number | null;
+  avg_latency_escalated_ms: number | null;
+  hosted_calls_avoided: number;
+  usd_per_call: number | null;
+  usd_avoided_14d: number | null;
+};
+
 type DashboardSummary = {
   today: {
     calls: number;
@@ -43,6 +55,7 @@ type DashboardSummary = {
   };
   sparkline: SparkPoint[];
   top_models: TopModel[];
+  routing?: RoutingSummary;
   recent_activity: ActivityRow[];
   recent_usage: UsageEvent[];
 };
@@ -98,6 +111,7 @@ function DashboardPage() {
   const today = dash?.today;
   const sparkline = dash?.sparkline ?? [];
   const topModels = dash?.top_models ?? [];
+  const routing = dash?.routing;
   const recentActivity = dash?.recent_activity ?? [];
   const recentUsage = dash?.recent_usage ?? [];
 
@@ -165,6 +179,40 @@ function DashboardPage() {
             )}
           </div>
         </div>
+
+        {/* Local-first routing (AIK-9) — measured from activity_log, not estimated */}
+        {routing && routing.decisions > 0 ? (
+          <div className="rounded-md bg-surface p-4 shadow-[var(--shadow-border)] space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+                Local-first routing — last 14 days
+              </p>
+              <p className="font-mono text-sm">
+                {Math.round(routing.local_share * 100)}% answered locally
+              </p>
+            </div>
+            <p className="text-sm text-muted">
+              {fmt(routing.local_only)} of {fmt(routing.decisions)} decisions had zero hosted
+              escalation ({fmt(routing.escalated)} escalated). Avoided hosted calls:{" "}
+              {fmt(routing.hosted_calls_avoided)}
+              {routing.usd_avoided_14d !== null && routing.usd_per_call !== null
+                ? ` — est. $${routing.usd_avoided_14d.toFixed(2)} saved at $${routing.usd_per_call}/call`
+                : " — set OTSONE_HOSTED_USD_PER_CALL to price the avoided calls"}.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] text-subtle">
+              <span>
+                local avg{" "}
+                {routing.avg_latency_local_ms === null ? "—" : fmtMs(routing.avg_latency_local_ms)}
+              </span>
+              <span>
+                escalated avg{" "}
+                {routing.avg_latency_escalated_ms === null
+                  ? "—"
+                  : fmtMs(routing.avg_latency_escalated_ms)}
+              </span>
+            </div>
+          </div>
+        ) : null}
 
         {/* Quick actions */}
         <div className="flex flex-wrap gap-2">
