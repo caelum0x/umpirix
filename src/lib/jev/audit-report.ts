@@ -31,6 +31,16 @@ export const SMALL_SAMPLE = 100;
 
 type Stats = { accuracy: number; ece: number; brier: number; avgConfidence: number };
 
+/** Conformal risk-control gate carried from calibration metrics (AIK-76). */
+export type ReportCrc = {
+  alpha: number;
+  lambda: number | null;
+  accept_nothing: boolean;
+  bound: number | null;
+  n: number;
+  acceptance: number;
+};
+
 export type ReportQuestionMetrics = {
   n: number;
   method: "temperature" | "isotonic";
@@ -41,6 +51,7 @@ export type ReportQuestionMetrics = {
   after: Stats;
   recommended: ThresholdPoint | null;
   target_precision: number;
+  crc?: ReportCrc | null;
 };
 
 export type ReportCalibration = {
@@ -118,6 +129,8 @@ export type ReportQuestion = {
   threshold: {
     target_precision: number;
     recommended: { threshold: number; precision: number | null; coverage: number } | null;
+    /** Finite-sample gate: P(accepted and wrong) <= alpha (null when absent). */
+    crc: ReportCrc | null;
   };
 };
 
@@ -304,6 +317,7 @@ function buildQuestion(
       recommended: rec
         ? { threshold: rec.threshold, precision: rec.precision, coverage: rec.coverage }
         : null,
+      crc: m.crc ?? null,
     },
   };
 }
@@ -324,6 +338,11 @@ function limitationsFor(input: AuditReportInput, questions: readonly ReportQuest
     if (q.threshold.recommended === null) {
       out.push(
         `${q.label}: no threshold reached the ${q.threshold.target_precision} precision target on these labels.`,
+      );
+    }
+    if (q.threshold.crc && q.threshold.crc.lambda === null) {
+      out.push(
+        `${q.label}: no conformal risk-control gate could be certified at alpha=${q.threshold.crc.alpha} on ${q.threshold.crc.n} labels, so the recommended threshold carries no finite-sample guarantee.`,
       );
     }
   }
@@ -419,9 +438,15 @@ function questionHtml(q: ReportQuestion): string {
         ? "in-sample (optimistic)"
         : "measurement method not recorded";
   const rec = q.threshold.recommended;
-  const threshold = rec
+  const crc = q.threshold.crc;
+  const crcLine = crc
+    ? crc.lambda !== null
+      ? ` Conformal risk-control gate: act at confidence &ge; ${num(crc.lambda)}; with at most ${pct(crc.alpha)} of requests accepted and wrong (bound ${pct(crc.bound)} on ${crc.n} labels, accepts ${pct(crc.acceptance)} of them).`
+      : ` No conformal risk-control gate could be certified at alpha = ${pct(crc.alpha)} on ${crc.n} labels (answer nothing with a guarantee, or collect more labels).`
+    : "";
+  const threshold = (rec
     ? `Act automatically at confidence &ge; ${rec.threshold}: precision ${pct(rec.precision)}, coverage ${pct(rec.coverage)} (target ${pct(q.threshold.target_precision)}).`
-    : `No threshold reached the ${pct(q.threshold.target_precision)} precision target.`;
+    : `No threshold reached the ${pct(q.threshold.target_precision)} precision target.`) + crcLine;
   return `<section class="q">
 <h3>${escapeHtml(q.label)}</h3>
 <p class="muted">${escapeHtml(map)} &middot; ${q.labels} labels &middot; ${escapeHtml(measured)}</p>

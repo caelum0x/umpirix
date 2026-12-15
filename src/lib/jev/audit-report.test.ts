@@ -174,3 +174,35 @@ test("HTML is printable and escapes user-provided names", () => {
   assert.ok(html.includes("@media print"));
   assert.equal(escapeHtml(`"'&`), "&quot;&#39;&amp;");
 });
+
+test("audit report carries the conformal risk-control gate and flags an uncertified one", () => {
+  const base = input();
+  base.calibration.metrics.intent!.crc = {
+    alpha: 0.05,
+    lambda: 0.72,
+    accept_nothing: false,
+    bound: 0.0499,
+    n: 90,
+    acceptance: 0.6,
+  };
+  base.calibration.metrics["*"]!.crc = {
+    alpha: 0.05,
+    lambda: null,
+    accept_nothing: true,
+    bound: null,
+    n: 40,
+    acceptance: 0,
+  };
+  const r = buildAuditReport(base);
+  const intent = r.questions.find((q) => q.id === "intent")!;
+  assert.equal(intent.threshold.crc?.lambda, 0.72);
+  assert.equal(intent.threshold.crc?.n, 90);
+  assert.ok(
+    r.limitations.some(
+      (l) => l.startsWith("All other questions (pooled)") && l.includes("no conformal risk-control gate"),
+    ),
+  );
+  const html = renderReportHtml(signReport(r, KEY));
+  assert.ok(html.includes("Conformal risk-control gate: act at confidence"));
+  assert.ok(html.includes("No conformal risk-control gate could be certified"));
+});
