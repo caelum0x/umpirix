@@ -1,7 +1,7 @@
 """Experimental Metal GELU/gate kernel, using MLX's same erf implementation.
 
 The vendored erf/expm1 helpers are from MLX v0.32.2, copyright Apple and
-Norbert Juffa. Their original notices are retained in vendor/ and MLX_LICENSE.
+Norbert Juffa. Their original notices are retained in mlx_math/ and MLX_LICENSE.
 Only this experiment uses them; the production package is unaffected.
 """
 
@@ -10,7 +10,7 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 
-VENDOR = Path(__file__).with_name("vendor")
+VENDOR = Path(__file__).with_name("mlx_math")
 helpers = "\n".join(
     line
     for filename in ("mlx_expm1f.h", "mlx_erf.h")
