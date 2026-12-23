@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Benchmark v2: redoes RIT-7's 20-prompt comparison, fixing its known flaw.
+"""Benchmark v2: the same comparison as ``run_benchmark.py``, but batched.
 
-The original ``run_benchmark.py`` (see ``BENCHMARK-2026-12-05.md``) called
+The original ``run_benchmark.py`` calls
 laya-mlx in-process, once per prompt, never using ``predict_batch``/
-``cache_prompts`` -- so its laya-mlx latency numbers measured 20 serial
+``cache_prompts`` -- so its laya-mlx latency numbers measure serial
 cold calls, not the backend's real batched throughput. This script instead
 talks to each local engine's own HTTP sidecar (``local_sidecar_backend.py``)
 and uses the real ``/v1/systemone/batch`` route for the two backends that
-have one (laya/otsone), sending all 20 prompts in ONE HTTP call, exactly
+have one (laya/otsone), sending all prompts in ONE HTTP call, exactly
 matching what ``decision-core``'s ``BatchableLocalSidecarBackend.callBatch``
 does in production. ``local-kev`` has no batch route (confirmed by reading
-``kev/serve.py``'s route table) and falls back to 20 serial calls, reported
+``kev/serve.py``'s route table) and falls back to serial calls, reported
 as such, not disguised as a batch result.
 
 The hosted backend is unchanged from v1: one HTTP call per prompt, because
@@ -20,13 +20,11 @@ call) -- there was never a "flaw" on that side to fix.
 Health-checks each local sidecar's ``/v1/systemone`` route with a short
 timeout before including it; a sidecar that is not running is reported as
 "not run this pass (sidecar unreachable)" rather than making the script
-fail or silently reusing stale numbers. The old v1 report
-(``BENCHMARK-2026-12-05.md``) is kept in place, annotated superseded at its
-top -- never deleted, per the owner's standing "never delete sources" rule.
+fail or silently reusing stale numbers.
 
 Usage:
     python examples/laya-mlx-offline-backend/run_benchmark_v2.py
-    python examples/laya-mlx-offline-backend/run_benchmark_v2.py --out BENCHMARK-V2-RESULTS.md
+    python examples/laya-mlx-offline-backend/run_benchmark_v2.py --out RESULTS.md
 """
 
 from __future__ import annotations
@@ -50,7 +48,7 @@ from local_sidecar_backend import (  # noqa: E402
     make_local_laya,
     make_local_otsone,
 )
-from prompts_real import real_prompts  # noqa: E402
+from prompts_sample import sample_prompts  # noqa: E402
 
 BACKEND_NAMES_V2 = ("hosted-jev", "local-laya", "local-kev", "local-otsone")
 
@@ -101,7 +99,7 @@ def agreement(questions: dict, a: dict, b: dict) -> bool:
 
 
 def run(active: dict[str, Any]) -> dict[str, list[BackendResult]]:
-    prompts = list(real_prompts())
+    prompts = list(sample_prompts())
     results: dict[str, list[BackendResult]] = {}
 
     if "hosted-jev" in active:
@@ -138,11 +136,10 @@ def render_markdown(results: dict[str, list[BackendResult]], skipped: list[str],
     lines = [
         "# Multi-backend decision gateway benchmark v2 -- batched, fair comparison",
         "",
-        "Redo of RIT-7's 20-prompt comparison (`BENCHMARK-2026-12-05.md`), fixing its documented "
-        "flaw: `local-laya` and `local-otsone` now answer all 20 prompts in ONE "
-        "`POST /v1/systemone/batch` call to their own HTTP sidecar (not 20 in-process serial calls), "
+        f"{len(prompts)} sample prompts (see `prompts_sample.py`). `local-laya` and `local-otsone` answer "
+        "them in ONE `POST /v1/systemone/batch` call to their own HTTP sidecar (not in-process serial calls), "
         "exactly matching `decision-core`'s `BatchableLocalSidecarBackend.callBatch`. `local-kev` has "
-        "no batch route in `kev/serve.py` and is reported as 20 serial calls, same as the hosted API "
+        "no batch route in `kev/serve.py` and is reported as serial calls, same as the hosted API "
         "(whose wire contract is one `questions` body per call either way).",
         "",
     ]
@@ -223,7 +220,7 @@ def main() -> None:
         )
         sys.exit(1)
 
-    prompts = list(real_prompts())
+    prompts = list(sample_prompts())
     started = time.time()
     results = run(active)
     report = render_markdown(results, skipped, prompts)

@@ -7,9 +7,8 @@ API -- never replacing it.
 
 ```
 backend.py        get_backend("hosted" | "laya-mlx") -> same call(model, state, questions) -> BackendResult
-prompts_real.py   20 real decision prompts, reused verbatim from this portfolio's own past API calls
-run_benchmark.py  runs both backends on the 20 prompts, reports latency + agreement
-BENCHMARK-2026-12-05.md   the actual, measured run (see it for real numbers and the honest read)
+prompts_sample.py neutral sample prompts; replace them with decisions from your own product
+run_benchmark.py  runs both backends on the prompts, reports latency + agreement
 ```
 
 ## Requirements

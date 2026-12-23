@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Benchmark: real hosted System One API vs. the local laya-mlx backend,
-on 20 real decision prompts reused from this portfolio's own past calls
-(see prompts_real.py for exact provenance).
+on the sample prompts in prompts_sample.py.
 
-For each of the 20 prompts, calls BOTH backends with the identical
+For each prompt, calls BOTH backends with the identical
 state/questions body, and records:
   - latency (wall-clock, ms) for each backend
   - whether the two backends AGREE on the decision (per question, then
@@ -31,7 +30,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from backend import BACKENDS, BackendResult, get_backend  # noqa: E402
-from prompts_real import real_prompts  # noqa: E402
+from prompts_sample import sample_prompts  # noqa: E402
 
 
 def _noul_decision(answer: dict) -> bool:
@@ -81,7 +80,7 @@ def run(backends_to_run: list[str]) -> list[dict]:
         instances[name] = get_backend(name)
 
     rows = []
-    for prompt in real_prompts():
+    for prompt in sample_prompts():
         row: dict[str, Any] = {"id": prompt["id"]}
         results: dict[str, BackendResult] = {}
         for name, backend in instances.items():
@@ -105,13 +104,11 @@ def run(backends_to_run: list[str]) -> list[dict]:
 
 def render_markdown(rows: list[dict], backends_ran: list[str]) -> str:
     lines = []
-    lines.append("# laya-mlx vs. hosted System One API -- real-prompt benchmark")
+    lines.append("# laya-mlx vs. hosted System One API -- benchmark")
     lines.append("")
     lines.append(
-        "20 real decision prompts, reused from this portfolio's own past API calls "
-        "(see `prompts_real.py` for exact provenance -- 19 internal "
-        "prompts, 1 portfolio-decision-outcome prompt). Each prompt is a single request with "
-        "the same `state`/`questions` body sent to both backends."
+        f"{len(rows)} sample prompts (see `prompts_sample.py`). Each prompt is a single "
+        "request with the same `state`/`questions` body sent to both backends."
     )
     lines.append("")
     if "hosted" in backends_ran and "laya-mlx" in backends_ran:

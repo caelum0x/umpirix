@@ -1,10 +1,9 @@
-"""Local-sidecar backend for ``run_benchmark_v2.py`` -- the fix for RIT-7's
-documented benchmark flaw.
+"""Local-sidecar backend for ``run_benchmark_v2.py`` -- the batched way
+to call the local engines.
 
 ``backend.py``'s ``LayaMlxBackend`` (used by the original
-``run_benchmark.py``, see ``BENCHMARK-2026-12-05.md``'s "Honest read"
-section) calls ``Agent.predict`` once per prompt -- 20 serial in-process
-calls, never ``Agent.predict_batch``/``cache_prompts``. That measured 20
+``run_benchmark.py``) calls ``Agent.predict`` once per prompt -- serial in-process
+calls, never ``Agent.predict_batch``/``cache_prompts``. That measures
 cold/serial forward passes, not laya-mlx's real batched throughput.
 
 This module instead talks HTTP to the local ``laya-serve`` / ``otsone-serve``
